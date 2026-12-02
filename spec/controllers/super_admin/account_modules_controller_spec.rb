@@ -13,6 +13,16 @@ RSpec.describe 'Super Admin account modules', type: :request do
       end
     end
 
+    context 'when it is an authenticated super admin' do
+      before { sign_in(super_admin, scope: :super_admin) }
+
+      it 'renders the module configuration panel' do
+        get "/super_admin/accounts/#{account.id}/modules"
+
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include(I18n.t('thorque.admin.modules.title'))
+      end
+    end
   end
 
   describe 'PATCH /super_admin/accounts/:account_id/modules' do
