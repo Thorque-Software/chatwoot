@@ -101,6 +101,7 @@ class Thorque::AccountConfig < ApplicationRecord
   belongs_to :account, inverse_of: :thorque_account_config
 
   validates :account_id, uniqueness: true
+  after_save :clear_config_caches
 
   scope :with_follow_ups_enabled, -> { where("config #>> '{modules,follow_ups,enabled}' = 'true'") }
   scope :with_window_nudge_enabled, -> { where("config #>> '{modules,window_nudge,enabled}' = 'true'") }
@@ -111,7 +112,7 @@ class Thorque::AccountConfig < ApplicationRecord
 
   # Configuración con defaults aplicados. Es la forma nueva que consume el panel.
   def config
-    DEFAULTS.deep_dup.deep_merge(self[:config] || {})
+    @config ||= DEFAULTS.deep_dup.deep_merge(self[:config] || {})
   end
 
   def module_config(key)
@@ -143,5 +144,14 @@ class Thorque::AccountConfig < ApplicationRecord
 
   def merge_raw_config(changes)
     self[:config] = (self[:config] || {}).deep_merge(changes.to_h.deep_stringify_keys)
+    clear_config_caches
+    self
+  end
+
+  private
+
+  def clear_config_caches
+    @config = nil
+    @legacy_config = nil
   end
 end

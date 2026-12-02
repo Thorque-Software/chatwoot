@@ -41,6 +41,7 @@ es:
         not_eligible: 'La consulta no está habilitada para un seguimiento automático.'
         not_due: 'Todavía no se cumplió el plazo entre seguimientos.'
         delivery_failed: 'El mensaje de esta etapa falló. Se registró un aviso privado para revisión manual; no se reenvió automáticamente.'
+        invalid_status: 'El estado de seguimiento elegido no es válido.'
       products:
         bike: 'una bicicleta'
         gym: 'equipamiento de gimnasio'

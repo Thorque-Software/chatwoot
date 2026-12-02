@@ -41,6 +41,7 @@ en:
         template: 'No compatible approved template is available.'
         not_eligible: 'This inquiry is not eligible for an automatic follow-up.'
         not_due: 'The interval between follow-ups has not elapsed.'
+        invalid_status: 'The follow-up status filter is invalid.'
       products:
         bike: 'a bicycle'
         gym: 'gym equipment'

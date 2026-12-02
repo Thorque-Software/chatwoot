@@ -96,7 +96,8 @@ Implementado:
 - El token de Meta se administra en Cuenta; no se muestra, se puede reemplazar o borrar.
 - Se elimina la ruta, el controlador, la política, la vista y el menú de `Ajustes → Arroyo`.
 - Se eliminan los componentes Vue de configuración de Arroyo.
-- Specs: 194 ejemplos, 0 fallas (incluye toda la suite de Arroyo y la nueva pantalla de Super Admin).
+- La pestaña Seguimientos usa paginación server-side (25 por página, máximo 100), filtro por estado, `meta` y footer; los totales/agenda son globales y el detalle se calcula solo para la página. Se preloadan configuración, etiquetas y contactos para evitar N+1.
+- Specs: 194 ejemplos, 0 fallas (incluye toda la suite de Arroyo y la nueva pantalla de Super Admin). Seguimientos: 10 ejemplos backend y 13 frontend.
 
 Pendiente para una próxima iteración:
 

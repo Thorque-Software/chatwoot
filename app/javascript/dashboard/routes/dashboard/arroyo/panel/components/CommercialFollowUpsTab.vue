@@ -1,11 +1,12 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { addDays, format, parseISO } from 'date-fns';
 import { useAlert } from 'dashboard/composables';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Input from 'dashboard/components-next/input/Input.vue';
+import PaginationFooter from 'dashboard/components-next/pagination/PaginationFooter.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
 import CommercialFollowUpsAPI from '../../api/commercialFollowUps';
 import { FOLLOW_UP_STATUSES } from '../constants';
@@ -17,11 +18,13 @@ const props = defineProps({
 
 const { t, locale } = useI18n();
 const route = useRoute();
+const PER_PAGE = 25;
 const data = ref(null);
 const isLoading = ref(false);
 const isBusy = ref(false);
 const loadError = ref('');
 const statusFilter = ref('');
+const page = ref(1);
 const selectedIds = ref([]);
 const action = ref(null);
 const bulkConfirm = ref(false);
@@ -65,11 +68,8 @@ const minDate = computed(() =>
 );
 const totals = computed(() => data.value?.totals || {});
 const agenda = computed(() => data.value?.agenda || []);
-const rows = computed(() =>
-  (data.value?.follow_ups || []).filter(
-    item => !statusFilter.value || item.status === statusFilter.value
-  )
-);
+const meta = computed(() => data.value?.meta || {});
+const rows = computed(() => data.value?.follow_ups || []);
 const enrollableRows = computed(() =>
   rows.value.filter(item => item.can_enroll)
 );
@@ -120,7 +120,11 @@ const fetchFollowUps = async () => {
   isLoading.value = true;
   loadError.value = '';
   try {
-    const response = await CommercialFollowUpsAPI.getAll();
+    const response = await CommercialFollowUpsAPI.getAll({
+      page: page.value,
+      per_page: PER_PAGE,
+      status: statusFilter.value || undefined,
+    });
     data.value = response.data;
     const enrollable = response.data.follow_ups
       .filter(item => item.can_enroll)
@@ -200,9 +204,10 @@ const openBulkConfirm = () => {
 };
 const selectStatus = value => {
   statusFilter.value = statusFilter.value === value ? '' : value;
+  page.value = 1;
 };
 
-onMounted(fetchFollowUps);
+watch([statusFilter, page], fetchFollowUps, { immediate: true });
 </script>
 
 <template>
@@ -233,7 +238,7 @@ onMounted(fetchFollowUps);
           :class="{ 'bg-n-alpha-2': !statusFilter }"
           :aria-pressed="!statusFilter"
           data-testid="filter-all"
-          @click="statusFilter = ''"
+          @click="selectStatus('')"
         >
           {{ t('ARROYO.PANEL.FOLLOW_UPS.ALL_STATUSES') }}
         </button>
@@ -639,6 +644,14 @@ onMounted(fetchFollowUps);
           </div>
         </li>
       </ul>
+
+      <PaginationFooter
+        v-if="meta.total_pages > 1"
+        :current-page="meta.page"
+        :total-items="meta.total_count"
+        :items-per-page="meta.per_page"
+        @update:current-page="page = $event"
+      />
     </template>
   </section>
 </template>

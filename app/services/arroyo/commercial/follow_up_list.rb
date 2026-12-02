@@ -1,18 +1,90 @@
 class Arroyo::Commercial::FollowUpList
   STATUSES = %w[scheduled awaiting_finish finished paused unenrolled].freeze
+  DEFAULT_PER_PAGE = 25
+  MAX_PER_PAGE = 100
 
-  pattr_initialize [:account!]
+  pattr_initialize [:account!, { page: 1, per_page: DEFAULT_PER_PAGE, status: nil }]
 
   def as_json
-    rows = conversations.map { |conversation| row(conversation, latest[conversation.id]) }
-    { follow_ups: rows.sort_by { |item| [item[:next_at] || 'z', item[:conversation_id]] }, totals: totals(rows), agenda: agenda(rows) }
+    summaries = all_summaries
+    filtered = filtered_summaries(summaries)
+    {
+      follow_ups: detail_rows(paginated_summaries(filtered)),
+      totals: totals(summaries),
+      agenda: agenda(filtered),
+      meta: meta(filtered.size)
+    }
   end
 
   def row_for(conversation)
-    row(conversation, Arroyo::Opportunity.where(account: account, conversation: conversation).includes(events: :message).order(:id).last)
+    opportunity = Arroyo::Opportunity.where(account: account, conversation: conversation).includes(events: :message).order(:id).last
+    row(conversation, opportunity, schedule: build_schedule(conversation, opportunity, labels: false))
   end
 
   private
+
+  def all_summaries
+    @all_summaries ||= begin
+      summaries = conversations.map do |conversation|
+        opportunity = latest[conversation.id]
+        schedule = build_schedule(conversation, opportunity)
+        row_status = status(schedule)
+        next_at = schedule.next_at if row_status == 'scheduled'
+
+        {
+          conversation: conversation,
+          opportunity: opportunity,
+          schedule: schedule,
+          status: row_status,
+          next_at: next_at&.iso8601
+        }
+      end
+      summaries.sort_by { |item| [item[:next_at] || 'z', item[:conversation].display_id] }
+    end
+  end
+
+  def filtered_summaries(summaries)
+    return summaries if @status.blank?
+
+    summaries.select { |item| item[:status] == @status }
+  end
+
+  def paginated_summaries(summaries)
+    summaries.drop((page - 1) * per_page).first(per_page)
+  end
+
+  def detail_rows(summaries)
+    summaries.map do |summary|
+      row(
+        summary[:conversation],
+        summary[:opportunity],
+        schedule: summary[:schedule],
+        known_status: summary[:status]
+      )
+    end
+  end
+
+  def page
+    [@page.to_i, 1].max
+  end
+
+  def per_page
+    value = @per_page.to_i
+    value = DEFAULT_PER_PAGE if value <= 0
+    [value, MAX_PER_PAGE].min
+  end
+
+  def meta(total)
+    total_pages = (total.to_f / per_page).ceil
+    {
+      page: page,
+      per_page: per_page,
+      total_count: total,
+      total_pages: total_pages,
+      next_page: page < total_pages ? page + 1 : nil,
+      prev_page: page > 1 ? page - 1 : nil
+    }
+  end
 
   def ids
     @ids ||= begin
@@ -29,23 +101,48 @@ class Arroyo::Commercial::FollowUpList
     @latest ||= begin
       scope = Arroyo::Opportunity.where(account: account, conversation_id: ids)
       scope.where(id: scope.select('MAX(arroyo_opportunities.id)').group(:conversation_id))
-           .includes(:account, :assignee, :inbox, conversation: :contact, events: :message).index_by(&:conversation_id)
+           .includes(:account, :assignee, inbox: :channel, events: :message, conversation: :contact).index_by(&:conversation_id)
     end
   end
 
   def conversations
-    account.conversations.where(id: ids).includes(:contact, :assignee)
+    @conversations ||= account.conversations.where(id: ids).includes(:contact, :assignee)
   end
 
-  def row(conversation, opportunity)
-    schedule = Arroyo::Commercial::FollowUpSchedule.new(opportunity: opportunity) if opportunity
-    status = status(schedule)
-    enrolled = status != 'unenrolled'
+  def contact_labels_by_id
+    @contact_labels_by_id ||= begin
+      contact_ids = conversations.map(&:contact_id).uniq
+      taggings = ActsAsTaggableOn::Tagging.where(
+        taggable_type: 'Contact',
+        taggable_id: contact_ids,
+        context: 'labels'
+      ).includes(:tag)
+
+      taggings.group_by(&:taggable_id).transform_values { |items| items.map { |item| item.tag.name } }
+    end
+  end
+
+  def row(conversation, opportunity, schedule: nil, known_status: nil)
+    schedule ||= build_schedule(conversation, opportunity)
+    row_status = known_status || status(schedule)
+    enrolled = row_status != 'unenrolled'
     { conversation_id: conversation.display_id, contact_name: conversation.contact.name, contact_phone: conversation.contact.phone_number,
       assignee: conversation.assignee && { id: conversation.assignee_id, name: conversation.assignee.available_name },
-      advisor_alias: advisor_alias(conversation, opportunity), opportunity_reference: opportunity&.reference, status: status,
+      advisor_alias: advisor_alias(conversation, opportunity), opportunity_reference: opportunity&.reference, status: row_status,
       sent_count: enrolled ? schedule.sent_count : legacy_count(conversation),
-      steps: enrolled ? schedule.steps : legacy_steps(conversation) }.merge(schedule_fields(schedule, status))
+      steps: enrolled ? schedule.steps : legacy_steps(conversation) }.merge(schedule_fields(schedule, row_status))
+  end
+
+  def build_schedule(conversation, opportunity, labels: true)
+    return unless opportunity
+
+    attrs = { opportunity: opportunity, setting: settings }
+    if labels
+      attrs[:conversation_labels] = conversation.cached_label_list_array
+      attrs[:contact_labels] = contact_labels_by_id.fetch(conversation.contact_id, [])
+    end
+
+    Arroyo::Commercial::FollowUpSchedule.new(**attrs)
   end
 
   def schedule_fields(schedule, status)

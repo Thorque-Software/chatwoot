@@ -69,6 +69,50 @@ RSpec.describe 'Arroyo commercial follow-ups API', type: :request do
       expect(response.parsed_body['totals']).to include('scheduled' => 1, 'unenrolled' => 1)
     end
 
+    it 'paginates the follow-ups and reports the page metadata' do
+      configure(funnel: false)
+      legacy = create(:conversation, account: account, inbox: channel.inbox, assignee: seller,
+                                     custom_attributes: { seguimiento_envios: 0 })
+      legacy.update!(label_list: ['seguimiento'])
+      configure(funnel: true)
+
+      get base, params: { per_page: 1 }, headers: admin.create_new_auth_token
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body['follow_ups'].size).to eq(1)
+      expect(response.parsed_body['meta']).to include(
+        'page' => 1, 'per_page' => 1, 'total_count' => 2, 'total_pages' => 2, 'next_page' => 2
+      )
+
+      get base, params: { per_page: 1, page: 2 }, headers: admin.create_new_auth_token
+
+      expect(response.parsed_body['follow_ups'].sole).to include('conversation_id' => legacy.display_id, 'status' => 'unenrolled')
+      expect(response.parsed_body['meta']).to include('page' => 2, 'prev_page' => 1, 'next_page' => nil)
+    end
+
+    it 'filters by status without changing the global totals' do
+      configure(funnel: false)
+      legacy = create(:conversation, account: account, inbox: channel.inbox, assignee: seller,
+                                     custom_attributes: { seguimiento_envios: 0 })
+      legacy.update!(label_list: ['seguimiento'])
+      configure(funnel: true)
+
+      get base, params: { status: 'unenrolled' }, headers: admin.create_new_auth_token
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body['follow_ups'].sole).to include('conversation_id' => legacy.display_id, 'status' => 'unenrolled')
+      expect(response.parsed_body['totals']).to include('scheduled' => 1, 'unenrolled' => 1)
+      expect(response.parsed_body['meta']).to include('total_count' => 1)
+      expect(response.parsed_body['agenda']).to eq([])
+    end
+
+    it 'rejects an unknown status filter' do
+      get base, params: { status: 'unknown' }, headers: admin.create_new_auth_token
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.parsed_body['code']).to eq('invalid_status')
+    end
+
     it 'is limited to administrators and to accounts with the funnel on' do
       get base, headers: seller.create_new_auth_token
       expect(response).to have_http_status(:unauthorized)

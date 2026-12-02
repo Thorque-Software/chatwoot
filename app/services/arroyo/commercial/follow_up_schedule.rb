@@ -1,5 +1,5 @@
 class Arroyo::Commercial::FollowUpSchedule
-  pattr_initialize [:opportunity!]
+  pattr_initialize [:opportunity!, { setting: nil, conversation_labels: nil, contact_labels: nil }]
 
   def enroll(at:, actor: nil)
     return unless enrollable?
@@ -27,7 +27,7 @@ class Arroyo::Commercial::FollowUpSchedule
   end
 
   def active?
-    running? && conversation.label_list.include?(setting.follow_up_label)
+    running? && conversation_labels.include?(setting.follow_up_label)
   end
 
   def enrolled_at
@@ -63,7 +63,7 @@ class Arroyo::Commercial::FollowUpSchedule
   end
 
   def sent_count
-    legacy_count + opportunity.commercial_messages.size
+    legacy_count + commercial_messages.size
   end
 
   def complete
@@ -80,7 +80,7 @@ class Arroyo::Commercial::FollowUpSchedule
   end
 
   def last_sent_at
-    [opportunity.commercial_messages.map(&:created_at).max, legacy_last_at].compact.max
+    [commercial_messages.map(&:created_at).max, legacy_last_at].compact.max
   end
 
   def steps
@@ -99,8 +99,20 @@ class Arroyo::Commercial::FollowUpSchedule
 
   private
 
+  def commercial_messages
+    @commercial_messages ||= opportunity.commercial_messages
+  end
+
+  def conversation_labels
+    @conversation_labels ||= conversation.label_list
+  end
+
+  def contact_labels
+    @contact_labels ||= conversation.contact.label_list
+  end
+
   def restriction
-    labels = conversation.label_list + conversation.contact.label_list
+    labels = conversation_labels + contact_labels
     return 'terminal' if opportunity.terminal?
     return 'channel' unless whatsapp?
     return 'contact_blocked' if conversation.contact.blocked?

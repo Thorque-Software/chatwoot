@@ -1,6 +1,7 @@
 import { mount, flushPromises, enableAutoUnmount } from '@vue/test-utils';
 import { createRouter, createMemoryHistory } from 'vue-router';
 import { useAlert } from 'dashboard/composables';
+import PaginationFooter from 'dashboard/components-next/pagination/PaginationFooter.vue';
 import CommercialFollowUpsTab from '../components/CommercialFollowUpsTab.vue';
 import CommercialFollowUpsAPI from '../../api/commercialFollowUps';
 
@@ -135,9 +136,17 @@ const mountTab = async () => {
 
 describe('Arroyo commercial follow-up tab', () => {
   beforeEach(() => {
-    vi.spyOn(CommercialFollowUpsAPI, 'getAll').mockResolvedValue({
-      data: payload,
-    });
+    vi.spyOn(CommercialFollowUpsAPI, 'getAll').mockImplementation(
+      ({ status } = {}) =>
+        Promise.resolve({
+          data: {
+            ...payload,
+            follow_ups: payload.follow_ups.filter(
+              item => !status || item.status === status
+            ),
+          },
+        })
+    );
     vi.spyOn(CommercialFollowUpsAPI, 'sendNow').mockResolvedValue({
       data: { follow_up: row() },
     });
@@ -200,16 +209,53 @@ describe('Arroyo commercial follow-up tab', () => {
     expect(wrapper.find('[data-testid="blocked-10458"]').exists()).toBe(false);
   });
 
-  it('filters the rows by status and toggles the filter off', async () => {
+  it('filters the rows by status on the server and toggles the filter off', async () => {
     const wrapper = await mountTab();
     await wrapper.get('[data-testid="filter-unenrolled"]').trigger('click');
+    await flushPromises();
+    expect(CommercialFollowUpsAPI.getAll).toHaveBeenLastCalledWith({
+      page: 1,
+      per_page: 25,
+      status: 'unenrolled',
+    });
     expect(wrapper.find('[data-testid="row-9001"]').exists()).toBe(true);
     expect(wrapper.find('[data-testid="row-9002"]').exists()).toBe(true);
     expect(wrapper.find('[data-testid="row-10458"]').exists()).toBe(false);
     await wrapper.get('[data-testid="filter-unenrolled"]').trigger('click');
+    await flushPromises();
     expect(wrapper.find('[data-testid="row-10458"]').exists()).toBe(true);
     await wrapper.get('[data-testid="filter-paused"]').trigger('click');
+    await flushPromises();
     expect(wrapper.text()).toContain('No chats have this status');
+  });
+
+  it('asks the server for the selected page', async () => {
+    CommercialFollowUpsAPI.getAll.mockImplementation(({ page } = {}) =>
+      Promise.resolve({
+        data: {
+          ...payload,
+          follow_ups: page === 2 ? [finished] : payload.follow_ups,
+          meta: {
+            page: page || 1,
+            per_page: 25,
+            total_count: 60,
+            total_pages: 3,
+          },
+        },
+      })
+    );
+    const wrapper = await mountTab();
+    expect(wrapper.findComponent(PaginationFooter).exists()).toBe(true);
+
+    wrapper.findComponent(PaginationFooter).vm.$emit('update:currentPage', 2);
+    await flushPromises();
+
+    expect(CommercialFollowUpsAPI.getAll).toHaveBeenLastCalledWith({
+      page: 2,
+      per_page: 25,
+      status: undefined,
+    });
+    expect(wrapper.find('[data-testid="row-8001"]').exists()).toBe(true);
   });
 
   it('offers only the actions each row allows', async () => {

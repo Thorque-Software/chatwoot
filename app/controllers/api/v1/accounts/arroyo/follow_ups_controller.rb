@@ -39,7 +39,20 @@ class Api::V1::Accounts::Arroyo::FollowUpsController < Api::V1::Accounts::BaseCo
   end
 
   def list
-    @list ||= ::Arroyo::Commercial::FollowUpList.new(account: Current.account)
+    @list ||= ::Arroyo::Commercial::FollowUpList.new(
+      account: Current.account,
+      page: params[:page],
+      per_page: params[:per_page],
+      status: status_filter
+    )
+  end
+
+  def status_filter
+    value = params[:status].to_s
+    return if value.blank?
+    return value if ::Arroyo::Commercial::FollowUpList::STATUSES.include?(value)
+
+    raise ::Arroyo::Commercial::Error, 'invalid_status'
   end
 
   def conversation

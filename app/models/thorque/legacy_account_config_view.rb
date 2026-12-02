@@ -3,7 +3,7 @@
 # hasta el rename final del namespace.
 module Thorque::LegacyAccountConfigView
   def legacy_config
-    {
+    @legacy_config ||= {
       'timezone' => timezone,
       'agent_panel' => legacy_sales_panel,
       'follow_up' => module_config(:follow_ups),
