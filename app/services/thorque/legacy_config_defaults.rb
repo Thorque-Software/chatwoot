@@ -9,7 +9,8 @@ module Thorque::LegacyConfigDefaults
     'do_not_contact' => 'no-contactar',
     'cancelled' => 'venta-cancelada',
     'manual_follow_up' => 'seguimiento-manual',
-    'repurchase' => 'recompra'
+    'repurchase' => 'recompra',
+    'inactive' => 'inactivo'
   }.freeze
 
   DEFAULTS = {

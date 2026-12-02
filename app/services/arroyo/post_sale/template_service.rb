@@ -11,9 +11,22 @@ class Arroyo::PostSale::TemplateService
   private
 
   def template
-    @template ||= Array(purchase.inbox.channel.message_templates).find do |item|
-      item['name'] == "postventa_#{stage}" && item['language']&.downcase == 'es_ar' && item['status']&.downcase == 'approved'
-    end
+    name = configured_template_name
+    return if name.blank?
+
+    @template ||= Array(purchase.inbox.channel.message_templates).find { |item| approved_template?(item, name) }
+  end
+
+  def configured_template_name
+    setting.section(:post_sale).dig('stages', stage, 'template')
+  end
+
+  def approved_template?(item, name)
+    item['name'] == name && item['language']&.downcase == 'es_ar' && item['status']&.downcase == 'approved'
+  end
+
+  def setting
+    @setting ||= Arroyo::Setting.for(purchase.account)
   end
 
   def body

@@ -1,6 +1,4 @@
 class Arroyo::Commercial::FollowUpSchedule
-  EXCLUDED_LABELS = %w[no-contactar venta-cancelada venta-perdida].freeze
-
   pattr_initialize [:opportunity!]
 
   def enroll(at:, actor: nil)
@@ -10,7 +8,7 @@ class Arroyo::Commercial::FollowUpSchedule
     import_legacy(at) if number == 1 && legacy_history?
     opportunity.events.create!(kind: 'follow_up_enrolled', source_key: "follow_up:enrolled:#{number}",
                                occurred_at: at, origin: 'user', actor: actor)
-    conversation.add_labels(['seguimiento']) unless conversation.label_list.include?('seguimiento')
+    conversation.add_labels([setting.follow_up_label]) unless conversation.label_list.include?(setting.follow_up_label)
   end
 
   def stop(at:, actor: nil)
@@ -29,7 +27,7 @@ class Arroyo::Commercial::FollowUpSchedule
   end
 
   def active?
-    running? && conversation.label_list.include?('seguimiento')
+    running? && conversation.label_list.include?(setting.follow_up_label)
   end
 
   def enrolled_at
@@ -73,8 +71,8 @@ class Arroyo::Commercial::FollowUpSchedule
       opportunity.reload
       next false unless finish_due?
 
-      labels = conversation.label_list - ['seguimiento']
-      labels |= ['inactivo'] if opportunity.reload.effective_state == 'inactive'
+      labels = conversation.label_list - [setting.follow_up_label]
+      labels |= [setting.inactive_label] if opportunity.reload.effective_state == 'inactive'
       stop(at: Time.current)
       conversation.update!(label_list: labels)
       true
@@ -106,7 +104,7 @@ class Arroyo::Commercial::FollowUpSchedule
     return 'terminal' if opportunity.terminal?
     return 'channel' unless whatsapp?
     return 'contact_blocked' if conversation.contact.blocked?
-    return 'excluded_label' if labels.intersect?(EXCLUDED_LABELS)
+    return 'excluded_label' if labels.intersect?(setting.send_exclusion_labels)
 
     'no_seller' unless seller_ids.include?(conversation.assignee_id) && opportunity.assignee_id == conversation.assignee_id
   end
@@ -126,14 +124,24 @@ class Arroyo::Commercial::FollowUpSchedule
   end
 
   def step_json(step, message)
-    if message
-      { step: step, status: message.status == 'progress' ? 'sent' : message.status, sent_at: message.created_at.iso8601, scheduled_for: nil }
-    elsif step <= legacy_count
-      { step: step, status: 'sent', sent_at: (legacy_last_at&.iso8601 if step == legacy_count), scheduled_for: nil }
-    else
-      upcoming = next_at if step == sent_count + 1
-      { step: step, status: upcoming ? 'scheduled' : 'pending', sent_at: nil, scheduled_for: upcoming&.iso8601 }
-    end
+    return sent_step_json(step, message) if message
+    return legacy_step_json(step) if step <= legacy_count
+
+    upcoming_step_json(step)
+  end
+
+  def sent_step_json(step, message)
+    status = message.status == 'progress' ? 'sent' : message.status
+    { step: step, status: status, sent_at: message.created_at.iso8601, scheduled_for: nil }
+  end
+
+  def legacy_step_json(step)
+    { step: step, status: 'sent', sent_at: (legacy_last_at&.iso8601 if step == legacy_count), scheduled_for: nil }
+  end
+
+  def upcoming_step_json(step)
+    upcoming = next_at if step == sent_count + 1
+    { step: step, status: upcoming ? 'scheduled' : 'pending', sent_at: nil, scheduled_for: upcoming&.iso8601 }
   end
 
   def enrollable?

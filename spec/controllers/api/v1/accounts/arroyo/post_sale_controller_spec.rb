@@ -11,7 +11,18 @@ RSpec.describe 'Arroyo post-sale API', type: :request do
 
   before do
     setting = Arroyo::Setting.for(account)
-    setting.merge_config(post_sale: { enabled: true, alert_user_ids: [admin.id] }, agent_panel: { enabled: true })
+    setting.merge_config(
+      post_sale: {
+        enabled: true,
+        alert_user_ids: [admin.id],
+        stages: {
+          d1: { template: 'postventa_d1' },
+          d7: { template: 'postventa_d7' },
+          d30: { template: 'postventa_d30' }
+        }
+      },
+      agent_panel: { enabled: true }
+    )
     setting.save!
     conversation.update!(label_list: ['vendido'])
   end

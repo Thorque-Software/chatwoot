@@ -17,8 +17,12 @@ class Arroyo::Commercial::FollowUpList
   def ids
     @ids ||= begin
       enrolled = Arroyo::Opportunity.where(account: account).joins(:events).where(arroyo_opportunity_events: { kind: 'follow_up_enrolled' })
-      account.conversations.tagged_with('seguimiento').pluck(:id) | enrolled.distinct.pluck(:conversation_id)
+      account.conversations.tagged_with(setting.follow_up_label).pluck(:id) | enrolled.distinct.pluck(:conversation_id)
     end
+  end
+
+  def setting
+    settings
   end
 
   def latest
@@ -46,10 +50,18 @@ class Arroyo::Commercial::FollowUpList
 
   def schedule_fields(schedule, status)
     next_at = schedule.next_at if status == 'scheduled'
-    { next_at: next_at&.iso8601, next_step: (schedule.sent_count + 1 if next_at), due_today: next_at.present? && schedule.due?,
-      enrolled_at: schedule&.enrolled_at&.iso8601, finished_at: (schedule.finished_at&.iso8601 if status == 'finished'),
+    { next_at: next_at&.iso8601, next_step: next_step(schedule, next_at), due_today: next_at.present? && schedule.due?,
+      enrolled_at: schedule&.enrolled_at&.iso8601, finished_at: finished_at(schedule, status),
       blocked_reason: blocked_reason(schedule, status), can_send_now: status == 'scheduled' && schedule.allowed?,
       can_reschedule: next_at.present?, can_enroll: status == 'unenrolled' }
+  end
+
+  def next_step(schedule, next_at)
+    schedule.sent_count + 1 if next_at
+  end
+
+  def finished_at(schedule, status)
+    schedule.finished_at&.iso8601 if status == 'finished'
   end
 
   def status(schedule)

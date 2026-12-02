@@ -15,6 +15,12 @@ RSpec.describe Arroyo::Commercial::FollowUpMessageService do
           { name: 'Julieta Peralta', alias: 'Juli' },
           { name: 'Marcos Peralta', alias: 'Marcos' }
         ]
+      },
+      post_sale: {
+        rubros: [
+          { label: 'bici', key: 'bike', product: 'una bicicleta', post_sale_product: 'tu bicicleta' },
+          { label: 'aparatosgim', key: 'gym', product: 'equipamiento de gimnasio', post_sale_product: 'tu equipo' }
+        ]
       }
     )
     setting.save!

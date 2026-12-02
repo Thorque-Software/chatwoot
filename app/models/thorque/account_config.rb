@@ -4,6 +4,7 @@
 # Arroyo se obtiene con la fachada de compatibilidad en la siguiente fase.
 class Thorque::AccountConfig < ApplicationRecord
   include Thorque::LegacyAccountConfigView
+  include Thorque::AccountLabels
 
   self.table_name = 'thorque_account_configs'
 
@@ -31,7 +32,8 @@ class Thorque::AccountConfig < ApplicationRecord
       'do_not_contact' => 'no-contactar',
       'cancelled' => 'venta-cancelada',
       'manual_follow_up' => 'seguimiento-manual',
-      'repurchase' => 'recompra'
+      'repurchase' => 'recompra',
+      'inactive' => 'inactivo'
     },
     'modules' => {
       'sales_panel' => {

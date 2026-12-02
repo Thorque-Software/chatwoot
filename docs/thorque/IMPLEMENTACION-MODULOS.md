@@ -104,13 +104,21 @@ Pendiente para una próxima iteración:
 
 ## Corte 3 — Valores de Arroyo a configuración
 
-- Etiquetas por rol en todos los servicios.
-- Plantillas y rubros por cliente.
-- Aliases de vendedores sin defaults de Arroyo.
-- Eliminación de `window_keeper` y de las tablas `arroyo_social_*`.
+Implementado:
+
+- Etiquetas por rol en todos los servicios (`do_not_contact`, `cancelled`, `follow_up`, `manual_follow_up`, `inactive`, `won`, `lost` y `lost_legacy`).
+- Rubros por cliente para seguimientos y postventa.
+- Plantillas de postventa leídas desde la configuración del cliente, no desde `postventa_<etapa>`.
+- Aliases de vendedores: los clientes nuevos arrancan sin aliases; el backfill conserva los de Arroyo.
+
+Pendiente de limpieza (Fase 3.5):
+
+- Eliminar la sección muerta `window_keeper`.
+- Eliminar las tablas `arroyo_social_*` sin uso.
 
 ## Estado
 
 - Corte 1: implementado en la rama `feat/thorque-modules`. Specs y backfill probados contra Postgres de prueba.
-- Corte 2: implementado en la misma rama. La suite de Arroyo y la pantalla de Super Admin pasan (194 ejemplos).
-- Corte 3: pendiente (etiquetas, plantillas y rubros hardcodeados).
+- Corte 2: implementado en la misma rama. La suite de Arroyo y la pantalla de Super Admin pasan.
+- Corte 3: implementado: etiquetas y rubros salen de la configuración, y las plantillas de postventa usan el nombre configurado. 212 ejemplos, 0 fallas.
+- Validación con datos reales: se restauró el dump de producción en una base de prueba, se corrieron las migraciones y el backfill dejó la cuenta 1 con `lost=noquierenada`, `vendido`, aliases de Arroyo, rubros `bici`/`aparatosgim` y token de Meta copiado.

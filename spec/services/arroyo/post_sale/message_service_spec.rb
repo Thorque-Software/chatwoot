@@ -14,7 +14,18 @@ RSpec.describe Arroyo::PostSale::MessageService do
                       'components' => [{ 'type' => 'BODY', 'text' => 'Hola, soy {{asesor}}. ¿Cómo va {{producto}}?' }]
                     }])
     setting = Arroyo::Setting.for(account)
-    setting.merge_config(post_sale: { enabled: true, alert_user_ids: [seller.id] }, agent_panel: { enabled: true })
+    setting.merge_config(
+      post_sale: {
+        enabled: true,
+        alert_user_ids: [seller.id],
+        stages: {
+          d1: { template: 'postventa_d1' },
+          d7: { template: 'postventa_d7' },
+          d30: { template: 'postventa_d30' }
+        }
+      },
+      agent_panel: { enabled: true }
+    )
     setting.save!
   end
 

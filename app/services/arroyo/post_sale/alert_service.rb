@@ -19,12 +19,16 @@ class Arroyo::PostSale::AlertService
     follow_up.update!(manual_status: 'pending', alerted_at: Time.current, alert_assignee_id: users.first&.id)
     message = Messages::MessageBuilder.new(nil, follow_up.conversation, note_params(users)).perform
     follow_up.update!(alert_message: message)
-    follow_up.conversation.with_lock { follow_up.conversation.add_labels(['seguimiento-manual']) }
+    follow_up.conversation.with_lock { follow_up.conversation.add_labels([setting.manual_follow_up_label]) }
+  end
+
+  def setting
+    @setting ||= Arroyo::Setting.for(follow_up.purchase.account)
   end
 
   def recipients
     purchase = follow_up.purchase
-    ids = Arroyo::Setting.for(purchase.account).section(:post_sale)['alert_user_ids']
+    ids = setting.section(:post_sale)['alert_user_ids']
     allowed = purchase.account.administrators.pluck(:id) + purchase.inbox.members.pluck(:id)
     users = purchase.account.users.where(id: ids & allowed).to_a
     users.sort_by { |user| user.id == purchase.seller_id ? 0 : 1 }

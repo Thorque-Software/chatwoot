@@ -2,14 +2,11 @@ class Arroyo::Commercial::TemplateService < Arroyo::PostSale::TemplateService
   NAMES = %w[seg_dia_1 seg_dia_3 seg_dia_5].freeze
   def initialize(opportunity:, step:)
     @step = step
-    labels = opportunity.conversation.label_list
-    rubro = 'generic'
-    rubro = 'bike' if labels.include?('bici')
-    rubro = 'gym' if labels.include?('aparatosgim')
-    # Las plantillas seg_dia_* son es_AR: el producto va siempre en español.
-    product = opportunity.product.presence || I18n.t("arroyo.commercial.products.#{rubro}", locale: :es)
-    purchase = Struct.new(:inbox, :seller, :product).new(opportunity.inbox, opportunity.assignee, product)
     @setting = Arroyo::Setting.for(opportunity.account)
+    rubro = @setting.rubro_for(opportunity.conversation.label_list)
+    # Las plantillas seg_dia_* son es_AR: el producto va siempre en español.
+    product = opportunity.product.presence || rubro['product'] || I18n.t('arroyo.commercial.products.generic', locale: :es)
+    purchase = Struct.new(:inbox, :seller, :product).new(opportunity.inbox, opportunity.assignee, product)
     super(purchase: purchase, stage: 'd1')
   end
 

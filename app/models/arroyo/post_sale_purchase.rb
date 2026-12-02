@@ -17,8 +17,9 @@ class Arroyo::PostSalePurchase < ApplicationRecord
 
   def excluded?
     labels = conversation.label_list + contact.label_list
-    cancelled_at.present? || contact.blocked? || labels.include?('no-contactar') || labels.include?('venta-cancelada') ||
-      conversation.label_list.exclude?(Arroyo::Setting.for(account).section(:post_sale)['trigger_label'])
+    setting = Arroyo::Setting.for(account)
+    cancelled_at.present? || contact.blocked? || labels.intersect?(setting.post_sale_exclusion_labels) ||
+      conversation.label_list.exclude?(setting.section(:post_sale)['trigger_label'])
   end
 
   def cancel_pending!

@@ -4,7 +4,6 @@
 # como atención del vendedor ni lo tome el bot de n8n (que solo responde entrantes en conversaciones pending).
 class Arroyo::Commercial::WindowNudgeService
   KIND = 'window_nudge'.freeze
-  NEVER_LABELS = %w[no-contactar venta-cancelada venta-perdida].freeze
 
   def initialize(opportunity:, now: Time.current)
     @opportunity = opportunity
@@ -61,7 +60,7 @@ class Arroyo::Commercial::WindowNudgeService
   end
 
   def excluded_labels?(conversation)
-    excluded = nudge_config['skip_labels'] + NEVER_LABELS + setting.lost_labels + [setting.section(:post_sale)['trigger_label']]
+    excluded = nudge_config['skip_labels'] + setting.send_exclusion_labels + setting.lost_labels + [setting.section(:post_sale)['trigger_label']]
     (conversation.label_list + conversation.contact.label_list).intersect?(excluded)
   end
 

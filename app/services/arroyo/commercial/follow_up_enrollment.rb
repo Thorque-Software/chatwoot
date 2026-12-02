@@ -8,11 +8,12 @@ class Arroyo::Commercial::FollowUpEnrollment
   def labels(change:, at:, actor:)
     added = Array(change.last) - Array(change.first)
     removed = Array(change.first) - Array(change.last)
-    return unless (added | removed).include?('seguimiento')
+    label = setting.follow_up_label
+    return unless (added | removed).include?(label)
 
     conversation.with_lock do
       opportunity = current
-      if removed.include?('seguimiento')
+      if removed.include?(label)
         pause(at, opportunity, actor)
       else
         resume(at, opportunity, actor)
@@ -21,6 +22,10 @@ class Arroyo::Commercial::FollowUpEnrollment
   end
 
   private
+
+  def setting
+    @setting ||= Arroyo::Setting.for(conversation.account)
+  end
 
   def current
     Arroyo::Commercial::Lifecycle.new(conversation: conversation).current

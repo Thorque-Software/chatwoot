@@ -58,7 +58,11 @@ class Arroyo::Commercial::FollowUpMessageService
 
   def contact_allowed?
     labels = conversation.label_list + conversation.contact.label_list
-    !conversation.contact.blocked? && !labels.intersect?(%w[no-contactar venta-cancelada venta-perdida])
+    !conversation.contact.blocked? && !labels.intersect?(setting.send_exclusion_labels)
+  end
+
+  def setting
+    @setting ||= Arroyo::Setting.for(conversation.account)
   end
 
   def attributes(opportunity)
