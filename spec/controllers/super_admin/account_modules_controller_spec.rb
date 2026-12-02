@@ -12,6 +12,7 @@ RSpec.describe 'Super Admin account modules', type: :request do
         expect(response).to have_http_status(:redirect)
       end
     end
+
   end
 
   describe 'PATCH /super_admin/accounts/:account_id/modules' do
