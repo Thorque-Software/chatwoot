@@ -1,0 +1,72 @@
+require 'rails_helper'
+
+RSpec.describe 'Super Admin account modules', type: :request do
+  let!(:super_admin) { create(:super_admin) }
+  let!(:account) { create(:account) }
+
+  describe 'GET /super_admin/accounts/:account_id/modules' do
+    context 'when it is an unauthenticated user' do
+      it 'redirects to the sign in page' do
+        get "/super_admin/accounts/#{account.id}/modules"
+
+        expect(response).to have_http_status(:redirect)
+      end
+    end
+  end
+
+  describe 'PATCH /super_admin/accounts/:account_id/modules' do
+    before { sign_in(super_admin, scope: :super_admin) }
+
+    it 'updates a module' do
+      patch "/super_admin/accounts/#{account.id}/modules", params: {
+        section: 'module',
+        module: 'post_sale',
+        enabled: '1',
+        config_json: { 'send_hour_local' => 9 }.to_json
+      }
+
+      expect(response).to have_http_status(:redirect)
+      config = Thorque::AccountConfig.for(account)
+      expect(config.module_enabled?(:post_sale)).to be(true)
+      expect(config.module_config(:post_sale)['send_hour_local']).to eq(9)
+    end
+
+    it 'updates the account timezone and labels' do
+      patch "/super_admin/accounts/#{account.id}/modules", params: {
+        section: 'account',
+        timezone: 'America/Argentina/Cordoba',
+        labels_json: { 'lost' => 'no-interesado' }.to_json
+      }
+
+      expect(response).to have_http_status(:redirect)
+      config = Thorque::AccountConfig.for(account)
+      expect(config.timezone).to eq('America/Argentina/Cordoba')
+      expect(config.labels['lost']).to eq('no-interesado')
+    end
+
+    it 'rejects invalid JSON without saving' do
+      patch "/super_admin/accounts/#{account.id}/modules", params: {
+        section: 'module',
+        module: 'post_sale',
+        enabled: '1',
+        config_json: '{'
+      }
+
+      expect(response).to have_http_status(:redirect)
+      expect(flash[:alert]).to be_present
+      expect(Thorque::AccountConfig.for(account)).to be_new_record
+    end
+
+    it 'rejects unknown modules' do
+      patch "/super_admin/accounts/#{account.id}/modules", params: {
+        section: 'module',
+        module: 'unknown',
+        enabled: '1',
+        config_json: '{}'
+      }
+
+      expect(response).to have_http_status(:redirect)
+      expect(flash[:alert]).to be_present
+    end
+  end
+end

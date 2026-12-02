@@ -19,3 +19,18 @@ en:
       email_marketing:
         name: 'Email marketing'
         description: 'Email marketing sends.'
+    admin:
+      modules:
+        title: 'Modules'
+        account: 'Account'
+        timezone: 'Timezone'
+        labels: 'Labels'
+        advanced_json: 'Advanced configuration (JSON)'
+        enabled: 'Enabled'
+        channels: 'Channels'
+        save: 'Save'
+        back: 'Back to account'
+        saved: 'Configuration saved'
+        invalid_json: 'The JSON is not valid'
+        invalid_labels: 'Labels must be a JSON object'
+        unknown_module: 'Unknown module'

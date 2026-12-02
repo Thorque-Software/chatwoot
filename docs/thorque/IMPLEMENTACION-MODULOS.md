@@ -85,11 +85,22 @@ El backfill copia `meta_ads_token` desencriptando con el modelo viejo y encripta
 
 ## Corte 2 — Cambio de fuente y panel
 
-- `Arroyo::Setting` se convierte en fachada de `Thorque::AccountConfig` y expone la vista vieja (`section`, `feature_enabled?`, `config`) para no tocar los 35 llamadores de golpe.
-- Se agrega `SuperAdmin::AccountModulesController` y la pantalla “Módulos”.
-- Se elimina la ruta y el ítem de menú de `Ajustes → Arroyo`.
-- Se migran las validaciones al modelo nuevo.
-- Se actualizan los specs de `Arroyo::Setting`.
+Implementado:
+
+- `Arroyo::Setting` es un alias de `Thorque::AccountConfig`; la vista vieja (`section`, `feature_enabled?`, `label_outcome`, `lost_labels`) vive en `Thorque::LegacyAccountConfigView`.
+- `Thorque::LegacyConfigWriter` traduce los cambios con forma vieja para los specs y el código de transición.
+- Los jobs usan scopes sobre la configuración nueva (`with_follow_ups_enabled`, `with_window_nudge_enabled`).
+- Se agrega `SuperAdmin::AccountModulesController` y la pantalla “Módulos” en el detalle de cuenta.
+- La pantalla tiene un switch por módulo y un editor JSON para la configuración avanzada; la cuenta tiene timezone y etiquetas.
+- Se elimina la ruta, el controlador, la política, la vista y el menú de `Ajustes → Arroyo`.
+- Se eliminan los componentes Vue de configuración de Arroyo.
+- Specs: 194 ejemplos, 0 fallas (incluye toda la suite de Arroyo y la nueva pantalla de Super Admin).
+
+Pendiente para una próxima iteración:
+
+- Reemplazar el editor JSON por formularios generados desde el registro de módulos.
+- Portar las validaciones del modelo viejo al modelo nuevo.
+- Migrar los valores hardcodeados de etiquetas, plantillas y rubros (Corte 3).
 
 ## Corte 3 — Valores de Arroyo a configuración
 
@@ -100,6 +111,6 @@ El backfill copia `meta_ads_token` desencriptando con el modelo viejo y encripta
 
 ## Estado
 
-- Corte 1: implementado en la rama `feat/thorque-modules`. Specs: 27 ejemplos, 0 fallas. RuboCop limpio en los archivos nuevos. Backfill probado contra Postgres de prueba.
-- Corte 2: pendiente.
-- Corte 3: pendiente.
+- Corte 1: implementado en la rama `feat/thorque-modules`. Specs y backfill probados contra Postgres de prueba.
+- Corte 2: implementado en la misma rama. La suite de Arroyo y la pantalla de Super Admin pasan (194 ejemplos).
+- Corte 3: pendiente (etiquetas, plantillas y rubros hardcodeados).

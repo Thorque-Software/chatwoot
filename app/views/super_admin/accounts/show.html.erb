@@ -24,7 +24,8 @@ as well as a link to its edit page.
       <%= content_for(:title) %>
     </h1>
 
-    <div>
+    <div class="flex items-center gap-2">
+      <%= link_to(t('thorque.admin.modules.title'), super_admin_account_modules_path(page.resource), class: "button") %>
       <%= if accessible_action?(page.resource, :edit)
         link_to("Edit", [:edit, namespace, page.resource], class: "button")
       end %>
