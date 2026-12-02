@@ -27,18 +27,19 @@ class Thorque::ConfigMigration
   private
 
   def timezone
-    @legacy['timezone'].presence || defaults['timezone']
+    @legacy['timezone'].presence || Thorque::LegacyConfigDefaults::DEFAULTS['timezone']
   end
 
   def labels
     board = section('funnel_board')
     post_sale = section('post_sale')
+    defaults = Thorque::LegacyConfigDefaults::LABELS
 
-    defaults['labels'].deep_dup.merge(
-      'won' => post_sale['trigger_label'].presence || defaults['labels']['won'],
-      'lost' => board['lost_label'].presence || defaults['labels']['lost'],
+    defaults.deep_dup.merge(
+      'won' => post_sale['trigger_label'].presence || defaults['won'],
+      'lost' => board['lost_label'].presence || defaults['lost'],
       'lost_legacy' => lost_legacy_labels(board),
-      'repurchase' => board['repurchase_label'].presence || defaults['labels']['repurchase']
+      'repurchase' => board['repurchase_label'].presence || defaults['repurchase']
     )
   end
 
@@ -49,24 +50,31 @@ class Thorque::ConfigMigration
   end
 
   def sales_panel
-    agent = section('agent_panel')
-    board = section('funnel_board')
     base = module_defaults('sales_panel')
+    base.merge(agent_panel_values(section('agent_panel'), base))
+        .merge(funnel_board_values(section('funnel_board'), base))
+  end
 
-    base.merge(
+  def agent_panel_values(agent, base)
+    {
       'enabled' => value_or_default(agent['enabled'], base['enabled']),
       'agents_see_only_own' => value_or_default(agent['agents_see_only_own'], base['agents_see_only_own']),
       'hide_native_reports' => value_or_default(agent['hide_native_reports'], base['hide_native_reports']),
       'funnel_enabled' => value_or_default(agent['funnel_enabled'], base['funnel_enabled']),
-      'funnel_board_enabled' => value_or_default(board['enabled'], base['funnel_board_enabled']),
-      'abandon_hours' => value_or_default(board['abandon_hours'], base['abandon_hours']),
-      'info_labels' => value_or_default(board['info_labels'], base['info_labels']),
-      'inboxes' => value_or_default(board['inboxes'], base['inboxes']),
       'seller_ids' => value_or_default(agent['seller_ids'], base['seller_ids']),
       'response_hours' => value_or_default(agent['response_hours'], base['response_hours']),
       'lookback_days' => value_or_default(agent['lookback_days'], base['lookback_days']),
       'legacy_balanced_assignment' => value_or_default(agent['balanced_assignment_enabled'], base['legacy_balanced_assignment'])
-    )
+    }
+  end
+
+  def funnel_board_values(board, base)
+    {
+      'funnel_board_enabled' => value_or_default(board['enabled'], base['funnel_board_enabled']),
+      'abandon_hours' => value_or_default(board['abandon_hours'], base['abandon_hours']),
+      'info_labels' => value_or_default(board['info_labels'], base['info_labels']),
+      'inboxes' => value_or_default(board['inboxes'], base['inboxes'])
+    }
   end
 
   def follow_ups
@@ -160,7 +168,7 @@ class Thorque::ConfigMigration
   end
 
   def section(name)
-    @legacy[name] || {}
+    Thorque::LegacyConfigDefaults::DEFAULTS.fetch(name, {}).deep_merge(@legacy[name] || {})
   end
 
   def module_defaults(key)

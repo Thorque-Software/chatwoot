@@ -100,6 +100,6 @@ El backfill copia `meta_ads_token` desencriptando con el modelo viejo y encripta
 
 ## Estado
 
-- Corte 1: implementado en la rama `feat/thorque-modules` (pendiente de correr la suite en un entorno con Ruby/Postgres).
+- Corte 1: implementado en la rama `feat/thorque-modules`. Specs: 27 ejemplos, 0 fallas. RuboCop limpio en los archivos nuevos. Backfill probado contra Postgres de prueba.
 - Corte 2: pendiente.
 - Corte 3: pendiente.

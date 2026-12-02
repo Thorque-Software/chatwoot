@@ -3,6 +3,8 @@
 # El JSONB guarda la forma nueva (version + labels + modules). La forma vieja de
 # Arroyo se obtiene con la fachada de compatibilidad en la siguiente fase.
 class Thorque::AccountConfig < ApplicationRecord
+  self.table_name = 'thorque_account_configs'
+
   VERSION = 1
 
   MODULE_KEYS = %w[

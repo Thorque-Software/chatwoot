@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe Thorque::ConfigMigration do
+  subject(:migrated) { described_class.new(legacy_config).perform }
+
   let(:legacy_config) do
     {
       'timezone' => 'America/Argentina/Buenos_Aires',
@@ -54,8 +56,6 @@ RSpec.describe Thorque::ConfigMigration do
     }
   end
 
-  subject(:migrated) { described_class.new(legacy_config).perform }
-
   it 'keeps the account timezone' do
     expect(migrated['timezone']).to eq('America/Argentina/Buenos_Aires')
   end
@@ -70,10 +70,10 @@ RSpec.describe Thorque::ConfigMigration do
       )
     end
 
-    it 'uses no-interesado for an empty legacy config' do
+    it 'uses the Arroyo lost default for an empty legacy config' do
       labels = described_class.new({}).perform['labels']
 
-      expect(labels['lost']).to eq('no-interesado')
+      expect(labels['lost']).to eq('noquierenada')
     end
 
     it 'does not duplicate the historical label when it is already the lost label' do
@@ -135,6 +135,20 @@ RSpec.describe Thorque::ConfigMigration do
     it 'moves ads attribution and email marketing' do
       expect(migrated['modules']['ads_attribution']).to eq('enabled' => true)
       expect(migrated['modules']['email_marketing']).to include('enabled' => false, 'max_per_hour' => 100)
+    end
+  end
+
+  describe 'legacy defaults' do
+    subject(:migrated) { described_class.new({}).perform }
+
+    it 'keeps the Arroyo post-sale templates when the stored config is partial' do
+      expect(migrated.dig('modules', 'post_sale', 'stages', 'd1', 'template')).to eq('postventa_d1')
+      expect(migrated.dig('modules', 'post_sale', 'stages', 'd7', 'template')).to eq('postventa_d7')
+      expect(migrated.dig('modules', 'post_sale', 'stages', 'd30', 'template')).to eq('postventa_d30')
+    end
+
+    it 'keeps the Arroyo seller aliases' do
+      expect(migrated.dig('modules', 'follow_ups', 'aliases').map { |alias_item| alias_item['alias'] }).to eq(%w[Juli Marcos])
     end
   end
 end
