@@ -1,0 +1,143 @@
+<%
+  examples = {
+    'sales_panel' => {
+      'seller_ids' => [1, 2],
+      'inboxes' => [{ 'id' => 1, 'name' => 'Ventas' }],
+      'info_labels' => [{ 'label' => 'cotizado', 'enabled' => true }]
+    },
+    'follow_ups' => {
+      'aliases' => [{ 'name' => 'Julieta Peralta', 'alias' => 'Juli' }]
+    },
+    'post_sale' => {
+      'send_hour_local' => 10,
+      'stages' => {
+        'd1' => { 'days' => 1, 'template' => 'postventa_d1' },
+        'd7' => { 'days' => 7, 'template' => 'postventa_d7' },
+        'd30' => { 'days' => 30, 'template' => 'postventa_d30' }
+      }
+    },
+    'window_nudge' => {
+      'morning_time' => '08:30',
+      'evening_time' => '19:00',
+      'margin_minutes' => 30,
+      'skip_labels' => %w[seguimiento cuota]
+    },
+    'email_marketing' => {
+      'max_per_hour' => 100,
+      'max_per_day' => 400,
+      'footer_html' => '<p>Razón social y dirección</p>'
+    }
+  }
+%>
+
+<div class="space-y-6 text-sm text-n-slate-11">
+  <p><%= t('thorque.admin.modules.guide.intro', locale: :es, default: '') %></p>
+
+  <section class="space-y-2">
+    <h3 class="text-base font-semibold text-n-slate-12">
+      <%= t('thorque.admin.modules.guide.save.title', locale: :es, default: '') %>
+    </h3>
+    <ul class="list-disc space-y-1 ps-5">
+      <% Array(t('thorque.admin.modules.guide.save.items', locale: :es, default: [])).each do |item| %>
+        <li><%= item %></li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h3 class="text-base font-semibold text-n-slate-12">
+      <%= t('thorque.admin.modules.guide.json.title', locale: :es, default: '') %>
+    </h3>
+    <ul class="list-disc space-y-1 ps-5">
+      <% Array(t('thorque.admin.modules.guide.json.items', locale: :es, default: [])).each do |item| %>
+        <li><%= item %></li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h3 class="text-base font-semibold text-n-slate-12">
+      <%= t('thorque.admin.modules.guide.account.title', locale: :es, default: '') %>
+    </h3>
+    <ul class="list-disc space-y-1 ps-5">
+      <% Array(t('thorque.admin.modules.guide.account.items', locale: :es, default: [])).each do |item| %>
+        <li><%= item %></li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h3 class="text-base font-semibold text-n-slate-12">
+      <%= t('thorque.admin.modules.guide.labels.title', locale: :es, default: '') %>
+    </h3>
+    <p><%= t('thorque.admin.modules.guide.labels.intro', locale: :es, default: '') %></p>
+    <ul class="list-disc space-y-1 ps-5">
+      <% Array(t('thorque.admin.modules.guide.labels.items', locale: :es, default: [])).each do |item| %>
+        <li><%= item %></li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="space-y-3">
+    <h3 class="text-base font-semibold text-n-slate-12">
+      <%= t('thorque.admin.modules.guide.modules_title', locale: :es, default: '') %>
+    </h3>
+
+    <% @modules.each do |mod| %>
+      <div class="rounded border border-n-weak bg-n-background p-3">
+        <h4 class="text-sm font-semibold text-n-slate-12">
+          <%= t(mod.name_key, locale: :es) %>
+          <code class="rounded bg-n-alpha-2 px-1 py-0.5 font-mono text-xs text-n-slate-11"><%= mod.key %></code>
+        </h4>
+        <p class="mt-1"><%= t("thorque.admin.modules.guide.modules.#{mod.key}.what", locale: :es, default: '') %></p>
+
+        <% options = Array(t("thorque.admin.modules.guide.modules.#{mod.key}.options", locale: :es, default: [])) %>
+        <% if options.any? %>
+          <ul class="mt-2 list-disc space-y-1 ps-5">
+            <% options.each do |option| %>
+              <li><%= option %></li>
+            <% end %>
+          </ul>
+        <% end %>
+
+        <p class="mt-2"><%= t("thorque.admin.modules.guide.modules.#{mod.key}.how", locale: :es, default: '') %></p>
+
+        <% if examples[mod.key] %>
+          <p class="mt-3 text-xs font-medium text-n-slate-12">
+            <%= t('thorque.admin.modules.guide.example_caption', locale: :es, default: '') %>
+          </p>
+          <pre class="mt-1 overflow-x-auto rounded bg-n-alpha-2 p-3 font-mono text-xs text-n-slate-12"><code><%= h(JSON.pretty_generate(examples[mod.key])) %></code></pre>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="space-y-2">
+    <h3 class="text-base font-semibold text-n-slate-12">
+      <%= t('thorque.admin.modules.guide.dependencies.title', locale: :es, default: '') %>
+    </h3>
+    <ul class="list-disc space-y-1 ps-5">
+      <% Array(t('thorque.admin.modules.guide.dependencies.items', locale: :es, default: [])).each do |item| %>
+        <li><%= item %></li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h3 class="text-base font-semibold text-n-slate-12">
+      <%= t('thorque.admin.modules.guide.equivalence.title', locale: :es, default: '') %>
+    </h3>
+    <ul class="list-disc space-y-1 ps-5">
+      <% Array(t('thorque.admin.modules.guide.equivalence.items', locale: :es, default: [])).each do |item| %>
+        <li><%= item %></li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h3 class="text-base font-semibold text-n-slate-12">
+      <%= t('thorque.admin.modules.guide.token.title', locale: :es, default: '') %>
+    </h3>
+    <p><%= t('thorque.admin.modules.guide.token.body', locale: :es, default: '') %></p>
+  </section>
+</div>

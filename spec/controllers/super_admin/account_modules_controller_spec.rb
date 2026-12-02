@@ -21,6 +21,7 @@ RSpec.describe 'Super Admin account modules', type: :request do
 
         expect(response).to have_http_status(:success)
         expect(response.body).to include(I18n.t('thorque.admin.modules.title'))
+        expect(response.body).to include('Guía de configuración de Arroyo')
       end
     end
   end
@@ -53,6 +54,43 @@ RSpec.describe 'Super Admin account modules', type: :request do
       config = Thorque::AccountConfig.for(account)
       expect(config.timezone).to eq('America/Argentina/Cordoba')
       expect(config.labels['lost']).to eq('no-interesado')
+    end
+
+    it 'stores a Meta ads token' do
+      patch "/super_admin/accounts/#{account.id}/modules", params: {
+        section: 'account',
+        labels_json: { 'lost' => 'no-interesado' }.to_json,
+        meta_ads_token: 'secret-token'
+      }
+
+      expect(response).to have_http_status(:redirect)
+      expect(Thorque::AccountConfig.for(account).meta_ads_token).to eq('secret-token')
+    end
+
+    it 'keeps the current Meta ads token when the field is blank' do
+      Thorque::AccountConfig.for(account).update!(meta_ads_token: 'existing-token')
+
+      patch "/super_admin/accounts/#{account.id}/modules", params: {
+        section: 'account',
+        labels_json: { 'lost' => 'no-interesado' }.to_json,
+        meta_ads_token: ''
+      }
+
+      expect(response).to have_http_status(:redirect)
+      expect(Thorque::AccountConfig.for(account).meta_ads_token).to eq('existing-token')
+    end
+
+    it 'clears the Meta ads token' do
+      Thorque::AccountConfig.for(account).update!(meta_ads_token: 'existing-token')
+
+      patch "/super_admin/accounts/#{account.id}/modules", params: {
+        section: 'account',
+        labels_json: { 'lost' => 'no-interesado' }.to_json,
+        clear_meta_ads_token: '1'
+      }
+
+      expect(response).to have_http_status(:redirect)
+      expect(Thorque::AccountConfig.for(account).meta_ads_token).to be_nil
     end
 
     it 'rejects invalid JSON without saving' do

@@ -14,6 +14,18 @@
 
 <section class="main-content__body">
   <div class="space-y-6">
+    <details class="rounded border border-n-weak bg-n-slate-1 p-4">
+      <summary class="cursor-pointer text-lg font-medium text-n-slate-12">
+        <%= t('thorque.admin.modules.guide.title', locale: :es, default: 'Guía de configuración de Arroyo (español)') %>
+      </summary>
+      <p class="mt-2 text-sm text-n-slate-11">
+        <%= t('thorque.admin.modules.guide.teaser', locale: :es, default: 'Qué hace cada módulo, qué opciones tiene y cómo se guarda.') %>
+      </p>
+      <div class="mt-4">
+        <%= render 'guide' %>
+      </div>
+    </details>
+
     <div class="rounded border border-n-weak bg-n-slate-1 p-4">
       <h2 class="mb-2 text-lg font-medium text-n-slate-12">
         <%= t('thorque.admin.modules.account') %>
@@ -31,6 +43,24 @@
           <%= label_tag :labels_json, t('thorque.admin.modules.labels'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
           <%= text_area_tag :labels_json, JSON.pretty_generate(@config.labels), rows: 12,
                             class: 'w-full rounded border border-n-weak bg-n-background px-3 py-2 font-mono text-sm text-n-slate-12' %>
+        </div>
+
+        <div>
+          <%= label_tag :meta_ads_token, t('thorque.admin.modules.meta_ads_token'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
+          <%= password_field_tag :meta_ads_token, nil,
+                                 autocomplete: 'new-password',
+                                 spellcheck: false,
+                                 placeholder: @config.meta_ads_token.present? ? t('thorque.admin.modules.meta_ads_token_saved') : t('thorque.admin.modules.meta_ads_token_placeholder'),
+                                 class: 'w-full rounded border border-n-weak bg-n-background px-3 py-2 text-sm text-n-slate-12' %>
+          <p class="mt-1 text-xs text-n-slate-11">
+            <%= t('thorque.admin.modules.meta_ads_token_help') %>
+          </p>
+          <% if @config.meta_ads_token.present? %>
+            <label class="mt-2 flex items-center gap-2 text-sm text-n-slate-12">
+              <%= check_box_tag :clear_meta_ads_token, '1', false %>
+              <%= t('thorque.admin.modules.meta_ads_token_clear') %>
+            </label>
+          <% end %>
         </div>
 
         <%= submit_tag t('thorque.admin.modules.save'), class: 'button' %>
@@ -68,6 +98,11 @@
             <p class="text-xs text-n-slate-11">
               <%= t('thorque.admin.modules.channels') %>: <%= mod.channels.join(', ') %>
             </p>
+            <% if mod.key == 'ads_attribution' %>
+              <p class="mt-2 text-xs text-n-slate-11">
+                <%= t('thorque.admin.modules.meta_ads_token_hint') %>
+              </p>
+            <% end %>
           </div>
 
           <span class="rounded bg-n-alpha-2 px-2 py-1 text-xs font-medium uppercase text-n-slate-11">

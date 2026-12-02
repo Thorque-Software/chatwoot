@@ -36,3 +36,129 @@ es:
         invalid_json: 'El JSON no es válido'
         invalid_labels: 'Las etiquetas deben ser un objeto JSON'
         unknown_module: 'Módulo desconocido'
+        meta_ads_token: 'Token de Meta (atribución de anuncios)'
+        meta_ads_token_placeholder: 'Pegá un token nuevo'
+        meta_ads_token_saved: 'Ya hay un token guardado. Pegá uno nuevo solo para reemplazarlo.'
+        meta_ads_token_help: 'Token de un usuario del sistema con permiso ads_read. Se usa para resolver campaña, conjunto y anuncio. Si lo dejás vacío, se conserva el token actual.'
+        meta_ads_token_clear: 'Borrar el token guardado'
+        meta_ads_token_hint: 'El token de Meta se carga en la sección Cuenta.'
+        guide:
+          title: 'Guía de configuración de Arroyo (español)'
+          teaser: 'Qué hace cada módulo, qué opciones tiene y cómo se guarda. Abrí esta guía para ver el detalle.'
+          intro: 'Esta guía explica las opciones que antes estaban repartidas en la configuración de Arroyo. El panel guarda una configuración nueva por cuenta y mantiene compatibilidad con las etiquetas y los flujos actuales.'
+          save:
+            title: 'Cómo se guarda'
+            items:
+              - 'Cada tarjeta guarda su propio bloque. El interruptor "Prendido" y el JSON avanzado se guardan juntos con el botón Guardar de esa tarjeta.'
+              - 'El bloque Cuenta guarda la zona horaria, las etiquetas y el token de Meta.'
+              - 'El JSON se fusiona con la configuración guardada: si borrás una clave, el valor anterior puede seguir existiendo. Cambiá el valor en lugar de borrar la clave.'
+              - 'Si el JSON no es válido, no se guarda nada de ese bloque y volvés al panel con un error.'
+          json:
+            title: 'Cómo editar el JSON avanzado'
+            items:
+              - 'Usá JSON válido: comillas dobles, sin comentarios, booleanos true o false y números sin comillas.'
+              - 'Los IDs de usuarios y bandejas son los de esta cuenta. Los ves en las secciones Usuarios y Bandejas del panel.'
+              - 'El interruptor controla enabled; no hace falta escribirlo en el JSON. El campo avanzado ya trae las demás claves.'
+              - 'Los ejemplos de abajo son parciales: el formulario ya muestra la configuración completa. Reemplazá los IDs y los nombres de plantilla por los reales.'
+          account:
+            title: 'Cuenta: zona horaria, etiquetas y token'
+            items:
+              - 'Zona horaria: identificador IANA, por ejemplo America/Argentina/Buenos_Aires. Se usa para las horas de envío y para agrupar el panel por día.'
+              - 'Etiquetas: son las etiquetas de Chatwoot que usan los flujos de Arroyo. Si cambiás una, creá o renombrá la etiqueta en Chatwoot; las conversaciones viejas conservan la etiqueta anterior.'
+              - 'Token de Meta: se usa solo para Atribución de anuncios. No se muestra en el panel; dejalo vacío para conservar el actual o tildá Borrar para eliminarlo.'
+          labels:
+            title: 'Etiquetas de la cuenta'
+            intro: 'Estas claves reemplazan las etiquetas que antes estaban dentro del embudo y de Postventa. No las repitas en el JSON de los módulos.'
+            items:
+              - 'won: etiqueta de venta. Dispara el registro de compra y el flujo de Postventa. En Arroyo es vendido.'
+              - 'lost: etiqueta de venta perdida. En Arroyo es noquierenada; para clientes nuevos el default es no-interesado.'
+              - 'lost_legacy: lista de etiquetas históricas de venta perdida. En Arroyo es ["venta-perdida"]. Se usa para exclusiones y para no reescribir conversaciones viejas.'
+              - 'follow_up: etiqueta de seguimiento comercial.'
+              - 'do_not_contact: bloquea los seguimientos automáticos.'
+              - 'cancelled: venta cancelada; también bloquea seguimientos.'
+              - 'manual_follow_up: seguimiento manual.'
+              - 'repurchase: se aplica sola en la segunda compra.'
+              - 'inactive: conversación inactiva.'
+          modules_title: 'Qué hace cada módulo'
+          example_caption: 'Ejemplo parcial de JSON (el interruptor enabled no va en el JSON):'
+          modules:
+            sales_panel:
+              what: 'Panel de vendedores y embudo comercial. Muestra la actividad diaria, el reparto y el tablero del embudo.'
+              options:
+                - 'agents_see_only_own: los vendedores ven solo su propia actividad.'
+                - 'hide_native_reports: oculta los reportes nativos del menú.'
+                - 'funnel_enabled: habilita el embudo comercial; es la base del tablero, los seguimientos y el aviso de ventana.'
+                - 'funnel_board_enabled: muestra el tablero del embudo dentro del panel.'
+                - 'abandon_hours: horas desde el aviso de ventana para considerar abandonada una consulta.'
+                - 'info_labels: etiquetas informativas del tablero; array de objetos con label y enabled.'
+                - 'inboxes: bandejas que aparecen en el filtro por número; array de objetos con id y name. Vacío significa todas.'
+                - 'seller_ids: IDs de usuarios vendedores para el reparto; array de IDs.'
+                - 'response_hours: plazo de respuesta en horas laborables.'
+                - 'lookback_days: días de historial que mira el reparto.'
+                - 'legacy_balanced_assignment: reparto equilibrado con historial; es el viejo balanced_assignment_enabled.'
+              how: 'Prendé el interruptor, editá el JSON si hace falta y guardá. Para que el tablero y el aviso de ventana funcionen, funnel_enabled y funnel_board_enabled deben estar en true.'
+            follow_ups:
+              what: 'Seguimientos comerciales automáticos desde Chatwoot. Se envían todos los días a las 10:00 hora Argentina con las plantillas seg_dia_1, seg_dia_3 y seg_dia_5.'
+              options:
+                - 'aliases: firmas de los asesores; array de objetos con name (nombre en Chatwoot) y alias (firma en el mensaje). Sin alias se usa el nombre completo.'
+              how: 'Prendé el interruptor y guardá. Requiere el embudo comercial activo (sales_panel.funnel_enabled).'
+            post_sale:
+              what: 'Postventa D1/D7/D30 y alertas. La compra se registra cuando se aplica la etiqueta de venta (labels.won); desde esa fecha se programan las etapas.'
+              options:
+                - 'send_hour_local: hora local de envío, de 0 a 23. Default 10.'
+                - 'skip_sundays: pasa los envíos del domingo al lunes.'
+                - 'stages: objeto con d1, d7 y d30; cada etapa tiene days (días desde la compra) y template (plantilla aprobada de Meta).'
+                - 'delivery_timeout_hours: horas para confirmar la entrega; si no se confirma, se genera una tarea de alerta. Default 6.'
+                - 'alert_user_ids: IDs de usuarios que se mencionan en la alerta; array.'
+                - 'alert_email: si es true, el flujo puede enviar además alertas por email. Default false.'
+                - 'rubros: array de objetos con label, key, product y post_sale_product; elige el producto según la etiqueta de la conversación.'
+                - 'default_rubro, generic_product y generic_post_sale_product: valores de respaldo cuando ninguna etiqueta de rubro coincide.'
+              how: 'Prendé el interruptor, ajustá las etapas y guardá. La etiqueta de venta no va en este JSON: se configura en Cuenta > Etiquetas (won). Usá plantillas aprobadas en Meta.'
+            window_nudge:
+              what: 'Aviso único antes de que cierre la ventana de 24 h. Se manda si el vendedor escribió último y el cliente todavía no respondió.'
+              options:
+                - 'text: mensaje del aviso; podés usar variables como {{contact.first_name}}.'
+                - 'morning_time y evening_time: horarios de la mañana y límite de la tarde; la hora de la mañana debe ser anterior al límite de la tarde.'
+                - 'margin_minutes: minutos de margen antes del cierre de la ventana.'
+                - 'skip_sundays: no manda avisos los domingos.'
+                - 'skip_labels: etiquetas excluidas; array de etiquetas.'
+              how: 'Prendé el interruptor y guardá. Requiere funnel_enabled y funnel_board_enabled en Panel de vendedores.'
+            ads_attribution:
+              what: 'Atribución de anuncios de Meta Click-to-WhatsApp. Guarda de qué anuncio viene cada lead.'
+              options:
+                - 'El módulo solo tiene el interruptor enabled. El token de Meta se carga en Cuenta.'
+                - 'Con token, además del ID del anuncio se resuelven campaña, conjunto y anuncio. Sin token, solo se guarda el ID.'
+              how: 'Prendé el interruptor y cargá o actualizá el token en Cuenta. El token necesita el permiso ads_read.'
+            email_marketing:
+              what: 'Campañas de email enviadas desde una bandeja de email con SMTP configurado.'
+              options:
+                - 'max_per_hour: máximo de emails por hora.'
+                - 'max_per_day: máximo de emails por día.'
+                - 'footer_html: pie HTML de cada campaña; el link de baja se agrega solo.'
+              how: 'Prendé el interruptor, ajustá los topes y el pie, y guardá. Requiere una bandeja de email con SMTP.'
+          dependencies:
+            title: 'Dependencias prácticas'
+            items:
+              - 'Panel de vendedores: funnel_enabled habilita el embudo comercial. El tablero necesita además funnel_board_enabled.'
+              - 'Seguimientos: requieren el embudo comercial activo.'
+              - 'Aviso de ventana: requiere el embudo comercial y el tablero del embudo activos.'
+              - 'Postventa: usa labels.won como etiqueta de venta y plantillas aprobadas de Meta.'
+              - 'Atribución de anuncios: sin token funciona solo con el ID del anuncio; con token necesita ads_read.'
+              - 'Email marketing: requiere una bandeja de email con SMTP propio.'
+          equivalence:
+            title: 'Equivalencias con la configuración vieja'
+            items:
+              - 'agent_panel pasa a sales_panel.'
+              - 'agent_panel.balanced_assignment_enabled pasa a sales_panel.legacy_balanced_assignment.'
+              - 'funnel_board.enabled pasa a sales_panel.funnel_board_enabled.'
+              - 'funnel_board.abandon_hours, info_labels e inboxes pasan a sales_panel.'
+              - 'funnel_board.lost_label pasa a labels.lost.'
+              - 'funnel_board.repurchase_label pasa a labels.repurchase.'
+              - 'funnel_board.window_nudge pasa al módulo window_nudge.'
+              - 'post_sale.trigger_label pasa a labels.won.'
+              - 'General > zona horaria pasa a Cuenta > Zona horaria.'
+              - 'Ads attribution > token pasa a Cuenta > Token de Meta.'
+              - 'follow_up pasa a follow_ups; post_sale y email_marketing conservan el nombre.'
+          token:
+            title: 'Token de Meta: cómo se maneja'
+            body: 'El token no se muestra por seguridad. Si ya hay uno guardado, el campo aparece vacío con un aviso; pegá uno nuevo solo para reemplazarlo. Para eliminarlo, tildá Borrar el token guardado y guardá. Sin token, Atribución de anuncios sigue guardando el ID del anuncio, pero no resuelve los nombres de campaña, conjunto y anuncio.'

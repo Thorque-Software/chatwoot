@@ -44,7 +44,17 @@ class SuperAdmin::AccountModulesController < SuperAdmin::ApplicationController
     changes['timezone'] = timezone if timezone
 
     @config.merge_raw_config(changes)
+    update_meta_ads_token
     save_config
+  end
+
+  def update_meta_ads_token
+    if params[:clear_meta_ads_token].to_s == '1'
+      @config.meta_ads_token = nil
+    else
+      token = params[:meta_ads_token].to_s.strip
+      @config.meta_ads_token = token if token.present?
+    end
   end
 
   def parse_json(value)

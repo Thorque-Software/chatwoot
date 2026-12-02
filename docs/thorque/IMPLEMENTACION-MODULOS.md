@@ -91,7 +91,9 @@ Implementado:
 - `Thorque::LegacyConfigWriter` traduce los cambios con forma vieja para los specs y el código de transición.
 - Los jobs usan scopes sobre la configuración nueva (`with_follow_ups_enabled`, `with_window_nudge_enabled`).
 - Se agrega `SuperAdmin::AccountModulesController` y la pantalla “Módulos” en el detalle de cuenta.
-- La pantalla tiene un switch por módulo y un editor JSON para la configuración avanzada; la cuenta tiene timezone y etiquetas.
+- La pantalla tiene un switch por módulo y un editor JSON para la configuración avanzada; la cuenta tiene timezone, etiquetas y token de Meta.
+- El panel incluye una guía en español que explica cada opción, cómo editarla y las equivalencias con la configuración vieja.
+- El token de Meta se administra en Cuenta; no se muestra, se puede reemplazar o borrar.
 - Se elimina la ruta, el controlador, la política, la vista y el menú de `Ajustes → Arroyo`.
 - Se eliminan los componentes Vue de configuración de Arroyo.
 - Specs: 194 ejemplos, 0 fallas (incluye toda la suite de Arroyo y la nueva pantalla de Super Admin).
@@ -121,4 +123,5 @@ Pendiente de limpieza (Fase 3.5):
 - Corte 1: implementado en la rama `feat/thorque-modules`. Specs y backfill probados contra Postgres de prueba.
 - Corte 2: implementado en la misma rama. La suite de Arroyo y la pantalla de Super Admin pasan.
 - Corte 3: implementado: etiquetas y rubros salen de la configuración, y las plantillas de postventa usan el nombre configurado. 212 ejemplos, 0 fallas.
+- Panel de módulos: guía en español y token de Meta en Cuenta. Spec del panel: 9 ejemplos, 0 fallas.
 - Validación con datos reales: se restauró el dump de producción en una base de prueba, se corrieron las migraciones y el backfill dejó la cuenta 1 con `lost=noquierenada`, `vendido`, aliases de Arroyo, rubros `bici`/`aparatosgim` y token de Meta copiado.
