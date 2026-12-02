@@ -12,7 +12,10 @@ RSpec.describe 'Arroyo commercial follow-ups API', type: :request do
 
   def configure(funnel:)
     setting = Arroyo::Setting.for(account)
-    setting.merge_config(agent_panel: { enabled: true, funnel_enabled: funnel, seller_ids: [seller.id] })
+    setting.merge_config(
+      agent_panel: { enabled: true, funnel_enabled: funnel, seller_ids: [seller.id] },
+      follow_up: { aliases: [{ name: 'Marcos Peralta', alias: 'Marcos' }] }
+    )
     setting.save!
   end
 

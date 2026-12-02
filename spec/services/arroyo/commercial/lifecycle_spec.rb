@@ -87,7 +87,7 @@ RSpec.describe Arroyo::Commercial::Lifecycle do
   describe 'panel funnel' do
     def enable_board
       setting = Arroyo::Setting.for(account)
-      setting.merge_config(funnel_board: { enabled: true })
+      setting.merge_config(funnel_board: { enabled: true, lost_label: 'noquierenada' })
       setting.save!
     end
 

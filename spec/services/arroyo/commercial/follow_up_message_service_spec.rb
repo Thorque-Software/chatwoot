@@ -8,7 +8,15 @@ RSpec.describe Arroyo::Commercial::FollowUpMessageService do
 
   before do
     setting = Arroyo::Setting.for(account)
-    setting.merge_config(agent_panel: { enabled: true, funnel_enabled: true, seller_ids: [seller.id] })
+    setting.merge_config(
+      agent_panel: { enabled: true, funnel_enabled: true, seller_ids: [seller.id] },
+      follow_up: {
+        aliases: [
+          { name: 'Julieta Peralta', alias: 'Juli' },
+          { name: 'Marcos Peralta', alias: 'Marcos' }
+        ]
+      }
+    )
     setting.save!
     channel.update!(message_templates: %w[seg_dia_1 seg_dia_3 seg_dia_5].map do |name|
       { name: name, language: 'es_AR', status: 'APPROVED', category: 'MARKETING', parameter_format: 'NAMED',

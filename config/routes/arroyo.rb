@@ -32,7 +32,6 @@ namespace :arroyo do
     post 'follow_ups/:id/resolve', action: :resolve
     post 'conversations/:conversation_id/attributes', action: :merge_attributes
   end
-  resource :settings, only: [:show, :update]
   resource :features, only: [:show]
   resource :agent_panel, only: [:show], controller: 'agent_panel' do
     get :conversations

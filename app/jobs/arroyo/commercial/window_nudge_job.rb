@@ -4,7 +4,7 @@ class Arroyo::Commercial::WindowNudgeJob < ApplicationJob
 
   def perform
     now = Time.current
-    Arroyo::Setting.where("config #>> '{funnel_board,window_nudge,enabled}' = 'true'").includes(:account).find_each do |setting|
+    Arroyo::Setting.with_window_nudge_enabled.includes(:account).find_each do |setting|
       next unless setting.section(:funnel_board)['enabled'] && Arroyo::Commercial::Lifecycle.enabled?(setting.account)
 
       candidates(setting.account, now).find_each do |opportunity|

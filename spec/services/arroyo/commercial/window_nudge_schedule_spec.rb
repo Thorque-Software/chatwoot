@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Arroyo::Commercial::WindowNudgeSchedule do
   let(:zone) { ActiveSupport::TimeZone['America/Argentina/Buenos_Aires'] }
-  let(:config) { Arroyo::FunnelBoardConfig::DEFAULTS['window_nudge'] }
+  let(:config) { Thorque::AccountConfig::DEFAULTS['modules']['window_nudge'] }
   let(:schedule) { described_class.new(config: config, timezone: zone) }
 
   def local(text)

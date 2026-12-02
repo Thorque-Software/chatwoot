@@ -3,6 +3,8 @@
 # El JSONB guarda la forma nueva (version + labels + modules). La forma vieja de
 # Arroyo se obtiene con la fachada de compatibilidad en la siguiente fase.
 class Thorque::AccountConfig < ApplicationRecord
+  include Thorque::LegacyAccountConfigView
+
   self.table_name = 'thorque_account_configs'
 
   VERSION = 1
@@ -16,13 +18,15 @@ class Thorque::AccountConfig < ApplicationRecord
     email_marketing
   ].freeze
 
+  STAGES = %w[d1 d7 d30].freeze
+
   DEFAULTS = {
     'version' => VERSION,
     'timezone' => 'America/Argentina/Buenos_Aires',
     'labels' => {
       'won' => 'vendido',
       'lost' => 'no-interesado',
-      'lost_legacy' => [],
+      'lost_legacy' => ['venta-perdida'],
       'follow_up' => 'seguimiento',
       'do_not_contact' => 'no-contactar',
       'cancelled' => 'venta-cancelada',
@@ -96,6 +100,9 @@ class Thorque::AccountConfig < ApplicationRecord
 
   validates :account_id, uniqueness: true
 
+  scope :with_follow_ups_enabled, -> { where("config #>> '{modules,follow_ups,enabled}' = 'true'") }
+  scope :with_window_nudge_enabled, -> { where("config #>> '{modules,window_nudge,enabled}' = 'true'") }
+
   def self.for(account)
     find_or_initialize_by(account: account)
   end
@@ -126,6 +133,10 @@ class Thorque::AccountConfig < ApplicationRecord
     raise KeyError, "unknown module #{key}" unless MODULE_KEYS.include?(key)
 
     merge_raw_config('modules' => { key => changes })
+  end
+
+  def merge_config(changes)
+    merge_raw_config(Thorque::LegacyConfigWriter.new(changes).perform)
   end
 
   def merge_raw_config(changes)

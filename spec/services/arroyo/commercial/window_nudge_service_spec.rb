@@ -7,7 +7,16 @@ RSpec.describe Arroyo::Commercial::WindowNudgeService do
   let(:channel) { create(:channel_whatsapp, account: account, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false) }
   let(:contact) { create(:contact, account: account, name: 'Juan Carlos Sanchez') }
   let(:conversation) { create(:conversation, account: account, inbox: channel.inbox, contact: contact, assignee: seller) }
-  let(:board) { { enabled: true, window_nudge: { enabled: true } } }
+  let(:board) do
+    {
+      enabled: true,
+      lost_label: 'noquierenada',
+      window_nudge: {
+        enabled: true,
+        text: 'Hola {{contact.first_name}}, ¿pudiste ver lo que te pasamos? Si querés seguimos por acá 😊'
+      }
+    }
+  end
 
   before do
     setting = Arroyo::Setting.for(account)

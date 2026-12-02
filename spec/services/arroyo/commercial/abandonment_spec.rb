@@ -5,7 +5,7 @@ RSpec.describe Arroyo::Commercial::Abandonment do
   let(:seller) { create(:user, account: account, role: :agent) }
   let(:conversation) { create(:conversation, account: account, assignee: seller) }
   let(:opportunity) { create(:arroyo_opportunity, conversation: conversation, started_at: 3.days.ago) }
-  let(:board) { Arroyo::FunnelBoardConfig::DEFAULTS }
+  let(:board) { Thorque::LegacyConfigDefaults::DEFAULTS['funnel_board'] }
 
   def event(kind, at, message: nil)
     opportunity.events.create!(kind: kind, source_key: "#{kind}:#{at.to_f}", origin: 'system', occurred_at: at, message: message)

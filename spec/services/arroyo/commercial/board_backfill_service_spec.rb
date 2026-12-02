@@ -4,6 +4,12 @@ RSpec.describe Arroyo::Commercial::BoardBackfillService do
   let(:account) { create(:account) }
   let(:service) { described_class.new(account: account) }
 
+  before do
+    setting = Arroyo::Setting.for(account)
+    setting.merge_config(funnel_board: { enabled: true, lost_label: 'noquierenada' })
+    setting.save!
+  end
+
   def conversation_with(attributes = {})
     create(:conversation, account: account, additional_attributes: attributes)
   end

@@ -84,6 +84,7 @@ Metrics/BlockLength:
   Exclude:
     - spec/**/*
     - '**/routes.rb'
+    - 'config/routes/**/*.rb'
     - 'config/environments/*'
     - db/schema.rb
 

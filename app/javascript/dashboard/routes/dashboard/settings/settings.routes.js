@@ -26,8 +26,6 @@ import profile from './profile/profile.routes';
 import security from './security/security.routes';
 import conversationWorkflow from './conversationWorkflow/conversationWorkflow.routes';
 import captain from './captain/captain.routes';
-// ARROYO: configuración del fork Arroyo
-import arroyoSettings from '../arroyo/settings/settings.routes';
 
 export default {
   routes: [
@@ -69,7 +67,5 @@ export default {
     ...security.routes,
     ...conversationWorkflow.routes,
     ...captain.routes,
-    // ARROYO: configuración del fork Arroyo
-    ...arroyoSettings.routes,
   ],
 };
