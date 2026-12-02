@@ -1,0 +1,21 @@
+es:
+  thorque:
+    modules:
+      sales_panel:
+        name: 'Panel de vendedores'
+        description: 'Panel de vendedores y embudo comercial.'
+      follow_ups:
+        name: 'Seguimientos'
+        description: 'Seguimientos comerciales automáticos.'
+      post_sale:
+        name: 'Postventa'
+        description: 'Postventa D1/D7/D30 y alertas.'
+      window_nudge:
+        name: 'Aviso de ventana'
+        description: 'Aviso antes de que cierre la ventana de 24 h.'
+      ads_attribution:
+        name: 'Atribución de anuncios'
+        description: 'Atribución de anuncios de Meta.'
+      email_marketing:
+        name: 'Email marketing'
+        description: 'Envíos de email marketing.'

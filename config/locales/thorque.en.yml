@@ -1,0 +1,21 @@
+en:
+  thorque:
+    modules:
+      sales_panel:
+        name: 'Sales panel'
+        description: 'Sales panel and commercial funnel.'
+      follow_ups:
+        name: 'Follow-ups'
+        description: 'Automated commercial follow-ups.'
+      post_sale:
+        name: 'Post-sale'
+        description: 'D1/D7/D30 post-sale and alerts.'
+      window_nudge:
+        name: 'Window nudge'
+        description: 'Nudge before the 24-hour window closes.'
+      ads_attribution:
+        name: 'Ads attribution'
+        description: 'Meta ads attribution.'
+      email_marketing:
+        name: 'Email marketing'
+        description: 'Email marketing sends.'
