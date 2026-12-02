@@ -25,6 +25,8 @@ en:
         account: 'Account'
         timezone: 'Timezone'
         labels: 'Labels'
+        users: 'Users'
+        inboxes: 'Inboxes'
         advanced_json: 'Advanced configuration (JSON)'
         enabled: 'Enabled'
         channels: 'Channels'

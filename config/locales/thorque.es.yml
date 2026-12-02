@@ -25,6 +25,8 @@ es:
         account: 'Cuenta'
         timezone: 'Zona horaria'
         labels: 'Etiquetas'
+        users: 'Usuarios'
+        inboxes: 'Bandejas'
         advanced_json: 'Configuración avanzada (JSON)'
         enabled: 'Prendido'
         channels: 'Canales'

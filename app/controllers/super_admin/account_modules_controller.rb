@@ -4,6 +4,8 @@ class SuperAdmin::AccountModulesController < SuperAdmin::ApplicationController
 
   def show
     @modules = Thorque::Modules.all
+    @users = @account.users.order(:name)
+    @inboxes = @account.inboxes.order(:name)
   end
 
   def update
