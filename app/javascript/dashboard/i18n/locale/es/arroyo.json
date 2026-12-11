@@ -137,7 +137,7 @@
       },
       "FOLLOW_UP": {
         "TITLE": "Seguimiento comercial automático",
-        "DESCRIPTION": "Envío automático de seguimientos desde Chatwoot. Se envía todos los días a las 10:00 (hora de Argentina) con las plantillas seg_dia_1, seg_dia_3 y seg_dia_5, y reemplaza al flujo de n8n. Requiere el embudo comercial activo.",
+        "DESCRIPTION": "Envío automático de seguimientos desde Chatwoot. Se envía todos los días a la hora configurada en el módulo (send_hour_local, por defecto 10:00, hora de Argentina) con las plantillas seg_dia_1, seg_dia_3 y seg_dia_5, y reemplaza al flujo de n8n. Requiere el embudo comercial activo.",
         "ALIASES": {
           "LABEL": "Alias de los asesores",
           "HELP": "Con qué nombre firma cada asesor en la plantilla. Por ejemplo, Julieta Peralta firma como Juli.",
@@ -508,11 +508,11 @@
         },
         "STATUS_HELP": {
           "ALL": "Todos los chats con la etiqueta seguimiento o con una secuencia ya registrada.",
-          "SCHEDULED": "Inscriptos con mensajes pendientes. Cada paso sale a las 10:00 del día programado.",
+          "SCHEDULED": "Inscriptos con mensajes pendientes. Cada paso sale a las {hour} del día programado.",
           "AWAITING_FINISH": "Recibieron los tres mensajes. La secuencia se cierra sola pasados dos días del último envío.",
           "FINISHED": "La secuencia terminó: recibieron los tres mensajes y se les retiró la etiqueta.",
           "PAUSED": "Alguien quitó la etiqueta seguimiento. No reciben nada hasta que se vuelva a agregar.",
-          "UNENROLLED": "Tienen la etiqueta pero nunca se inscribieron, por eso no reciben mensajes. Inscribilos para que el primero salga mañana a las 10:00."
+          "UNENROLLED": "Tienen la etiqueta pero nunca se inscribieron, por eso no reciben mensajes. Inscribilos para que el primero salga mañana a las {hour}."
         },
         "STEP": "Paso {step}",
         "STEP_STATUSES": {
@@ -533,7 +533,7 @@
         },
         "AGENDA": {
           "TITLE": "Agenda de envíos",
-          "HELP": "Cantidad de seguimientos programados para cada día. Los envíos salen a las 10:00 hora de Argentina.",
+          "HELP": "Cantidad de seguimientos programados para cada día. Los envíos salen a las {hour} hora de Argentina.",
           "EMPTY": "No hay envíos programados.",
           "TODAY": "Hoy",
           "COUNT": "Envíos: {count}"
@@ -559,10 +559,10 @@
           "CANCEL": "Cancelar"
         },
         "CONFIRM_SEND": "Se enviará ahora el paso {step} del seguimiento a {name}. ¿Confirmás?",
-        "CONFIRM_ENROLL": "Se inscribirá a {name}. El primer mensaje sale mañana a las 10:00 (hora de Argentina). ¿Confirmás?",
-        "CONFIRM_ENROLL_SELECTED": "Se inscribirán {count} chats. A cada uno le sale el primer mensaje mañana a las 10:00 (hora de Argentina). ¿Confirmás?",
+        "CONFIRM_ENROLL": "Se inscribirá a {name}. El primer mensaje sale mañana a las {hour} (hora de Argentina). ¿Confirmás?",
+        "CONFIRM_ENROLL_SELECTED": "Se inscribirán {count} chats. A cada uno le sale el primer mensaje mañana a las {hour} (hora de Argentina). ¿Confirmás?",
         "NEW_DATE": "Nueva fecha del próximo envío",
-        "RESCHEDULE_HELP": "Elegí una fecha posterior a hoy ({timezone}). El mensaje sale ese día a las 10:00.",
+        "RESCHEDULE_HELP": "Elegí una fecha posterior a hoy ({timezone}). El mensaje sale ese día a las {hour}.",
         "SEND_SUCCESS": "Seguimiento enviado",
         "RESCHEDULE_SUCCESS": "Seguimiento reprogramado",
         "ENROLL_RESULT": "Inscriptos: {enrolled}. Omitidos: {skipped}.",

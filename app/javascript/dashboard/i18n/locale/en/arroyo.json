@@ -137,7 +137,7 @@
       },
       "FOLLOW_UP": {
         "TITLE": "Automatic commercial follow-up",
-        "DESCRIPTION": "Automatic follow-ups sent from Chatwoot. They go out every day at 10:00 (Argentina time) using the seg_dia_1, seg_dia_3 and seg_dia_5 templates, and replace the n8n flow. Requires the commercial funnel to be on.",
+        "DESCRIPTION": "Automatic follow-ups sent from Chatwoot. They go out every day at the hour set in the module (send_hour_local, 10:00 Argentina time by default) using the seg_dia_1, seg_dia_3 and seg_dia_5 templates, and replace the n8n flow. Requires the commercial funnel to be on.",
         "ALIASES": {
           "LABEL": "Advisor aliases",
           "HELP": "The name each advisor signs with in the template. For example, Julieta Peralta signs as Juli.",
@@ -508,11 +508,11 @@
         },
         "STATUS_HELP": {
           "ALL": "Every chat with the seguimiento label or with a recorded sequence.",
-          "SCHEDULED": "Enrolled with pending messages. Each step goes out at 10:00 on its scheduled day.",
+          "SCHEDULED": "Enrolled with pending messages. Each step goes out at {hour} on its scheduled day.",
           "AWAITING_FINISH": "They received all three messages. The sequence closes by itself two days after the last one.",
           "FINISHED": "The sequence is over: they received all three messages and the label was removed.",
           "PAUSED": "Someone removed the seguimiento label. They receive nothing until it is added again.",
-          "UNENROLLED": "They have the label but were never enrolled, so they receive no messages. Enroll them so the first one goes out tomorrow at 10:00."
+          "UNENROLLED": "They have the label but were never enrolled, so they receive no messages. Enroll them so the first one goes out tomorrow at {hour}."
         },
         "STEP": "Step {step}",
         "STEP_STATUSES": {
@@ -533,7 +533,7 @@
         },
         "AGENDA": {
           "TITLE": "Send schedule",
-          "HELP": "Number of follow-ups scheduled for each day. Messages go out at 10:00 Argentina time.",
+          "HELP": "Number of follow-ups scheduled for each day. Messages go out at {hour} Argentina time.",
           "EMPTY": "There are no scheduled sends.",
           "TODAY": "Today",
           "COUNT": "Sends: {count}"
@@ -559,10 +559,10 @@
           "CANCEL": "Cancel"
         },
         "CONFIRM_SEND": "Step {step} of the follow-up will be sent to {name} now. Confirm?",
-        "CONFIRM_ENROLL": "{name} will be enrolled. The first message goes out tomorrow at 10:00 (Argentina time). Confirm?",
-        "CONFIRM_ENROLL_SELECTED": "{count} chats will be enrolled. Each one gets the first message tomorrow at 10:00 (Argentina time). Confirm?",
+        "CONFIRM_ENROLL": "{name} will be enrolled. The first message goes out tomorrow at {hour} (Argentina time). Confirm?",
+        "CONFIRM_ENROLL_SELECTED": "{count} chats will be enrolled. Each one gets the first message tomorrow at {hour} (Argentina time). Confirm?",
         "NEW_DATE": "New date for the next send",
-        "RESCHEDULE_HELP": "Pick a date after today ({timezone}). The message goes out that day at 10:00.",
+        "RESCHEDULE_HELP": "Pick a date after today ({timezone}). The message goes out that day at {hour}.",
         "SEND_SUCCESS": "Follow-up sent",
         "RESCHEDULE_SUCCESS": "Follow-up rescheduled",
         "ENROLL_RESULT": "Enrolled: {enrolled}. Skipped: {skipped}.",

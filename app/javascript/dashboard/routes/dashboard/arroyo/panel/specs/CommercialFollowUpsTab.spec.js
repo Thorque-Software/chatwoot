@@ -114,7 +114,7 @@ const payload = {
   ],
 };
 
-const mountTab = async () => {
+const mountTab = async (extraProps = {}) => {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -127,7 +127,7 @@ const mountTab = async () => {
   });
   await router.push('/app/accounts/1/arroyo/seguimientos');
   const wrapper = mount(CommercialFollowUpsTab, {
-    props: { timezone: 'America/Argentina/Buenos_Aires' },
+    props: { timezone: 'America/Argentina/Buenos_Aires', ...extraProps },
     global: { plugins: [router] },
   });
   await flushPromises();
@@ -325,6 +325,14 @@ describe('Arroyo commercial follow-up tab', () => {
     expect(CommercialFollowUpsAPI.enroll).toHaveBeenCalledWith({
       conversation_ids: [9001],
     });
+  });
+
+  it('shows the send hour configured for the account', async () => {
+    const wrapper = await mountTab({ sendHour: 13 });
+    await wrapper.get('[data-testid="enroll-9001"]').trigger('click');
+    expect(wrapper.get('[data-testid="action-9001"]').text()).toContain(
+      'tomorrow at 13:00'
+    );
   });
 
   it('enrolls the selected chats at once after warning about the first send', async () => {

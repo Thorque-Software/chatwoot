@@ -56,6 +56,7 @@ class Thorque::AccountConfig < ApplicationRecord
       },
       'follow_ups' => {
         'enabled' => false,
+        'send_hour_local' => 10,
         'aliases' => []
       },
       'post_sale' => {

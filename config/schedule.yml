@@ -2,9 +2,9 @@
 # use https://crontab.guru/ to validate
 # validations for this file exist in /spec/configs/schedule_spec.rb
 
-# ARROYO: envía los seguimientos comerciales todos los días a las 10:00 de Argentina
+# ARROYO: seguimientos comerciales; corre cada hora y cada cuenta envía en su follow_ups.send_hour_local
 arroyo_commercial_follow_up_job:
-  cron: '0 10 * * * America/Argentina/Buenos_Aires'
+  cron: '0 * * * *'
   class: 'Arroyo::Commercial::FollowUpJob'
   queue: scheduled_jobs
 
