@@ -98,8 +98,9 @@ es:
                 - 'legacy_balanced_assignment: reparto equilibrado con historial; es el viejo balanced_assignment_enabled.'
               how: 'Prendé el interruptor, editá el JSON si hace falta y guardá. Para que el tablero y el aviso de ventana funcionen, funnel_enabled y funnel_board_enabled deben estar en true.'
             follow_ups:
-              what: 'Seguimientos comerciales automáticos desde Chatwoot. Se envían todos los días a las 10:00 hora Argentina con las plantillas seg_dia_1, seg_dia_3 y seg_dia_5.'
+              what: 'Seguimientos comerciales automáticos desde Chatwoot. Se envían todos los días a la hora de send_hour_local (hora Argentina) con las plantillas seg_dia_1, seg_dia_3 y seg_dia_5.'
               options:
+                - 'send_hour_local: hora local de envío, de 0 a 23. Default 10. Vale para los próximos envíos, incluidos los ya programados.'
                 - 'aliases: firmas de los asesores; array de objetos con name (nombre en Chatwoot) y alias (firma en el mensaje). Sin alias se usa el nombre completo.'
               how: 'Prendé el interruptor y guardá. Requiere el embudo comercial activo (sales_panel.funnel_enabled).'
             post_sale:

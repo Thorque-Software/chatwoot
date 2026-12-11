@@ -30,6 +30,12 @@ module Thorque::LegacyAccountConfigView
     end
   end
 
+  # Hora local (0 a 23) en la que salen los seguimientos comerciales.
+  def follow_up_send_hour
+    hour = Integer(module_config(:follow_ups)['send_hour_local'], exception: false)
+    hour&.between?(0, 23) ? hour : Thorque::AccountConfig::DEFAULTS.dig('modules', 'follow_ups', 'send_hour_local')
+  end
+
   def follow_up_signature(name)
     match = section(:follow_up)['aliases'].find { |item| item['name'].strip.casecmp?(name.to_s.strip) }
     match ? match['alias'].strip : name

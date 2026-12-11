@@ -34,6 +34,17 @@ RSpec.describe Arroyo::Commercial::FollowUpSchedule do
     travel_to(zone.parse('2026-10-21 10:00')) { expect(schedule.due?).to be(true) }
   end
 
+  it 'sends at the hour configured for the account' do
+    setting = Arroyo::Setting.for(account)
+    setting.update_module(:follow_ups, send_hour_local: 13)
+    setting.save!
+    incoming('2026-10-20 18:30')
+    enroll('2026-10-20 18:30')
+    expect(schedule.next_at).to eq(zone.parse('2026-10-21 13:00'))
+    travel_to(zone.parse('2026-10-21 10:00')) { expect(schedule.due?).to be(false) }
+    travel_to(zone.parse('2026-10-21 13:00')) { expect(schedule.due?).to be(true) }
+  end
+
   it 'enrolls a historical conversation when seguimiento is added without inventing human attention' do
     setting = Arroyo::Setting.for(account)
     setting.merge_config(agent_panel: { funnel_enabled: false })

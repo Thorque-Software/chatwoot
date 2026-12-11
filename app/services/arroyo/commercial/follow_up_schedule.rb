@@ -48,7 +48,7 @@ class Arroyo::Commercial::FollowUpSchedule
     return if legacy_count.positive? && last_sent_at.nil?
 
     date = rescheduled_date || calendar_date
-    zone.local(date.year, date.month, date.day, 10)
+    zone.local(date.year, date.month, date.day, setting.follow_up_send_hour)
   end
 
   def due?(at = Time.current)

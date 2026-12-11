@@ -412,6 +412,7 @@ onMounted(async () => {
       <CommercialFollowUpsTab
         v-else-if="activeTab === 'follow_ups'"
         :timezone="timezone"
+        :send-hour="features?.follow_up?.send_hour ?? 10"
       />
       <template v-else>
         <p

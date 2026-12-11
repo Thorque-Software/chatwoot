@@ -14,6 +14,7 @@ import { todayIn } from '../helpers';
 
 const props = defineProps({
   timezone: { type: String, required: true },
+  sendHour: { type: Number, default: 10 },
 });
 
 const { t, locale } = useI18n();
@@ -30,6 +31,7 @@ const action = ref(null);
 const bulkConfirm = ref(false);
 const rescheduleDate = ref('');
 
+const hour = computed(() => `${String(props.sendHour).padStart(2, '0')}:00`);
 const statusLabels = computed(() => ({
   scheduled: t('ARROYO.PANEL.FOLLOW_UPS.STATUSES.SCHEDULED'),
   awaiting_finish: t('ARROYO.PANEL.FOLLOW_UPS.STATUSES.AWAITING_FINISH'),
@@ -39,11 +41,15 @@ const statusLabels = computed(() => ({
 }));
 const statusHelp = computed(() => ({
   all: t('ARROYO.PANEL.FOLLOW_UPS.STATUS_HELP.ALL'),
-  scheduled: t('ARROYO.PANEL.FOLLOW_UPS.STATUS_HELP.SCHEDULED'),
+  scheduled: t('ARROYO.PANEL.FOLLOW_UPS.STATUS_HELP.SCHEDULED', {
+    hour: hour.value,
+  }),
   awaiting_finish: t('ARROYO.PANEL.FOLLOW_UPS.STATUS_HELP.AWAITING_FINISH'),
   finished: t('ARROYO.PANEL.FOLLOW_UPS.STATUS_HELP.FINISHED'),
   paused: t('ARROYO.PANEL.FOLLOW_UPS.STATUS_HELP.PAUSED'),
-  unenrolled: t('ARROYO.PANEL.FOLLOW_UPS.STATUS_HELP.UNENROLLED'),
+  unenrolled: t('ARROYO.PANEL.FOLLOW_UPS.STATUS_HELP.UNENROLLED', {
+    hour: hour.value,
+  }),
 }));
 const stepStatusLabels = computed(() => ({
   pending: t('ARROYO.PANEL.FOLLOW_UPS.STEP_STATUSES.PENDING'),
@@ -273,7 +279,7 @@ watch([statusFilter, page], fetchFollowUps, { immediate: true });
           {{ t('ARROYO.PANEL.FOLLOW_UPS.AGENDA.TITLE') }}
         </h3>
         <p class="mb-0 text-body-main text-n-slate-11">
-          {{ t('ARROYO.PANEL.FOLLOW_UPS.AGENDA.HELP') }}
+          {{ t('ARROYO.PANEL.FOLLOW_UPS.AGENDA.HELP', { hour }) }}
         </p>
         <p v-if="!agenda.length" class="mb-0 text-sm text-n-slate-11">
           {{ t('ARROYO.PANEL.FOLLOW_UPS.AGENDA.EMPTY') }}
@@ -341,6 +347,7 @@ watch([statusFilter, page], fetchFollowUps, { immediate: true });
           {{
             t('ARROYO.PANEL.FOLLOW_UPS.CONFIRM_ENROLL_SELECTED', {
               count: selectedIds.length,
+              hour,
             })
           }}
         </p>
@@ -592,6 +599,7 @@ watch([statusFilter, page], fetchFollowUps, { immediate: true });
                 {{
                   t('ARROYO.PANEL.FOLLOW_UPS.RESCHEDULE_HELP', {
                     timezone: props.timezone,
+                    hour,
                   })
                 }}
               </p>
@@ -620,6 +628,7 @@ watch([statusFilter, page], fetchFollowUps, { immediate: true });
                 {{
                   t('ARROYO.PANEL.FOLLOW_UPS.CONFIRM_ENROLL', {
                     name: contactName(item),
+                    hour,
                   })
                 }}
               </p>
