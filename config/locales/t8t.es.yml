@@ -141,6 +141,67 @@ es:
         name: Notificaciones de mensajes nuevos
         description: Muestra una notificación de escritorio cuando entra un mensaje
           nuevo.
+      marketing_templates:
+        name: Plantillas de Meta
+        description: Crea plantillas de marketing para Meta y envíalas desde Thorque CRM.
+    marketing_templates:
+      button_types:
+        quick_reply: respuesta rápida
+        url: URL
+        phone_number: teléfono
+        copy_code: copiar código
+      errors:
+        disabled: El módulo de Plantillas de Meta está desactivado para esta cuenta.
+        not_cloud: La bandeja seleccionada no es de WhatsApp Cloud API.
+        invalid: Revisá los datos de la plantilla.
+        missing_credentials: La bandeja de WhatsApp no tiene configurado el token
+          y la cuenta de WhatsApp Business de Meta.
+        meta_error: 'Meta rechazó la plantilla: %{message}'
+        network_error: 'No se pudo conectar con Meta: %{message}'
+        sync_error: 'No se pudo actualizar la lista desde Meta: %{message}'
+        name_required: Escribí un nombre para la plantilla.
+        name_too_long: El nombre puede tener hasta %{max} caracteres.
+        name_invalid: El nombre solo puede tener minúsculas, números y guion bajo.
+        language_invalid: Elegí un código de idioma válido de Meta, por ejemplo
+          es_AR.
+        parameter_format_invalid: El formato de variables debe ser named o positional.
+        body_required: Escribí el texto del cuerpo de la plantilla.
+        body_too_long: El cuerpo puede tener hasta %{max} caracteres.
+        header_too_long: El encabezado puede tener hasta %{max} caracteres.
+        header_variables: 'El encabezado de este formulario es texto fijo, sin variables.
+          Usá las variables en el cuerpo.'
+        footer_too_long: El pie puede tener hasta %{max} caracteres.
+        footer_variables: El pie no admite variables.
+        variable_braces: 'Las variables deben estar entre dobles llaves, por ejemplo
+          {{nombre}} o {{1}}.'
+        variable_format: 'Formato de variable inválido para %{format}.'
+        variable_format_named: 'parámetros con nombre: minúsculas, números y guion
+          bajo, empezando con una letra (ejemplo: {{nombre}})'
+        variable_format_positional: 'parámetros posicionales: números consecutivos
+          desde 1 (ejemplo: {{1}}, {{2}})'
+        variable_order: 'Las variables posicionales tienen que ser consecutivas y
+          aparecer en orden desde {{1}}.'
+        variable_edge: La plantilla no puede empezar ni terminar con una variable.
+        examples_required: 'Completá un ejemplo para cada variable: %{variables}.'
+        buttons_max: Una plantilla puede tener hasta 10 botones en total.
+        button_type_invalid: Elegí un tipo de botón válido.
+        button_text_required: Escribí el texto del botón.
+        button_text_too_long: El texto del botón puede tener hasta 25 caracteres.
+        button_url_required: Escribí la URL del botón.
+        button_url_invalid: La URL del botón tiene que empezar con http:// o https://.
+        button_url_too_long: La URL del botón puede tener hasta 2000 caracteres.
+        button_url_variables: 'La URL admite una sola variable al final ({{1}}) y
+          solo con parámetros posicionales.'
+        button_example_required: Escribí un ejemplo para la variable o el código
+          del botón.
+        button_phone_required: Escribí el número de teléfono del botón.
+        button_phone_invalid: El teléfono del botón puede tener dígitos y un + inicial,
+          entre 5 y 20 caracteres.
+        button_copy_too_long: El código de ejemplo del botón puede tener hasta 20
+          caracteres.
+        buttons_type_limit: 'Se permiten hasta %{max} botones de tipo %{type}.'
+        buttons_grouping: Los botones de respuesta rápida deben ir agrupados, separados
+          de los demás tipos.
     admin:
       modules:
         title: Módulos
@@ -167,11 +228,11 @@ es:
         meta_ads_token_clear: Borrar el token guardado
         meta_ads_token_hint: El token de Meta se carga en la sección Cuenta.
         guide:
-          title: Guía de configuración de T8t (español)
+          title: Guía de configuración de Thorque CRM (español)
           teaser: Qué hace cada módulo, qué opciones tiene y cómo se guarda. Abrí
             esta guía para ver el detalle.
           intro: Esta guía explica las opciones que antes estaban repartidas en la
-            configuración de T8t. El panel guarda una configuración nueva por cuenta
+            configuración de Thorque CRM. El panel guarda una configuración nueva por cuenta
             y mantiene compatibilidad con las etiquetas y los flujos actuales.
           save:
             title: Cómo se guarda
@@ -201,8 +262,8 @@ es:
             items:
             - 'Zona horaria: identificador IANA, por ejemplo America/Argentina/Buenos_Aires.
               Se usa para las horas de envío y para agrupar el panel por día.'
-            - 'Etiquetas: son las etiquetas de Chatwoot que usan los flujos de T8t.
-              Si cambiás una, creá o renombrá la etiqueta en Chatwoot; las conversaciones
+            - 'Etiquetas: son las etiquetas de Thorque CRM que usan los flujos de Thorque CRM.
+              Si cambiás una, creá o renombrá la etiqueta en Thorque CRM; las conversaciones
               viejas conservan la etiqueta anterior.'
             - 'Token de Meta: se usa solo para Atribución de anuncios. No se muestra
               en el panel; dejalo vacío para conservar el actual o tildá Borrar para
@@ -213,10 +274,10 @@ es:
               del embudo y de Postventa. No las repitas en el JSON de los módulos.
             items:
             - 'won: etiqueta de venta. Dispara el registro de compra y el flujo de
-              Postventa. En T8t es vendido.'
-            - 'lost: etiqueta de venta perdida. En T8t es noquierenada; para clientes
+              Postventa. En Thorque CRM es vendido.'
+            - 'lost: etiqueta de venta perdida. En Thorque CRM es noquierenada; para clientes
               nuevos el default es no-interesado.'
-            - 'lost_legacy: lista de etiquetas históricas de venta perdida. En T8t
+            - 'lost_legacy: lista de etiquetas históricas de venta perdida. En Thorque CRM
               es ["venta-perdida"]. Se usa para exclusiones y para no reescribir conversaciones
               viejas.'
             - 'follow_up: etiqueta de seguimiento comercial.'
@@ -254,14 +315,14 @@ es:
                 que el tablero y el aviso de ventana funcionen, funnel_enabled y funnel_board_enabled
                 deben estar en true.
             follow_ups:
-              what: Seguimientos comerciales automáticos desde Chatwoot. Se envían
+              what: Seguimientos comerciales automáticos desde Thorque CRM. Se envían
                 todos los días a la hora de send_hour_local (hora Argentina) con las
                 plantillas seg_dia_1, seg_dia_3 y seg_dia_5.
               options:
               - 'send_hour_local: hora local de envío, de 0 a 23. Default 10. Vale
                 para los próximos envíos, incluidos los ya programados.'
               - 'aliases: firmas de los asesores; array de objetos con name (nombre
-                en Chatwoot) y alias (firma en el mensaje). Sin alias se usa el nombre
+                en Thorque CRM) y alias (firma en el mensaje). Sin alias se usa el nombre
                 completo.'
               how: Prendé el interruptor y guardá. Requiere el embudo comercial activo
                 (sales_panel.funnel_enabled).
@@ -340,6 +401,27 @@ es:
                 permiso para mostrar notificaciones; si el usuario lo rechazó, tiene
                 que habilitarlo desde el candado del navegador. No avisa mensajes
                 salientes, notas privadas ni conversaciones en estado pendiente.
+            marketing_templates:
+              what: Crea y envía a revisión plantillas solo de categoría Marketing
+                para las bandejas de WhatsApp Cloud API, con las reglas y límites
+                de Meta. Después de aprobadas, las plantillas se sincronizan y se
+                pueden enviar desde el selector de plantillas de cualquier conversación
+                de WhatsApp en Thorque CRM, incluso fuera de la ventana de 24 h.
+              options:
+              - El módulo solo tiene el interruptor enabled; no tiene opciones adicionales.
+              - Solo se ofrecen bandejas de WhatsApp Cloud API con token y cuenta
+                de WhatsApp Business configurados.
+              - La categoría se envía siempre como MARKETING. Meta puede recategorizar
+                una plantilla durante la revisión.
+              - Se admite encabezado de texto fijo, cuerpo con variables posicionales
+                o con nombre, pie y botones de respuesta rápida, URL, teléfono y copiar
+                código.
+              how: Prendé el interruptor y guardá. El usuario administrador entra
+                a Plantillas de Meta en el menú, elige la bandeja, completa el formulario
+                con los ejemplos de cada variable y envía la plantilla a revisión.
+                Meta puede tardar hasta 24 horas; usá Actualizar para ver el estado.
+                Cuando figure aprobada, se envía desde la conversación de WhatsApp
+                en Thorque CRM.
           dependencies:
             title: Dependencias prácticas
             items:
@@ -356,6 +438,9 @@ es:
             - 'Notificaciones de mensajes nuevos: funciona con el CRM abierto en el
               navegador o anclado a la barra de tareas; no reemplaza las notificaciones
               push nativas.'
+            - 'Plantillas de Meta: requiere una bandeja de WhatsApp Cloud API con
+              credenciales de Meta. Crear plantillas está reservado a administradores;
+              los agentes ven la lista y las envían desde las conversaciones.'
           equivalence:
             title: Equivalencias con la configuración vieja
             items:

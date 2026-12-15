@@ -9,6 +9,7 @@ class Api::V1::Accounts::T8t::FeaturesController < Api::V1::Accounts::BaseContro
                                 has_records: ::T8t::PostSalePurchase.exists?(account: Current.account) },
                    unread_tab: { enabled: setting.feature_enabled?(:unread_tab) },
                    new_message_notifications: setting.module_config(:new_message_notifications).slice('enabled', 'inbox_ids',
-                                                                                                      'show_preview') }
+                                                                                                      'show_preview'),
+                   marketing_templates: { enabled: setting.feature_enabled?(:marketing_templates) } }
   end
 end

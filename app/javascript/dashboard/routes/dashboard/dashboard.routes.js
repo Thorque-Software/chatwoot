@@ -11,6 +11,8 @@ import campaignsRoutes from './campaigns/campaigns.routes';
 import { routes as captainRoutes } from './captain/captain.routes';
 // T8T: panel de vendedores
 import t8tPanelRoutes from './t8t/panel/panel.routes';
+// T8T: plantillas de Meta
+import t8tMarketingTemplatesRoutes from './t8t/marketingTemplates/marketingTemplates.routes';
 import AppContainer from './Dashboard.vue';
 import Suspended from './suspended/Index.vue';
 import NoAccounts from './noAccounts/Index.vue';
@@ -34,6 +36,8 @@ export default {
         ...campaignsRoutes.routes,
         // T8T: panel de vendedores
         ...t8tPanelRoutes.routes,
+        // T8T: plantillas de Meta
+        ...t8tMarketingTemplatesRoutes.routes,
       ],
     },
     {

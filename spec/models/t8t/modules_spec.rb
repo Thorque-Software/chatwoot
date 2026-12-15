@@ -11,7 +11,8 @@ RSpec.describe T8t::Modules do
       'email_marketing',
       'unread_tab',
       'new_message_notifications',
-      'reception_bot'
+      'reception_bot',
+      'marketing_templates'
     )
   end
 

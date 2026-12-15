@@ -49,6 +49,7 @@ const {
   isFunnelEnabled,
   isPostSaleVisible,
   hideNativeReports,
+  isMarketingTemplatesEnabled,
 } = useT8tFeatures();
 const t8tCurrentRole = useMapGetter('getCurrentRole');
 const isCommercialFollowUpsVisible = computed(
@@ -587,6 +588,17 @@ const menuItems = computed(() => {
             label: t('T8T.SIDEBAR.PANEL'),
             icon: 'i-lucide-users-round',
             to: accountScopedRoute('t8t_agent_panel'),
+          },
+        ]
+      : []),
+    // T8T: plantillas de Meta
+    ...(isMarketingTemplatesEnabled.value
+      ? [
+          {
+            name: 'T8t Marketing Templates',
+            label: t('T8T.SIDEBAR.MARKETING_TEMPLATES'),
+            icon: 'i-lucide-file-text',
+            to: accountScopedRoute('t8t_marketing_templates'),
           },
         ]
       : []),

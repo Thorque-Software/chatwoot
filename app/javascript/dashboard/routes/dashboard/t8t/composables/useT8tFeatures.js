@@ -42,5 +42,8 @@ export function useT8tFeatures() {
     newMessageNotifications: computed(
       () => features.value?.new_message_notifications || { enabled: false }
     ),
+    isMarketingTemplatesEnabled: computed(() =>
+      Boolean(features.value?.marketing_templates?.enabled)
+    ),
   };
 }

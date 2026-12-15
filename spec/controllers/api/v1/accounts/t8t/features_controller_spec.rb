@@ -20,7 +20,8 @@ RSpec.describe 'Api::V1::Accounts::T8t::FeaturesController', type: :request do
                                               { 'label' => 'turnotaller', 'enabled' => true }] },
         'post_sale' => { 'enabled' => false, 'has_records' => false },
         'unread_tab' => { 'enabled' => false },
-        'new_message_notifications' => { 'enabled' => false, 'inbox_ids' => [], 'show_preview' => true }
+        'new_message_notifications' => { 'enabled' => false, 'inbox_ids' => [], 'show_preview' => true },
+        'marketing_templates' => { 'enabled' => false }
       )
     end
 
@@ -40,6 +41,14 @@ RSpec.describe 'Api::V1::Accounts::T8t::FeaturesController', type: :request do
       expect(response.parsed_body['new_message_notifications']).to eq(
         'enabled' => true, 'inbox_ids' => [1, 2], 'show_preview' => false
       )
+    end
+
+    it 'returns the marketing templates flag when the module is enabled' do
+      T8t::AccountConfig.for(account).update_module(:marketing_templates, enabled: true).save!
+
+      get "/api/v1/accounts/#{account.id}/t8t/features", headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['marketing_templates']).to eq('enabled' => true)
     end
 
     it 'returns unauthorized for users of another account' do

@@ -32,6 +32,11 @@ namespace :t8t do
     post 'follow_ups/:id/resolve', action: :resolve
     post 'conversations/:conversation_id/attributes', action: :merge_attributes
   end
+  scope :marketing_templates, controller: 'marketing_templates' do
+    get '/', action: :index
+    post '/', action: :create
+    post 'sync', action: :sync
+  end
   resource :features, only: [:show]
   resource :agent_panel, only: [:show], controller: 'agent_panel' do
     get :conversations
@@ -72,6 +77,11 @@ namespace :arroyo, module: 't8t' do
     post 'follow_ups/:id/message', action: :create_message
     post 'follow_ups/:id/resolve', action: :resolve
     post 'conversations/:conversation_id/attributes', action: :merge_attributes
+  end
+  scope :marketing_templates, controller: 'marketing_templates' do
+    get '/', action: :index
+    post '/', action: :create
+    post 'sync', action: :sync
   end
   resource :features, only: [:show]
   resource :agent_panel, only: [:show], controller: 'agent_panel' do

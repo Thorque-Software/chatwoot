@@ -63,6 +63,10 @@ RSpec.describe T8t::AccountConfig do
       )
     end
 
+    it 'returns the marketing templates defaults' do
+      expect(config.module_config(:marketing_templates)).to eq('enabled' => false)
+    end
+
     it 'returns an empty hash for an unknown module' do
       expect(config.module_config(:unknown)).to eq({})
     end

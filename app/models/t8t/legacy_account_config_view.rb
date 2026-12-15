@@ -9,7 +9,8 @@ module T8t::LegacyAccountConfigView
     ads_attribution: :ads_attribution,
     email_marketing: :email_marketing,
     unread_tab: :unread_tab,
-    new_message_notifications: :new_message_notifications
+    new_message_notifications: :new_message_notifications,
+    marketing_templates: :marketing_templates
   }.freeze
 
   def legacy_config

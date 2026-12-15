@@ -10,17 +10,8 @@ class T8t::AccountConfig < ApplicationRecord
 
   VERSION = 1
 
-  MODULE_KEYS = %w[
-    sales_panel
-    follow_ups
-    post_sale
-    window_nudge
-    ads_attribution
-    email_marketing
-    unread_tab
-    new_message_notifications
-    reception_bot
-  ].freeze
+  MODULE_KEYS = %w[sales_panel follow_ups post_sale window_nudge ads_attribution email_marketing unread_tab
+                   new_message_notifications reception_bot marketing_templates].freeze
 
   STAGES = %w[d1 d7 d30].freeze
 
@@ -136,6 +127,9 @@ class T8t::AccountConfig < ApplicationRecord
         },
         'sellers' => [],
         'rubros' => []
+      },
+      'marketing_templates' => {
+        'enabled' => false
       }
     }
   }.freeze

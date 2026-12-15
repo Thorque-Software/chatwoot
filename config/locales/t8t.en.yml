@@ -137,6 +137,64 @@ en:
       new_message_notifications:
         name: New message notifications
         description: Shows a desktop notification when a new message arrives.
+      marketing_templates:
+        name: Meta templates
+        description: Create marketing templates for Meta and send them from Thorque CRM.
+    marketing_templates:
+      button_types:
+        quick_reply: quick reply
+        url: URL
+        phone_number: phone number
+        copy_code: copy code
+      errors:
+        disabled: The Meta templates module is disabled for this account.
+        not_cloud: The selected inbox is not a WhatsApp Cloud API inbox.
+        invalid: Check the template fields.
+        missing_credentials: The WhatsApp inbox is missing its Meta token or WhatsApp
+          Business Account ID.
+        meta_error: 'Meta rejected the template: %{message}'
+        network_error: 'Could not reach Meta: %{message}'
+        sync_error: 'Could not refresh the templates from Meta: %{message}'
+        name_required: Enter a template name.
+        name_too_long: The name can be up to %{max} characters long.
+        name_invalid: The name can only contain lowercase letters, numbers and underscores.
+        language_invalid: Choose a valid Meta language code, such as es_AR.
+        parameter_format_invalid: The variable format must be named or positional.
+        body_required: Enter the template body text.
+        body_too_long: The body can be up to %{max} characters long.
+        header_too_long: The header can be up to %{max} characters long.
+        header_variables: 'In this form the header is fixed text without variables.
+          Put variables in the body.'
+        footer_too_long: The footer can be up to %{max} characters long.
+        footer_variables: The footer does not support variables.
+        variable_braces: 'Variables must be wrapped in double braces, for example
+          {{name}} or {{1}}.'
+        variable_format: 'Invalid variable format for %{format}.'
+        variable_format_named: 'named parameters: lowercase letters, numbers and underscores,
+          starting with a letter (example: {{name}})'
+        variable_format_positional: 'positional parameters: consecutive numbers starting
+          at 1 (example: {{1}}, {{2}})'
+        variable_order: 'Positional variables must be consecutive and appear in order
+          starting at {{1}}.'
+        variable_edge: The template cannot start or end with a variable.
+        examples_required: 'Enter an example for every variable: %{variables}.'
+        buttons_max: A template can have up to 10 buttons in total.
+        button_type_invalid: Choose a valid button type.
+        button_text_required: Enter the button text.
+        button_text_too_long: The button text can be up to 25 characters long.
+        button_url_required: Enter the button URL.
+        button_url_invalid: The button URL must start with http:// or https://.
+        button_url_too_long: The button URL can be up to 2000 characters long.
+        button_url_variables: 'The URL supports one variable at the end ({{1}}) and
+          only with positional parameters.'
+        button_example_required: Enter an example for the button variable or code.
+        button_phone_required: Enter the button phone number.
+        button_phone_invalid: The button phone can contain digits and an optional
+          leading +, between 5 and 20 characters.
+        button_copy_too_long: The button example code can be up to 20 characters long.
+        buttons_type_limit: 'Up to %{max} %{type} buttons are allowed.'
+        buttons_grouping: Quick reply buttons must be grouped together, separate
+          from other button types.
     admin:
       modules:
         title: Modules

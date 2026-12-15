@@ -8,20 +8,21 @@
       "EMPTY_BODY": "You have a new message."
     },
     "SIDEBAR": {
-      "SETTINGS": "T8t",
+      "SETTINGS": "Thorque CRM",
       "PANEL": "Agent panel",
       "FOLLOW_UPS": "Follow-ups",
       "WINDOWS": "24-hour windows",
-      "POST_SALE": "Post-sale"
+      "POST_SALE": "Post-sale",
+      "MARKETING_TEMPLATES": "Meta templates"
     },
     "SETTINGS": {
       "HEADER": {
-        "TITLE": "T8t",
-        "DESCRIPTION": "Configure the T8t features for this account. Every feature starts disabled."
+        "TITLE": "Thorque CRM",
+        "DESCRIPTION": "Configure the Thorque CRM features for this account. Every feature starts disabled."
       },
       "SAVE": "Save",
       "API": {
-        "FETCH_ERROR": "Could not load the T8t settings",
+        "FETCH_ERROR": "Could not load the Thorque CRM settings",
         "SUCCESS": "Settings saved",
         "ERROR": "Could not save the settings"
       },
@@ -71,7 +72,7 @@
       },
       "POST_SALE": {
         "TITLE": "Post-sale",
-        "DESCRIPTION": "Chatwoot records the purchase when the sale label is applied. n8n reads this configuration, schedules and sends follow-ups; Chatwoot checks delivery and creates manual tasks. Alerts use native mentions and each manager's notification preferences.",
+        "DESCRIPTION": "Thorque CRM records the purchase when the sale label is applied. n8n reads this configuration, schedules and sends follow-ups; Thorque CRM checks delivery and creates manual tasks. Alerts use native mentions and each manager's notification preferences.",
         "TRIGGER_LABEL": {
           "LABEL": "Sale label",
           "HELP": "Applying this label records the purchase date and seller. n8n schedules the stages from that date."
@@ -95,7 +96,7 @@
         },
         "DELIVERY_TIMEOUT_HOURS": {
           "LABEL": "Delivery timeout (hours)",
-          "HELP": "Chatwoot creates a task if delivery is not confirmed after an attempt, or if n8n does not schedule or execute on time. Defaults to 6 hours."
+          "HELP": "Thorque CRM creates a task if delivery is not confirmed after an attempt, or if n8n does not schedule or execute on time. Defaults to 6 hours."
         },
         "ALERT_USERS": {
           "LABEL": "Alert managers",
@@ -144,12 +145,12 @@
       },
       "FOLLOW_UP": {
         "TITLE": "Automatic commercial follow-up",
-        "DESCRIPTION": "Automatic follow-ups sent from Chatwoot. They go out every day at the hour set in the module (send_hour_local, 10:00 Argentina time by default) using the seg_dia_1, seg_dia_3 and seg_dia_5 templates, and replace the n8n flow. Requires the commercial funnel to be on.",
+        "DESCRIPTION": "Automatic follow-ups sent from Thorque CRM. They go out every day at the hour set in the module (send_hour_local, 10:00 Argentina time by default) using the seg_dia_1, seg_dia_3 and seg_dia_5 templates, and replace the n8n flow. Requires the commercial funnel to be on.",
         "ALIASES": {
           "LABEL": "Advisor aliases",
           "HELP": "The name each advisor signs with in the template. For example, Julieta Peralta signs as Juli.",
           "EMPTY": "There are no aliases yet. Without an alias, the template is signed with the agent's full name.",
-          "NAME": "Agent name in Chatwoot",
+          "NAME": "Agent name in Thorque CRM",
           "ALIAS": "Signature in the message",
           "ADD": "Add alias",
           "REMOVE": "Remove alias",
@@ -318,7 +319,7 @@
         "SUMMARY_HELP": {
           "ALL": "Pending: awaiting a schedule or scheduled. In progress: queued or sent without delivery confirmation. Delivered: delivery or reading confirmed. Issues: failed, missed or unconfirmed within the time limit.",
           "SCHEDULED": "Awaiting schedule: no date assigned yet. Scheduled: waiting for the planned send date.",
-          "PROCESSING": "Queued: Chatwoot queued the message. Sent: the provider accepted it, but delivery is not confirmed yet.",
+          "PROCESSING": "Queued: Thorque CRM queued the message. Sent: the provider accepted it, but delivery is not confirmed yet.",
           "DELIVERED": "Delivered: delivery was confirmed. Read: reading was also confirmed. Neither means the customer replied.",
           "FAILED": "Failed: a send error occurred. Not executed: no attempt within the time limit. Unconfirmed: attempted without confirmation; it may have arrived.",
           "MANUAL_PENDING": "Requires a seller to contact the customer. Save the outcome in “Record manual follow-up”."
@@ -326,7 +327,7 @@
         "STATE_HELP": {
           "AWAITING_PLAN": "The purchase is registered; this stage still needs a scheduled date.",
           "SCHEDULED": "Waiting for the scheduled date. No manual contact is needed for now.",
-          "QUEUED": "Chatwoot created and queued the message. Sending and delivery are not confirmed yet.",
+          "QUEUED": "Thorque CRM created and queued the message. Sending and delivery are not confirmed yet.",
           "SENT": "The provider accepted the request and assigned an identifier. Delivery to the customer is not confirmed yet.",
           "DELIVERED": "The channel confirmed delivery. This does not imply a customer reply.",
           "READ": "The channel confirmed the customer read the message.",
@@ -687,6 +688,154 @@
       "OPEN_AD": "Open the ad",
       "SHOW_MORE": "Show more",
       "SHOW_LESS": "Show less"
+    },
+    "MARKETING_TEMPLATES": {
+      "TITLE": "Meta templates",
+      "DESCRIPTION": "Create Marketing-only templates for your WhatsApp Cloud API inboxes, following Meta's rules. Once Meta approves them, they sync and can be sent from any WhatsApp conversation in Thorque CRM.",
+      "INBOX": "WhatsApp inbox",
+      "NEW": "New template",
+      "REFRESH": "Refresh",
+      "ADMIN_ONLY": "Only administrators can create templates and refresh the list from Meta. Approved templates are sent from WhatsApp conversations.",
+      "NO_INBOXES": "There are no WhatsApp Cloud API inboxes in this account. Configure an inbox with Meta credentials to create templates.",
+      "EMPTY": "There are no synced Marketing templates for this inbox yet. Create a new one or refresh the list.",
+      "CREATED": "Template submitted to Meta for review",
+      "SYNCED": "Template list refreshed",
+      "APPROVED_HINT": "Approved: available in the template picker of WhatsApp conversations in this inbox.",
+      "PENDING_HINT": "Under review by Meta. It can take up to 24 hours; refresh the list to check the status.",
+      "REJECTED_REASON": "Meta rejection reason:",
+      "STATUSES": {
+        "APPROVED": "Approved",
+        "PENDING": "In review",
+        "REJECTED": "Rejected",
+        "PAUSED": "Paused",
+        "DISABLED": "Disabled",
+        "LIMIT_EXCEEDED": "Limit exceeded",
+        "IN_APPEAL": "In appeal",
+        "PENDING_DELETION": "Pending deletion",
+        "DELETED": "Deleted",
+        "ARCHIVED": "Archived"
+      },
+      "BUTTON_TYPES": {
+        "QUICK_REPLY": "Quick reply",
+        "URL": "Open URL",
+        "PHONE_NUMBER": "Call",
+        "COPY_CODE": "Copy code"
+      },
+      "FORM": {
+        "TITLE": "New Marketing template",
+        "DESCRIPTION": "It is submitted to Meta for review. The category is always Marketing and the text and examples must be in the selected language.",
+        "NAME": "Name",
+        "NAME_PLACEHOLDER": "new_product_promo",
+        "NAME_HELP": "Lowercase letters, numbers and underscores only. Up to 512 characters.",
+        "LANGUAGE": "Language",
+        "CATEGORY": "Fixed category: MARKETING",
+        "CATEGORY_HELP": "This module only creates Marketing templates. Meta may recategorize them during review.",
+        "PARAMETER_FORMAT": "Variable format",
+        "PARAMETER_FORMAT_NAMED": "Named: {'{{'}name{'}}'}",
+        "PARAMETER_FORMAT_POSITIONAL": "Positional: {'{{'}1{'}}'}, {'{{'}2{'}}'}",
+        "HEADER": "Header (optional)",
+        "HEADER_PLACEHOLDER": "Short title",
+        "HEADER_HELP": "Fixed text up to 60 characters, without variables.",
+        "BODY": "Body",
+        "BODY_PLACEHOLDER": "Hi {'{{'}name{'}}'}, we have a promo for you...",
+        "BODY_HELP_NAMED": "Required, up to 1024 characters. Use named variables like {'{{'}name{'}}'}; lowercase letters, numbers and underscores. It cannot start or end with a variable.",
+        "BODY_HELP_POSITIONAL": "Required, up to 1024 characters. Use positional variables like {'{{'}1{'}}'}, {'{{'}2{'}}'} in order. It cannot start or end with a variable.",
+        "EXAMPLES_TITLE": "Samples for Meta review",
+        "EXAMPLES_HELP": "Meta requires a sample value for every variable. It is only for review; when sending from Thorque CRM you will fill in the real value.",
+        "EXAMPLE_FOR": "Sample for {variable}",
+        "EXAMPLE_PLACEHOLDER": "Enter a real sample",
+        "FOOTER": "Footer (optional)",
+        "FOOTER_PLACEHOLDER": "Reply STOP to opt out",
+        "FOOTER_HELP": "Up to 60 characters, without variables.",
+        "BUTTONS_TITLE": "Buttons (optional)",
+        "BUTTONS_HELP": "Up to 10 buttons in total. Quick reply: up to 10; URL: up to 2; phone: 1; copy code: 1. Quick reply buttons must be grouped together.",
+        "ADD_BUTTON": "Add button",
+        "REMOVE_BUTTON": "Remove button",
+        "BUTTON_TYPE": "Type",
+        "BUTTON_TEXT": "Text (max 25)",
+        "BUTTON_URL": "URL (max 2000)",
+        "BUTTON_URL_PLACEHOLDER": "https://example.com/promo",
+        "BUTTON_URL_EXAMPLE": "URL variable sample",
+        "BUTTON_PHONE": "Phone (max 20)",
+        "BUTTON_COPY_EXAMPLE": "Sample code (max 20)",
+        "CANCEL": "Cancel",
+        "SUBMIT": "Submit to Meta review"
+      },
+      "GUIDE": {
+        "TITLE": "Meta instructions for Marketing templates",
+        "DESCRIPTION": "Meta creation and review rules enforced by this form.",
+        "SECTIONS": {
+          "NAME": "Name",
+          "CATEGORY": "Category",
+          "LANGUAGE": "Language",
+          "HEADER": "Header (optional)",
+          "BODY": "Body (required)",
+          "FOOTER": "Footer (optional)",
+          "BUTTONS": "Buttons (optional)",
+          "REVIEW": "Meta review",
+          "SENDING": "Sending from Thorque CRM"
+        },
+        "NAME_LENGTH": "Up to 512 characters.",
+        "NAME_CHARS": "Lowercase letters, numbers and underscores only. Example: new_product_promo.",
+        "CATEGORY_FIXED": "The category is always MARKETING. Marketing templates are for promotions, news, repurchases and promotional messages.",
+        "CATEGORY_REVIEW": "Meta reviews the category and can recategorize a template if it considers it Utility or Authentication.",
+        "CATEGORY_PRICING": "Marketing templates are billed and have per-user delivery limits; the customer must have opted in to receive messages.",
+        "LANGUAGE_CODE": "Use the Meta language code (for example es_AR). Meta does not translate: the text, buttons and samples must be in that language.",
+        "HEADER_OPTIONAL": "Optional. If used, it is a header text of up to 60 characters.",
+        "HEADER_NO_VARIABLES": "Meta allows 1 variable in the header; in this form the header is fixed so Thorque CRM can send it reliably. Put variables in the body.",
+        "BODY_REQUIRED": "Required. Up to 1024 characters. It is the only component that cannot be omitted.",
+        "BODY_VARIABLES_POSITIONAL": "Positional variables: {'{{'}1{'}}'}, {'{{'}2{'}}'}, ... consecutive from 1.",
+        "BODY_VARIABLES_NAMED": "Named variables: {'{{'}name{'}}'}, lowercase letters, numbers and underscores, starting with a letter.",
+        "BODY_EDGE": "It cannot start or end with a variable. No special characters inside a variable. Do not use too many variables for the message length.",
+        "BODY_EXAMPLES": "Every variable needs a sample in the template language for Meta review.",
+        "FOOTER_OPTIONAL": "Optional. Up to 60 characters.",
+        "FOOTER_NO_VARIABLES": "It does not support variables.",
+        "BUTTONS_TOTAL": "Up to 10 buttons in total. Up to 2 URL, 1 phone, 1 copy code and 10 quick replies are allowed.",
+        "BUTTONS_TYPES": "Available types: quick reply, open URL, call and copy code.",
+        "BUTTONS_GROUPING": "If you combine quick replies with other buttons, group them together: all quick replies first or all at the end.",
+        "BUTTONS_TEXT": "Each button has up to 25 characters of text. Phone supports up to 20 characters.",
+        "BUTTONS_URL": "URL supports up to 2000 characters, starts with http:// or https:// and allows one variable at the end ({'{{'}1{'}}'}) only with positional variables.",
+        "REVIEW_TIME": "Meta reviews the template automatically; it can take up to 24 hours. The status goes from In review to Approved or Rejected.",
+        "REVIEW_REJECTIONS": "Common rejection reasons: misspelled, non-consecutive or edge variables; policy-violating text or sensitive data requests; too many variables; character limits; and duplicate templates.",
+        "REVIEW_OPT_OUT": "For Marketing, Meta recommends including a clear opt-out (for example, in the footer or as a quick reply button).",
+        "SENDING_APPROVED": "When Meta approves the template and you refresh the list, it appears in the template picker of the reply box in WhatsApp conversations for that inbox.",
+        "SENDING_WINDOW": "Templates can be sent outside the 24-hour window. Marketing templates are billed and Meta may limit delivery based on user engagement.",
+        "SENDING_REFRESH": "If you send a template while in review, Meta rejects it. Wait for approval and use Refresh to sync the status.",
+        "HEADER_TEXT_ONLY": "In this module the header is fixed text. For templates with an image, video or document header, create them in Meta for now."
+      },
+      "ERRORS": {
+        "GENERIC": "The operation could not be completed.",
+        "name_required": "Enter a template name.",
+        "name_too_long": "The name can be up to {max} characters long.",
+        "name_invalid": "The name can only contain lowercase letters, numbers and underscores.",
+        "language_invalid": "Choose a valid Meta language code, such as es_AR.",
+        "parameter_format_invalid": "The variable format must be named or positional.",
+        "body_required": "Enter the template body text.",
+        "body_too_long": "The body can be up to {max} characters long.",
+        "header_too_long": "The header can be up to {max} characters long.",
+        "header_variables": "The header is fixed text without variables. Put variables in the body.",
+        "footer_too_long": "The footer can be up to {max} characters long.",
+        "footer_variables": "The footer does not support variables.",
+        "variable_braces": "Variables must be wrapped in double braces, for example {'{{'}name{'}}'} or {'{{'}1{'}}'}.",
+        "variable_format": "Invalid variable format. Named: {'{{'}name{'}}'}; positional: {'{{'}1{'}}'}, {'{{'}2{'}}'}.",
+        "variable_order": "Positional variables must be consecutive and appear in order starting at {'{{'}1{'}}'}.",
+        "variable_edge": "The template cannot start or end with a variable.",
+        "examples_required": "Enter a sample for every variable: {variables}.",
+        "buttons_max": "A template can have up to 10 buttons in total.",
+        "button_type_invalid": "Choose a valid button type.",
+        "button_text_required": "Enter the button text.",
+        "button_text_too_long": "The button text can be up to 25 characters long.",
+        "button_url_required": "Enter the button URL.",
+        "button_url_invalid": "The button URL must start with http:// or https://.",
+        "button_url_too_long": "The button URL can be up to 2000 characters long.",
+        "button_url_variables": "The URL supports one variable at the end ({'{{'}1{'}}'}) and only with positional parameters.",
+        "button_example_required": "Enter a sample for the button variable or code.",
+        "button_phone_required": "Enter the button phone number.",
+        "button_phone_invalid": "The button phone can contain digits and an optional leading +, between 5 and 20 characters.",
+        "button_copy_too_long": "The button sample code can be up to 20 characters long.",
+        "buttons_type_limit": "Up to {max} {type} buttons are allowed.",
+        "buttons_grouping": "Quick reply buttons must be grouped together, separate from other button types."
+      }
     }
   }
 }
