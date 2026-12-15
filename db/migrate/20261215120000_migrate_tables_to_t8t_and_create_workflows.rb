@@ -33,17 +33,23 @@ class MigrateTablesToT8tAndCreateWorkflows < ActiveRecord::Migration[7.1]
   private
 
   # Keep legacy arroyo_* keys while adding the t8t_* aliases so existing n8n workflows keep working.
+  # Some legacy rows contain scalar JSON values instead of objects; only object rows have keys to copy.
   def copy_json_keys(table, column)
+    safe_json = "CASE WHEN jsonb_typeof(#{table}.#{column}::jsonb) = 'object' THEN #{table}.#{column}::jsonb ELSE '{}'::jsonb END"
     execute <<~SQL
       UPDATE #{table}
-      SET #{column} = (#{table}.#{column}::jsonb || (
-        SELECT COALESCE(jsonb_object_agg('t8t_' || substring(key from 8), value), '{}'::jsonb)
-        FROM jsonb_each(#{table}.#{column}::jsonb)
-        WHERE left(key, 7) = 'arroyo_'
-      ))::json
+      SET #{column} = (
+        CASE WHEN jsonb_typeof(#{table}.#{column}::jsonb) = 'object' THEN #{table}.#{column}::jsonb ELSE '{}'::jsonb END
+        || (
+          SELECT COALESCE(jsonb_object_agg('t8t_' || substring(key from 8), value), '{}'::jsonb)
+          FROM jsonb_each(#{safe_json})
+          WHERE left(key, 7) = 'arroyo_'
+        )
+      )::json
       WHERE #{table}.#{column} IS NOT NULL
+        AND jsonb_typeof(#{table}.#{column}::jsonb) = 'object'
         AND EXISTS (
-          SELECT 1 FROM jsonb_object_keys(#{table}.#{column}::jsonb) AS k WHERE left(k, 7) = 'arroyo_'
+          SELECT 1 FROM jsonb_object_keys(#{safe_json}) AS k WHERE left(k, 7) = 'arroyo_'
         )
     SQL
   end
