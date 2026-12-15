@@ -183,6 +183,49 @@ describe('#getters', () => {
       ]);
     });
   });
+  describe('#getUnreadChats', () => {
+    it('returns only unread chats matching the active filters', () => {
+      const conversationList = [
+        {
+          id: 1,
+          inbox_id: 2,
+          status: 'open',
+          unread_count: 2,
+          meta: { assignee: { id: 1 } },
+        },
+        {
+          id: 2,
+          inbox_id: 2,
+          status: 'open',
+          unread_count: 0,
+          meta: {},
+        },
+        {
+          id: 3,
+          inbox_id: 3,
+          status: 'open',
+          unread_count: 1,
+          meta: { assignee: { id: 2 } },
+        },
+      ];
+      const rootGetters = {
+        getCurrentUser: {
+          id: 1,
+          accounts: [{ id: 1, role: 'agent', permissions: [] }],
+        },
+        getCurrentAccountId: 1,
+      };
+
+      expect(
+        getters.getUnreadChats(
+          { allConversations: conversationList },
+          {},
+          {},
+          rootGetters
+        )({ status: 'open', inboxId: 2 })
+      ).toEqual([conversationList[0]]);
+    });
+  });
   describe('#getParticipatingChats', () => {
     const conversationList = [
       { id: 1, inbox_id: 2, status: 1, meta: { assignee: { id: 1 } } },

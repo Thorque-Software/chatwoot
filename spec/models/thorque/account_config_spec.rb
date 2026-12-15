@@ -43,6 +43,14 @@ RSpec.describe Thorque::AccountConfig do
       )
     end
 
+    it 'returns the new message notifications defaults' do
+      expect(config.module_config(:new_message_notifications)).to eq(
+        'enabled' => false,
+        'inbox_ids' => [],
+        'show_preview' => true
+      )
+    end
+
     it 'returns an empty hash for an unknown module' do
       expect(config.module_config(:unknown)).to eq({})
     end

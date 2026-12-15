@@ -1,5 +1,12 @@
 {
   "ARROYO": {
+    "NEW_MESSAGE_NOTIFICATIONS": {
+      "TITLE": "Mensaje nuevo",
+      "TITLE_WITH_NAME": "Mensaje nuevo de {name}",
+      "BODY_WITHOUT_PREVIEW": "Tenés un mensaje nuevo.",
+      "ATTACHMENT": "Te envió un archivo adjunto.",
+      "EMPTY_BODY": "Tenés un mensaje nuevo."
+    },
     "SIDEBAR": {
       "SETTINGS": "Arroyo",
       "PANEL": "Panel de vendedores",

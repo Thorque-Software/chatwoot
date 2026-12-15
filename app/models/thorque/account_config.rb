@@ -17,6 +17,8 @@ class Thorque::AccountConfig < ApplicationRecord
     window_nudge
     ads_attribution
     email_marketing
+    unread_tab
+    new_message_notifications
   ].freeze
 
   STAGES = %w[d1 d7 d30].freeze
@@ -93,6 +95,14 @@ class Thorque::AccountConfig < ApplicationRecord
         'max_per_hour' => 100,
         'max_per_day' => 400,
         'footer_html' => ''
+      },
+      'unread_tab' => {
+        'enabled' => false
+      },
+      'new_message_notifications' => {
+        'enabled' => false,
+        'inbox_ids' => [],
+        'show_preview' => true
       }
     }
   }.freeze

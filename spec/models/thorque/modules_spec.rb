@@ -8,7 +8,9 @@ RSpec.describe Thorque::Modules do
       'post_sale',
       'window_nudge',
       'ads_attribution',
-      'email_marketing'
+      'email_marketing',
+      'unread_tab',
+      'new_message_notifications'
     )
   end
 

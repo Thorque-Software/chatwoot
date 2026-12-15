@@ -6,6 +6,9 @@ class Api::V1::Accounts::Arroyo::FeaturesController < Api::V1::Accounts::BaseCon
                    follow_up: { enabled: setting.feature_enabled?(:follow_up), send_hour: setting.follow_up_send_hour },
                    funnel_board: setting.section(:funnel_board).slice('enabled', 'abandon_hours', 'info_labels', 'inboxes'),
                    post_sale: { enabled: setting.feature_enabled?(:post_sale),
-                                has_records: ::Arroyo::PostSalePurchase.exists?(account: Current.account) } }
+                                has_records: ::Arroyo::PostSalePurchase.exists?(account: Current.account) },
+                   unread_tab: { enabled: setting.feature_enabled?(:unread_tab) },
+                   new_message_notifications: setting.module_config(:new_message_notifications).slice('enabled', 'inbox_ids',
+                                                                                                      'show_preview') }
   end
 end

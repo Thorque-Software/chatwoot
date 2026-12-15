@@ -2,6 +2,16 @@
 # configuración nueva (modules + labels) a las secciones viejas. Se mantiene
 # hasta el rename final del namespace.
 module Thorque::LegacyAccountConfigView
+  FEATURE_MODULES = {
+    agent_panel: :sales_panel,
+    follow_up: :follow_ups,
+    post_sale: :post_sale,
+    ads_attribution: :ads_attribution,
+    email_marketing: :email_marketing,
+    unread_tab: :unread_tab,
+    new_message_notifications: :new_message_notifications
+  }.freeze
+
   def legacy_config
     @legacy_config ||= {
       'timezone' => timezone,
@@ -19,15 +29,11 @@ module Thorque::LegacyAccountConfigView
   end
 
   def feature_enabled?(name)
-    case name.to_sym
-    when :agent_panel then module_enabled?(:sales_panel)
-    when :funnel_board then module_config(:sales_panel)['funnel_board_enabled'] == true
-    when :follow_up then module_enabled?(:follow_ups)
-    when :post_sale then module_enabled?(:post_sale)
-    when :ads_attribution then module_enabled?(:ads_attribution)
-    when :email_marketing then module_enabled?(:email_marketing)
-    else false
-    end
+    key = name.to_sym
+    return module_config(:sales_panel)['funnel_board_enabled'] == true if key == :funnel_board
+
+    module_key = FEATURE_MODULES[key]
+    module_key ? module_enabled?(module_key) : false
   end
 
   # Hora local (0 a 23) en la que salen los seguimientos comerciales.

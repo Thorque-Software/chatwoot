@@ -53,6 +53,20 @@ module Thorque::Modules
       description_key: 'thorque.modules.email_marketing.description',
       channels: %w[email],
       depends_on: []
+    ),
+    'unread_tab' => Definition.new(
+      key: 'unread_tab',
+      name_key: 'thorque.modules.unread_tab.name',
+      description_key: 'thorque.modules.unread_tab.description',
+      channels: %w[whatsapp instagram email],
+      depends_on: []
+    ),
+    'new_message_notifications' => Definition.new(
+      key: 'new_message_notifications',
+      name_key: 'thorque.modules.new_message_notifications.name',
+      description_key: 'thorque.modules.new_message_notifications.description',
+      channels: %w[whatsapp instagram email],
+      depends_on: []
     )
   }.freeze
 

@@ -18,7 +18,27 @@ RSpec.describe 'Api::V1::Accounts::Arroyo::FeaturesController', type: :request d
         'funnel_board' => { 'enabled' => false, 'abandon_hours' => 24, 'inboxes' => [],
                             'info_labels' => [{ 'label' => 'cotizado', 'enabled' => true }, { 'label' => 'cuota', 'enabled' => true },
                                               { 'label' => 'turnotaller', 'enabled' => true }] },
-        'post_sale' => { 'enabled' => false, 'has_records' => false }
+        'post_sale' => { 'enabled' => false, 'has_records' => false },
+        'unread_tab' => { 'enabled' => false },
+        'new_message_notifications' => { 'enabled' => false, 'inbox_ids' => [], 'show_preview' => true }
+      )
+    end
+
+    it 'returns the unread tab flag when the module is enabled' do
+      Thorque::AccountConfig.for(account).update_module(:unread_tab, enabled: true).save!
+
+      get "/api/v1/accounts/#{account.id}/arroyo/features", headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['unread_tab']).to eq('enabled' => true)
+    end
+
+    it 'returns the new message notifications configuration when the module is enabled' do
+      Thorque::AccountConfig.for(account).update_module(:new_message_notifications, enabled: true, inbox_ids: [1, 2], show_preview: false).save!
+
+      get "/api/v1/accounts/#{account.id}/arroyo/features", headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['new_message_notifications']).to eq(
+        'enabled' => true, 'inbox_ids' => [1, 2], 'show_preview' => false
       )
     end
 

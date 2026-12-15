@@ -135,6 +135,10 @@ RSpec.describe Thorque::ConfigMigration do
     it 'moves ads attribution and email marketing' do
       expect(migrated['modules']['ads_attribution']).to eq('enabled' => true)
       expect(migrated['modules']['email_marketing']).to include('enabled' => false, 'max_per_hour' => 100)
+      expect(migrated['modules']['unread_tab']).to eq('enabled' => false)
+      expect(migrated['modules']['new_message_notifications']).to eq(
+        'enabled' => false, 'inbox_ids' => [], 'show_preview' => true
+      )
     end
   end
 

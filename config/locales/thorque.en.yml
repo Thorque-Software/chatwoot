@@ -19,6 +19,12 @@ en:
       email_marketing:
         name: 'Email marketing'
         description: 'Email marketing sends.'
+      unread_tab:
+        name: 'Unread tab'
+        description: 'Adds the Unread tab to the conversation list.'
+      new_message_notifications:
+        name: 'New message notifications'
+        description: 'Shows a desktop notification when a new message arrives.'
     admin:
       modules:
         title: 'Modules'

@@ -17,6 +17,7 @@
     "ASSIGNEE_TYPE_TABS": {
       "me": "Mías",
       "unassigned": "Sin asignar",
+      "unread": "No leídos",
       "all": "Todos"
     },
     "CHAT_STATUS_FILTER_ITEMS": {

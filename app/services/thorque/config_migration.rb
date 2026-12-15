@@ -19,7 +19,9 @@ class Thorque::ConfigMigration
         'post_sale' => post_sale,
         'window_nudge' => window_nudge,
         'ads_attribution' => ads_attribution,
-        'email_marketing' => email_marketing
+        'email_marketing' => email_marketing,
+        'unread_tab' => module_defaults('unread_tab'),
+        'new_message_notifications' => module_defaults('new_message_notifications')
       }
     }
   end

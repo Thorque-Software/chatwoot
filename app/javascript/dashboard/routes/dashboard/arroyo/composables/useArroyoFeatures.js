@@ -36,5 +36,11 @@ export function useArroyoFeatures() {
           features.value?.agent_panel?.hide_native_reports
       )
     ),
+    isUnreadTabEnabled: computed(() =>
+      Boolean(features.value?.unread_tab?.enabled)
+    ),
+    newMessageNotifications: computed(
+      () => features.value?.new_message_notifications || { enabled: false }
+    ),
   };
 }

@@ -126,3 +126,8 @@ Pendiente de limpieza (Fase 3.5):
 - Corte 3: implementado: etiquetas y rubros salen de la configuración, y las plantillas de postventa usan el nombre configurado. 212 ejemplos, 0 fallas.
 - Panel de módulos: guía en español y token de Meta en Cuenta. Spec del panel: 9 ejemplos, 0 fallas.
 - Validación con datos reales: se restauró el dump de producción en una base de prueba, se corrieron las migraciones y el backfill dejó la cuenta 1 con `lost=noquierenada`, `vendido`, aliases de Arroyo, rubros `bici`/`aparatosgim` y token de Meta copiado.
+
+## Módulos nuevos
+
+- `unread_tab`: pestaña No leídos en la lista de conversaciones.
+- `new_message_notifications`: notificación de escritorio del navegador cuando entra un mensaje de un cliente. Funciona con el CRM abierto, anclado o en segundo plano, sin configurar notificaciones push (VAPID). Opciones: `inbox_ids` (vacío = todas las bandejas) y `show_preview` (default `true`). No avisa salientes, notas privadas, mensajes que no son de contacto ni conversaciones `pending`; si la ventana está enfocada en la misma conversación tampoco avisa. La primera interacción pide permiso de notificaciones si todavía está en `default`. El flag se expone en `GET /api/v1/accounts/:account_id/arroyo/features` como `new_message_notifications`.

@@ -20,6 +20,8 @@ import {
 } from './helper/pushHelper';
 import ReconnectService from 'dashboard/helper/ReconnectService';
 import { useUISettings } from 'dashboard/composables/useUISettings';
+// ARROYO: notificaciones de mensajes nuevos (módulo new_message_notifications)
+import NewMessageNotifications from 'dashboard/routes/dashboard/arroyo/notifications/NewMessageNotifications.vue';
 
 export default {
   name: 'App',
@@ -32,6 +34,7 @@ export default {
     PaymentPendingBanner,
     WootSnackbarBox,
     PendingEmailVerificationBanner,
+    NewMessageNotifications,
   },
   setup() {
     const router = useRouter();
@@ -150,6 +153,8 @@ export default {
       </transition>
     </router-view>
     <WootSnackbarBox />
+    <!-- ARROYO: notificaciones de mensajes nuevos (módulo new_message_notifications) -->
+    <NewMessageNotifications v-if="currentAccountId" />
     <NetworkNotification />
   </div>
   <LoadingState v-else />

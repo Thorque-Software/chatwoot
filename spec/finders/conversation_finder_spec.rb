@@ -110,8 +110,29 @@ describe ConversationFinder do
                                        mine_count: 2,
                                        assigned_count: 3,
                                        unassigned_count: 1,
-                                       all_count: 4
+                                       all_count: 4,
+                                       unread_count: 0
                                      })
+      end
+    end
+
+    context 'with assignee_type unread' do
+      let(:params) { { status: 'open', assignee_type: 'unread' } }
+
+      it 'returns only conversations with unread incoming messages' do
+        unread_conversation = create(:conversation, account: account, inbox: inbox, assignee: user_1,
+                                                    agent_last_seen_at: 2.hours.ago)
+        create(:message, conversation: unread_conversation, account: account, inbox: inbox,
+                         message_type: :incoming, created_at: 1.hour.ago)
+
+        read_conversation = create(:conversation, account: account, inbox: inbox, assignee: user_1,
+                                                  agent_last_seen_at: 1.minute.from_now)
+        create(:message, conversation: read_conversation, account: account, inbox: inbox, message_type: :incoming)
+
+        result = conversation_finder.perform
+
+        expect(result[:conversations].map(&:id)).to eq([unread_conversation.id])
+        expect(result[:count][:unread_count]).to eq(1)
       end
     end
 
@@ -205,7 +226,8 @@ describe ConversationFinder do
                                        mine_count: 2,
                                        assigned_count: 3,
                                        unassigned_count: 1,
-                                       all_count: 4
+                                       all_count: 4,
+                                       unread_count: 0
                                      })
       end
 

@@ -19,6 +19,12 @@ es:
       email_marketing:
         name: 'Email marketing'
         description: 'Envíos de email marketing.'
+      unread_tab:
+        name: 'Pestaña No leídos'
+        description: 'Agrega la pestaña No leídos en la lista de conversaciones.'
+      new_message_notifications:
+        name: 'Notificaciones de mensajes nuevos'
+        description: 'Muestra una notificación de escritorio cuando entra un mensaje nuevo.'
     admin:
       modules:
         title: 'Módulos'
@@ -137,6 +143,17 @@ es:
                 - 'max_per_day: máximo de emails por día.'
                 - 'footer_html: pie HTML de cada campaña; el link de baja se agrega solo.'
               how: 'Prendé el interruptor, ajustá los topes y el pie, y guardá. Requiere una bandeja de email con SMTP.'
+            unread_tab:
+              what: 'Agrega la pestaña No leídos a la lista de conversaciones. Muestra las conversaciones abiertas con al menos un mensaje entrante posterior al último visto y su contador.'
+              options:
+                - 'El módulo solo tiene el interruptor enabled; no tiene opciones adicionales.'
+              how: 'Prendé el interruptor y guardá. La pestaña aparece junto a Mías, Sin asignar y Todos, con el número de conversaciones no leídas.'
+            new_message_notifications:
+              what: 'Muestra una notificación de escritorio del navegador cuando entra un mensaje de un cliente. Funciona con el CRM abierto, aunque esté en segundo plano o anclado a la barra de tareas, y no requiere configurar notificaciones push.'
+              options:
+                - 'inbox_ids: IDs de bandejas de las que se quiere avisar; array de IDs. Vacío significa todas.'
+                - 'show_preview: si es true muestra el texto del mensaje; si es false avisa sin mostrar el contenido. Default true.'
+              how: 'Prendé el interruptor y guardá. La primera vez el navegador pide permiso para mostrar notificaciones; si el usuario lo rechazó, tiene que habilitarlo desde el candado del navegador. No avisa mensajes salientes, notas privadas ni conversaciones en estado pendiente.'
           dependencies:
             title: 'Dependencias prácticas'
             items:
@@ -146,6 +163,7 @@ es:
               - 'Postventa: usa labels.won como etiqueta de venta y plantillas aprobadas de Meta.'
               - 'Atribución de anuncios: sin token funciona solo con el ID del anuncio; con token necesita ads_read.'
               - 'Email marketing: requiere una bandeja de email con SMTP propio.'
+              - 'Notificaciones de mensajes nuevos: funciona con el CRM abierto en el navegador o anclado a la barra de tareas; no reemplaza las notificaciones push nativas.'
           equivalence:
             title: 'Equivalencias con la configuración vieja'
             items:
