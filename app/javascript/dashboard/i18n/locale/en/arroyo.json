@@ -677,7 +677,9 @@
       "AD_ID": "Ad ID",
       "HEADLINE": "Headline",
       "BODY": "Ad text",
-      "OPEN_AD": "Open the ad"
+      "OPEN_AD": "Open the ad",
+      "SHOW_MORE": "Show more",
+      "SHOW_LESS": "Show less"
     }
   }
 }

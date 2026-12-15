@@ -9,6 +9,8 @@ import { useSnakeCase } from 'dashboard/composables/useTransformKeys';
 import ReplyBox from './ReplyBox.vue';
 import MessageList from 'next/message/MessageList.vue';
 import ConversationLabelSuggestion from './conversation/LabelSuggestion.vue';
+// ARROYO: anuncio de Meta de origen de la conversación
+import AdSourceBanner from 'dashboard/routes/dashboard/arroyo/components/AdSourceBanner.vue';
 import Banner from 'dashboard/components/ui/Banner.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
 import ResizableEditorWrapper from './ResizableEditorWrapper.vue';
@@ -45,6 +47,7 @@ export default {
     ConversationLabelSuggestion,
     Spinner,
     ResizableEditorWrapper,
+    AdSourceBanner,
   },
   mixins: [inboxMixin],
   setup() {
@@ -235,6 +238,17 @@ export default {
           ? 'CONVERSATION.UNREAD_MESSAGES'
           : 'CONVERSATION.UNREAD_MESSAGE';
       return `${count} ${this.$t(label)}`;
+    },
+    // ARROYO: atributos de la conversación para el anuncio de Meta
+    conversationAttributes() {
+      const metadata =
+        this.$store.getters['conversationMetadata/getConversationMetadata'](
+          this.currentChat.id
+        ) || {};
+      return {
+        ...(this.currentChat.additional_attributes || {}),
+        ...(metadata.additional_attributes || {}),
+      };
     },
     inboxSupportsReplyTo() {
       const incoming = this.inboxHasFeature(INBOX_FEATURES.REPLY_TO);
@@ -454,6 +468,8 @@ export default {
     class="flex flex-col justify-between flex-grow h-full min-w-0 m-0"
   >
     <div ref="topBannerRef">
+      <!-- ARROYO: anuncio de Meta de origen -->
+      <AdSourceBanner :conversation-attributes="conversationAttributes" />
       <Banner
         v-if="!currentChat.can_reply"
         color-scheme="alert"

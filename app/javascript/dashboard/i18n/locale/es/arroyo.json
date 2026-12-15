@@ -677,7 +677,9 @@
       "AD_ID": "ID del anuncio",
       "HEADLINE": "Título",
       "BODY": "Texto del anuncio",
-      "OPEN_AD": "Abrir el anuncio"
+      "OPEN_AD": "Abrir el anuncio",
+      "SHOW_MORE": "Ver más",
+      "SHOW_LESS": "Ver menos"
     }
   }
 }
