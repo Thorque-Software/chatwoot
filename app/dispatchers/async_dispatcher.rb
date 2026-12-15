@@ -20,8 +20,10 @@ class AsyncDispatcher < BaseDispatcher
       Conversations::UnreadCounts::Listener.instance,
       ReportingEventListener.instance,
       WebhookListener.instance,
-      Arroyo::AssignmentListener.instance, # ARROYO: asignaciones para el panel de vendedores
-      Arroyo::PostSaleDeliveryListener.instance # ARROYO: entrega real de postventa
+      T8t::AssignmentListener.instance, # T8T: asignaciones para el panel de vendedores
+      T8t::PostSaleDeliveryListener.instance, # T8T: entrega real de postventa
+      T8t::Reception::MessageListener.instance, # T8T: bot nativo de recepción
+      T8t::WorkflowListener.instance # T8T: workflows nativos
     ]
   end
 end

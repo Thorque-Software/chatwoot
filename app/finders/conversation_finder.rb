@@ -134,15 +134,15 @@ class ConversationFinder
     when 'assigned'
       @conversations = @conversations.assigned
     when 'unread'
-      # ARROYO: filtro de la pestaña No leídos (módulo unread_tab)
+      # T8T: filtro de la pestaña No leídos (módulo unread_tab)
       @conversations = unread_conversations
     end
     @conversations
   end
 
-  # ARROYO: conversaciones con mensajes entrantes posteriores al último visto
+  # T8T: conversaciones con mensajes entrantes posteriores al último visto
   def unread_conversations
-    Arroyo::UnreadConversations.new(@conversations, account: current_account).perform
+    T8t::UnreadConversations.new(@conversations, account: current_account).perform
   end
 
   def filter_by_conversation_type
@@ -198,7 +198,7 @@ class ConversationFinder
       @conversations.assigned_to(current_user).count,
       @conversations.unassigned.count,
       @conversations.count,
-      # ARROYO: contador de la pestaña No leídos (módulo unread_tab)
+      # T8T: contador de la pestaña No leídos (módulo unread_tab)
       unread_conversations.count
     ]
   end

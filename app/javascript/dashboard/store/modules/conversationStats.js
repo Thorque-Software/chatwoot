@@ -6,7 +6,7 @@ const state = {
   mineCount: 0,
   unAssignedCount: 0,
   allCount: 0,
-  // ARROYO: contador de la pestaña No leídos (módulo unread_tab)
+  // T8T: contador de la pestaña No leídos (módulo unread_tab)
   unreadCount: 0,
 };
 
@@ -58,7 +58,7 @@ export const mutations = {
       mine_count: mineCount,
       unassigned_count: unAssignedCount,
       all_count: allCount,
-      // ARROYO: contador de la pestaña No leídos (módulo unread_tab)
+      // T8T: contador de la pestaña No leídos (módulo unread_tab)
       unread_count: unreadCount = 0,
     } = {}
   ) {

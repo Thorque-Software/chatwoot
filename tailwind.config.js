@@ -28,6 +28,7 @@ const tailwindConfig = {
     './app/javascript/dashboard/**/*.vue',
     './app/javascript/portal/**/*.vue',
     './app/javascript/shared/**/*.vue',
+    './app/javascript/superadmin_pages/**/*.vue', // T8T: builder de workflows
     './app/javascript/survey/**/*.vue',
     './app/javascript/dashboard/components-next/**/*.vue',
     './app/javascript/dashboard/helper/**/*.js',

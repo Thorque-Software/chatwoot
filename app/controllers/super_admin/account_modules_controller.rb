@@ -3,7 +3,7 @@ class SuperAdmin::AccountModulesController < SuperAdmin::ApplicationController
   before_action :set_config
 
   def show
-    @modules = Thorque::Modules.all
+    @modules = T8t::Modules.all
     @users = @account.users.order(:name)
     @inboxes = @account.inboxes.order(:name)
   end
@@ -15,7 +15,7 @@ class SuperAdmin::AccountModulesController < SuperAdmin::ApplicationController
       update_module
     end
   rescue JSON::ParserError, ActionController::ParameterMissing
-    redirect_to account_modules_path, alert: t('thorque.admin.modules.invalid_json')
+    redirect_to account_modules_path, alert: t('t8t.admin.modules.invalid_json')
   end
 
   private
@@ -25,12 +25,12 @@ class SuperAdmin::AccountModulesController < SuperAdmin::ApplicationController
   end
 
   def set_config
-    @config = Thorque::AccountConfig.for(@account)
+    @config = T8t::AccountConfig.for(@account)
   end
 
   def update_module
     key = params.require(:module)
-    return redirect_to(account_modules_path, alert: t('thorque.admin.modules.unknown_module')) unless Thorque::Modules.registered?(key)
+    return redirect_to(account_modules_path, alert: t('t8t.admin.modules.unknown_module')) unless T8t::Modules.registered?(key)
 
     changes = parse_json(params[:config_json])
     changes['enabled'] = ActiveModel::Type::Boolean.new.cast(params[:enabled]) == true
@@ -66,7 +66,7 @@ class SuperAdmin::AccountModulesController < SuperAdmin::ApplicationController
 
   def save_config
     if @config.save
-      redirect_to account_modules_path, notice: t('thorque.admin.modules.saved')
+      redirect_to account_modules_path, notice: t('t8t.admin.modules.saved')
     else
       redirect_to account_modules_path, alert: @config.errors.full_messages.to_sentence
     end

@@ -51,7 +51,7 @@ Rails.application.routes.draw do
         end
 
         scope module: :accounts do
-          draw :arroyo # ARROYO: rutas del fork en config/routes/arroyo.rb
+          draw :t8t # T8T: rutas del fork en config/routes/t8t.rb
 
           namespace :actions do
             resource :contact_merge, only: [:create]
@@ -684,6 +684,13 @@ Rails.application.routes.draw do
         post :seed, on: :member
         post :reset_cache, on: :member
         resource :modules, only: [:show, :update], controller: 'account_modules'
+        resources :workflows, controller: 'account_workflows' do
+          member do
+            patch :toggle
+            post :test
+          end
+          resources :runs, only: [:index, :show], controller: 'workflow_runs'
+        end
       end
       resources :users, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
         delete :avatar, on: :member, action: :destroy_avatar

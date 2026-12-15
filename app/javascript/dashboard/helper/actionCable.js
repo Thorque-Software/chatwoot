@@ -14,8 +14,8 @@ import {
 import { VOICE_CALL_PROVIDERS } from 'dashboard/helper/inbox';
 import { VOICE_CALL_DIRECTION } from 'dashboard/components-next/message/constants';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
-// ARROYO: notificaciones de mensajes nuevos (módulo new_message_notifications)
-import { emitNewMessage } from 'dashboard/routes/dashboard/arroyo/notifications/newMessageNotifications';
+// T8T: notificaciones de mensajes nuevos (módulo new_message_notifications)
+import { emitNewMessage } from 'dashboard/routes/dashboard/t8t/notifications/newMessageNotifications';
 
 const { isImpersonating } = useImpersonation();
 const UNREAD_COUNTS_REFETCH_THROTTLE_MS = 5000;
@@ -121,7 +121,7 @@ class ActionCableConnector extends BaseActionCableConnector {
       conversation_id: conversationId,
     } = data;
     DashboardAudioNotificationHelper.onNewMessage(data);
-    // ARROYO: notificaciones de mensajes nuevos (módulo new_message_notifications)
+    // T8T: notificaciones de mensajes nuevos (módulo new_message_notifications)
     emitNewMessage(data);
     this.app.$store.dispatch('addMessage', data);
     this.app.$store.dispatch('updateConversationLastActivity', {

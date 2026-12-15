@@ -10,8 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-# ARROYO: esquema con postventa y oportunidades comerciales independientes.
-ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
+# T8T: esquema con postventa y oportunidades comerciales independientes.
+ActiveRecord::Schema[7.1].define(version: 2026_12_15_120000) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -159,17 +159,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.index ["sla_policy_id"], name: "index_applied_slas_on_sla_policy_id"
   end
 
-  create_table "arroyo_assignment_events", force: :cascade do |t|
+  create_table "t8t_assignment_events", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "conversation_id", null: false
     t.bigint "inbox_id", null: false
     t.bigint "assignee_id", null: false
     t.datetime "created_at", null: false
-    t.index ["account_id", "created_at"], name: "index_arroyo_assignment_events_on_account_id_and_created_at"
-    t.index ["conversation_id"], name: "index_arroyo_assignment_events_on_conversation_id"
+    t.index ["account_id", "created_at"], name: "index_t8t_assignment_events_on_account_id_and_created_at"
+    t.index ["conversation_id"], name: "index_t8t_assignment_events_on_conversation_id"
   end
 
-  create_table "arroyo_follow_ups", force: :cascade do |t|
+  create_table "t8t_follow_ups", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "purchase_id", null: false
     t.string "stage", null: false
@@ -195,18 +195,18 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "cancellation_reason"
-    t.index ["account_id", "manual_status"], name: "index_arroyo_follow_ups_on_account_id_and_manual_status"
-    t.index ["account_id"], name: "index_arroyo_follow_ups_on_account_id"
-    t.index ["alert_assignee_id"], name: "index_arroyo_follow_ups_on_alert_assignee_id"
-    t.index ["alert_message_id"], name: "index_arroyo_follow_ups_on_alert_message_id"
-    t.index ["message_id"], name: "unique_arroyo_follow_up_message", unique: true
-    t.index ["purchase_id", "stage"], name: "index_arroyo_follow_ups_on_purchase_id_and_stage", unique: true
-    t.index ["purchase_id"], name: "index_arroyo_follow_ups_on_purchase_id"
-    t.index ["resolved_by_id"], name: "index_arroyo_follow_ups_on_resolved_by_id"
-    t.index ["status", "scheduled_at"], name: "index_arroyo_follow_ups_on_status_and_scheduled_at"
+    t.index ["account_id", "manual_status"], name: "index_t8t_follow_ups_on_account_id_and_manual_status"
+    t.index ["account_id"], name: "index_t8t_follow_ups_on_account_id"
+    t.index ["alert_assignee_id"], name: "index_t8t_follow_ups_on_alert_assignee_id"
+    t.index ["alert_message_id"], name: "index_t8t_follow_ups_on_alert_message_id"
+    t.index ["message_id"], name: "unique_t8t_follow_up_message", unique: true
+    t.index ["purchase_id", "stage"], name: "index_t8t_follow_ups_on_purchase_id_and_stage", unique: true
+    t.index ["purchase_id"], name: "index_t8t_follow_ups_on_purchase_id"
+    t.index ["resolved_by_id"], name: "index_t8t_follow_ups_on_resolved_by_id"
+    t.index ["status", "scheduled_at"], name: "index_t8t_follow_ups_on_status_and_scheduled_at"
   end
 
-  create_table "arroyo_opportunities", force: :cascade do |t|
+  create_table "t8t_opportunities", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "conversation_id", null: false
     t.bigint "contact_id", null: false
@@ -230,20 +230,20 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "origin", default: {}, null: false
-    t.index ["account_id", "request_key"], name: "index_arroyo_opportunities_on_account_id_and_request_key", unique: true
-    t.index ["account_id", "started_at"], name: "index_arroyo_opportunities_on_account_id_and_started_at"
-    t.index ["account_id"], name: "index_arroyo_opportunities_on_account_id"
-    t.index ["assignee_id"], name: "index_arroyo_opportunities_on_assignee_id"
-    t.index ["contact_id"], name: "index_arroyo_opportunities_on_contact_id"
-    t.index ["conversation_id"], name: "index_arroyo_opportunities_on_conversation_id"
-    t.index ["conversation_id"], name: "unique_arroyo_active_opportunity", unique: true, where: "((state)::text <> ALL ((ARRAY['won'::character varying, 'lost'::character varying])::text[]))"
-    t.index ["first_assignee_id"], name: "index_arroyo_opportunities_on_first_assignee_id"
-    t.index ["inbox_id"], name: "index_arroyo_opportunities_on_inbox_id"
-    t.index ["reference"], name: "index_arroyo_opportunities_on_reference", unique: true
-    t.index ["result_user_id"], name: "index_arroyo_opportunities_on_result_user_id"
+    t.index ["account_id", "request_key"], name: "index_t8t_opportunities_on_account_id_and_request_key", unique: true
+    t.index ["account_id", "started_at"], name: "index_t8t_opportunities_on_account_id_and_started_at"
+    t.index ["account_id"], name: "index_t8t_opportunities_on_account_id"
+    t.index ["assignee_id"], name: "index_t8t_opportunities_on_assignee_id"
+    t.index ["contact_id"], name: "index_t8t_opportunities_on_contact_id"
+    t.index ["conversation_id"], name: "index_t8t_opportunities_on_conversation_id"
+    t.index ["conversation_id"], name: "unique_t8t_active_opportunity", unique: true, where: "((state)::text <> ALL ((ARRAY['won'::character varying, 'lost'::character varying])::text[]))"
+    t.index ["first_assignee_id"], name: "index_t8t_opportunities_on_first_assignee_id"
+    t.index ["inbox_id"], name: "index_t8t_opportunities_on_inbox_id"
+    t.index ["reference"], name: "index_t8t_opportunities_on_reference", unique: true
+    t.index ["result_user_id"], name: "index_t8t_opportunities_on_result_user_id"
   end
 
-  create_table "arroyo_opportunity_events", force: :cascade do |t|
+  create_table "t8t_opportunity_events", force: :cascade do |t|
     t.bigint "opportunity_id", null: false
     t.bigint "actor_id"
     t.bigint "message_id"
@@ -254,14 +254,14 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.jsonb "data", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["actor_id"], name: "index_arroyo_opportunity_events_on_actor_id"
-    t.index ["kind", "occurred_at"], name: "index_arroyo_opportunity_events_on_kind_and_occurred_at"
-    t.index ["message_id"], name: "index_arroyo_opportunity_events_on_message_id"
-    t.index ["opportunity_id", "source_key"], name: "unique_arroyo_opportunity_event", unique: true
-    t.index ["opportunity_id"], name: "index_arroyo_opportunity_events_on_opportunity_id"
+    t.index ["actor_id"], name: "index_t8t_opportunity_events_on_actor_id"
+    t.index ["kind", "occurred_at"], name: "index_t8t_opportunity_events_on_kind_and_occurred_at"
+    t.index ["message_id"], name: "index_t8t_opportunity_events_on_message_id"
+    t.index ["opportunity_id", "source_key"], name: "unique_t8t_opportunity_event", unique: true
+    t.index ["opportunity_id"], name: "index_t8t_opportunity_events_on_opportunity_id"
   end
 
-  create_table "arroyo_post_sale_purchases", force: :cascade do |t|
+  create_table "t8t_post_sale_purchases", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "conversation_id", null: false
     t.bigint "contact_id", null: false
@@ -279,26 +279,26 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "opportunity_id"
-    t.index ["account_id", "purchased_at"], name: "index_arroyo_purchases_on_account_and_date"
-    t.index ["account_id"], name: "index_arroyo_post_sale_purchases_on_account_id"
-    t.index ["contact_id"], name: "index_arroyo_post_sale_purchases_on_contact_id"
-    t.index ["conversation_id"], name: "index_arroyo_post_sale_purchases_on_conversation_id"
-    t.index ["inbox_id"], name: "index_arroyo_post_sale_purchases_on_inbox_id"
-    t.index ["opportunity_id"], name: "index_arroyo_post_sale_purchases_on_opportunity_id", unique: true
-    t.index ["reference"], name: "index_arroyo_post_sale_purchases_on_reference", unique: true
-    t.index ["seller_id"], name: "index_arroyo_post_sale_purchases_on_seller_id"
+    t.index ["account_id", "purchased_at"], name: "index_t8t_purchases_on_account_and_date"
+    t.index ["account_id"], name: "index_t8t_post_sale_purchases_on_account_id"
+    t.index ["contact_id"], name: "index_t8t_post_sale_purchases_on_contact_id"
+    t.index ["conversation_id"], name: "index_t8t_post_sale_purchases_on_conversation_id"
+    t.index ["inbox_id"], name: "index_t8t_post_sale_purchases_on_inbox_id"
+    t.index ["opportunity_id"], name: "index_t8t_post_sale_purchases_on_opportunity_id", unique: true
+    t.index ["reference"], name: "index_t8t_post_sale_purchases_on_reference", unique: true
+    t.index ["seller_id"], name: "index_t8t_post_sale_purchases_on_seller_id"
   end
 
-  create_table "arroyo_settings", force: :cascade do |t|
+  create_table "t8t_settings", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "config", default: {}, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "meta_ads_token"
-    t.index ["account_id"], name: "index_arroyo_settings_on_account_id", unique: true
+    t.index ["account_id"], name: "index_t8t_settings_on_account_id", unique: true
   end
 
-  create_table "arroyo_social_channels", force: :cascade do |t|
+  create_table "t8t_social_channels", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "inbox_id", null: false
     t.string "platform", null: false
@@ -307,12 +307,12 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.boolean "publishing_enabled", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["account_id", "platform", "external_account_id"], name: "arroyo_social_channel_external_account", unique: true, where: "(external_account_id IS NOT NULL)"
-    t.index ["account_id"], name: "index_arroyo_social_channels_on_account_id"
-    t.index ["inbox_id"], name: "index_arroyo_social_channels_on_inbox_id", unique: true
+    t.index ["account_id", "platform", "external_account_id"], name: "t8t_social_channel_external_account", unique: true, where: "(external_account_id IS NOT NULL)"
+    t.index ["account_id"], name: "index_t8t_social_channels_on_account_id"
+    t.index ["inbox_id"], name: "index_t8t_social_channels_on_inbox_id", unique: true
   end
 
-  create_table "arroyo_social_comments", force: :cascade do |t|
+  create_table "t8t_social_comments", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "channel_id", null: false
     t.bigint "conversation_id"
@@ -330,16 +330,16 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.datetime "deleted_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["account_id", "created_at"], name: "index_arroyo_social_comments_on_account_id_and_created_at"
-    t.index ["account_id"], name: "index_arroyo_social_comments_on_account_id"
-    t.index ["channel_id", "remote_id"], name: "index_arroyo_social_comments_on_channel_id_and_remote_id", unique: true
-    t.index ["channel_id", "thread_id"], name: "index_arroyo_social_comments_on_channel_id_and_thread_id"
-    t.index ["channel_id"], name: "index_arroyo_social_comments_on_channel_id"
-    t.index ["conversation_id"], name: "index_arroyo_social_comments_on_conversation_id"
-    t.index ["message_id"], name: "index_arroyo_social_comments_on_message_id"
+    t.index ["account_id", "created_at"], name: "index_t8t_social_comments_on_account_id_and_created_at"
+    t.index ["account_id"], name: "index_t8t_social_comments_on_account_id"
+    t.index ["channel_id", "remote_id"], name: "index_t8t_social_comments_on_channel_id_and_remote_id", unique: true
+    t.index ["channel_id", "thread_id"], name: "index_t8t_social_comments_on_channel_id_and_thread_id"
+    t.index ["channel_id"], name: "index_t8t_social_comments_on_channel_id"
+    t.index ["conversation_id"], name: "index_t8t_social_comments_on_conversation_id"
+    t.index ["message_id"], name: "index_t8t_social_comments_on_message_id"
   end
 
-  create_table "arroyo_social_replies", force: :cascade do |t|
+  create_table "t8t_social_replies", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "comment_id", null: false
     t.bigint "message_id"
@@ -353,12 +353,12 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.text "error_message"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["account_id", "status", "created_at"], name: "arroyo_social_reply_queue"
-    t.index ["account_id"], name: "index_arroyo_social_replies_on_account_id"
-    t.index ["comment_id", "client_request_id"], name: "arroyo_social_reply_request", unique: true
-    t.index ["comment_id"], name: "index_arroyo_social_replies_on_comment_id"
-    t.index ["message_id"], name: "index_arroyo_social_replies_on_message_id", unique: true
-    t.index ["sender_id"], name: "index_arroyo_social_replies_on_sender_id"
+    t.index ["account_id", "status", "created_at"], name: "t8t_social_reply_queue"
+    t.index ["account_id"], name: "index_t8t_social_replies_on_account_id"
+    t.index ["comment_id", "client_request_id"], name: "t8t_social_reply_request", unique: true
+    t.index ["comment_id"], name: "index_t8t_social_replies_on_comment_id"
+    t.index ["message_id"], name: "index_t8t_social_replies_on_message_id", unique: true
+    t.index ["sender_id"], name: "index_t8t_social_replies_on_sender_id"
   end
 
   create_table "article_embeddings", force: :cascade do |t|
@@ -1455,13 +1455,61 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     t.index ["name", "account_id"], name: "index_teams_on_name_and_account_id", unique: true
   end
 
-  create_table "thorque_account_configs", force: :cascade do |t|
+  create_table "t8t_workflows", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.boolean "enabled", default: false, null: false
+    t.integer "version", default: 1, null: false
+    t.jsonb "definition", default: {"nodes"=>[], "edges"=>[]}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "name"], name: "index_t8t_workflows_on_account_id_and_name"
+    t.index ["account_id"], name: "index_t8t_workflows_on_account_id"
+  end
+
+  create_table "t8t_workflow_runs", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "workflow_id", null: false
+    t.string "status", default: "pending", null: false
+    t.string "trigger_type"
+    t.jsonb "context", default: {}, null: false
+    t.jsonb "trigger_payload", default: {}, null: false
+    t.string "resume_node_id"
+    t.datetime "resume_at"
+    t.datetime "started_at"
+    t.datetime "finished_at"
+    t.text "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_t8t_workflow_runs_on_account_id"
+    t.index ["workflow_id", "status"], name: "index_t8t_workflow_runs_on_workflow_id_and_status"
+    t.index ["workflow_id"], name: "index_t8t_workflow_runs_on_workflow_id"
+  end
+
+  create_table "t8t_workflow_run_steps", force: :cascade do |t|
+    t.bigint "workflow_run_id", null: false
+    t.string "node_id", null: false
+    t.string "node_type", null: false
+    t.string "status", default: "running", null: false
+    t.jsonb "input", default: {}, null: false
+    t.jsonb "output", default: {}, null: false
+    t.text "error"
+    t.datetime "started_at"
+    t.datetime "finished_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["workflow_run_id", "node_id"], name: "index_t8t_workflow_run_steps_on_run_and_node"
+    t.index ["workflow_run_id"], name: "index_t8t_workflow_run_steps_on_workflow_run_id"
+  end
+
+  create_table "t8t_account_configs", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "config", default: {}, null: false
     t.text "meta_ads_token"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_thorque_account_configs_on_account_id", unique: true
+    t.index ["account_id"], name: "index_t8t_account_configs_on_account_id", unique: true
   end
 
   create_table "users", id: :serial, force: :cascade do |t|
@@ -1535,38 +1583,38 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "arroyo_follow_ups", "accounts", on_delete: :cascade
-  add_foreign_key "arroyo_follow_ups", "arroyo_post_sale_purchases", column: "purchase_id", on_delete: :cascade
-  add_foreign_key "arroyo_follow_ups", "messages", column: "alert_message_id", on_delete: :nullify
-  add_foreign_key "arroyo_follow_ups", "messages", on_delete: :nullify
-  add_foreign_key "arroyo_follow_ups", "users", column: "alert_assignee_id", on_delete: :nullify
-  add_foreign_key "arroyo_follow_ups", "users", column: "resolved_by_id", on_delete: :nullify
-  add_foreign_key "arroyo_opportunities", "accounts", on_delete: :cascade
-  add_foreign_key "arroyo_opportunities", "contacts", on_delete: :cascade
-  add_foreign_key "arroyo_opportunities", "conversations", on_delete: :cascade
-  add_foreign_key "arroyo_opportunities", "inboxes", on_delete: :cascade
-  add_foreign_key "arroyo_opportunities", "users", column: "assignee_id", on_delete: :nullify
-  add_foreign_key "arroyo_opportunities", "users", column: "first_assignee_id", on_delete: :nullify
-  add_foreign_key "arroyo_opportunities", "users", column: "result_user_id", on_delete: :nullify
-  add_foreign_key "arroyo_opportunity_events", "arroyo_opportunities", column: "opportunity_id", on_delete: :cascade
-  add_foreign_key "arroyo_opportunity_events", "messages", on_delete: :nullify
-  add_foreign_key "arroyo_opportunity_events", "users", column: "actor_id", on_delete: :nullify
-  add_foreign_key "arroyo_post_sale_purchases", "accounts", on_delete: :cascade
-  add_foreign_key "arroyo_post_sale_purchases", "arroyo_opportunities", column: "opportunity_id", on_delete: :nullify
-  add_foreign_key "arroyo_post_sale_purchases", "contacts", on_delete: :cascade
-  add_foreign_key "arroyo_post_sale_purchases", "conversations", on_delete: :cascade
-  add_foreign_key "arroyo_post_sale_purchases", "inboxes", on_delete: :cascade
-  add_foreign_key "arroyo_post_sale_purchases", "users", column: "seller_id", on_delete: :nullify
-  add_foreign_key "arroyo_social_channels", "accounts", on_delete: :cascade
-  add_foreign_key "arroyo_social_channels", "inboxes", on_delete: :cascade
-  add_foreign_key "arroyo_social_comments", "accounts", on_delete: :cascade
-  add_foreign_key "arroyo_social_comments", "arroyo_social_channels", column: "channel_id", on_delete: :cascade
-  add_foreign_key "arroyo_social_comments", "conversations", on_delete: :nullify
-  add_foreign_key "arroyo_social_comments", "messages", on_delete: :nullify
-  add_foreign_key "arroyo_social_replies", "accounts", on_delete: :cascade
-  add_foreign_key "arroyo_social_replies", "arroyo_social_comments", column: "comment_id", on_delete: :cascade
-  add_foreign_key "arroyo_social_replies", "messages", on_delete: :nullify
-  add_foreign_key "arroyo_social_replies", "users", column: "sender_id", on_delete: :nullify
+  add_foreign_key "t8t_follow_ups", "accounts", on_delete: :cascade
+  add_foreign_key "t8t_follow_ups", "t8t_post_sale_purchases", column: "purchase_id", on_delete: :cascade
+  add_foreign_key "t8t_follow_ups", "messages", column: "alert_message_id", on_delete: :nullify
+  add_foreign_key "t8t_follow_ups", "messages", on_delete: :nullify
+  add_foreign_key "t8t_follow_ups", "users", column: "alert_assignee_id", on_delete: :nullify
+  add_foreign_key "t8t_follow_ups", "users", column: "resolved_by_id", on_delete: :nullify
+  add_foreign_key "t8t_opportunities", "accounts", on_delete: :cascade
+  add_foreign_key "t8t_opportunities", "contacts", on_delete: :cascade
+  add_foreign_key "t8t_opportunities", "conversations", on_delete: :cascade
+  add_foreign_key "t8t_opportunities", "inboxes", on_delete: :cascade
+  add_foreign_key "t8t_opportunities", "users", column: "assignee_id", on_delete: :nullify
+  add_foreign_key "t8t_opportunities", "users", column: "first_assignee_id", on_delete: :nullify
+  add_foreign_key "t8t_opportunities", "users", column: "result_user_id", on_delete: :nullify
+  add_foreign_key "t8t_opportunity_events", "t8t_opportunities", column: "opportunity_id", on_delete: :cascade
+  add_foreign_key "t8t_opportunity_events", "messages", on_delete: :nullify
+  add_foreign_key "t8t_opportunity_events", "users", column: "actor_id", on_delete: :nullify
+  add_foreign_key "t8t_post_sale_purchases", "accounts", on_delete: :cascade
+  add_foreign_key "t8t_post_sale_purchases", "t8t_opportunities", column: "opportunity_id", on_delete: :nullify
+  add_foreign_key "t8t_post_sale_purchases", "contacts", on_delete: :cascade
+  add_foreign_key "t8t_post_sale_purchases", "conversations", on_delete: :cascade
+  add_foreign_key "t8t_post_sale_purchases", "inboxes", on_delete: :cascade
+  add_foreign_key "t8t_post_sale_purchases", "users", column: "seller_id", on_delete: :nullify
+  add_foreign_key "t8t_social_channels", "accounts", on_delete: :cascade
+  add_foreign_key "t8t_social_channels", "inboxes", on_delete: :cascade
+  add_foreign_key "t8t_social_comments", "accounts", on_delete: :cascade
+  add_foreign_key "t8t_social_comments", "t8t_social_channels", column: "channel_id", on_delete: :cascade
+  add_foreign_key "t8t_social_comments", "conversations", on_delete: :nullify
+  add_foreign_key "t8t_social_comments", "messages", on_delete: :nullify
+  add_foreign_key "t8t_social_replies", "accounts", on_delete: :cascade
+  add_foreign_key "t8t_social_replies", "t8t_social_comments", column: "comment_id", on_delete: :cascade
+  add_foreign_key "t8t_social_replies", "messages", on_delete: :nullify
+  add_foreign_key "t8t_social_replies", "users", column: "sender_id", on_delete: :nullify
   add_foreign_key "inboxes", "portals"
   create_trigger("accounts_after_insert_row_tr", :generated => true, :compatibility => 1).
       on("accounts").
@@ -1597,4 +1645,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_145000) do
     "NEW.display_id := nextval('camp_dpid_seq_' || NEW.account_id);"
   end
 
+add_foreign_key "t8t_workflow_runs", "accounts"
+add_foreign_key "t8t_workflow_runs", "t8t_workflows", column: "workflow_id", on_delete: :cascade
+add_foreign_key "t8t_workflow_run_steps", "t8t_workflow_runs", column: "workflow_run_id", on_delete: :cascade
+add_foreign_key "t8t_workflows", "accounts"
 end

@@ -41,8 +41,8 @@ import contentTemplates from './contentTemplates.json';
 import mfa from './mfa.json';
 import onboarding from './onboarding.json';
 import yearInReview from './yearInReview.json';
-// ARROYO: textos del fork Arroyo
-import arroyo from './arroyo.json';
+// T8T: textos del fork T8t
+import t8t from './t8t.json';
 
 export default {
   ...advancedFilters,
@@ -88,6 +88,6 @@ export default {
   ...mfa,
   ...onboarding,
   ...yearInReview,
-  // ARROYO: textos del fork Arroyo
-  ...arroyo,
+  // T8T: textos del fork T8t
+  ...t8t,
 };

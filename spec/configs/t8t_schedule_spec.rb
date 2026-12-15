@@ -1,0 +1,15 @@
+require 'rails_helper'
+
+RSpec.describe 'T8t follow-up schedule' do
+  let(:entry) { YAML.load_file(Rails.root.join('config/schedule.yml')).fetch('t8t_commercial_follow_up_job') }
+
+  it 'runs every day at 10:00 Argentina time' do
+    next_run = Fugit::Cron.parse(entry['cron']).next_time(Time.utc(2026, 10, 23, 12, 0))
+
+    expect(next_run.utc).to eq(Time.utc(2026, 10, 23, 13, 0))
+  end
+
+  it 'enqueues the follow-up job' do
+    expect(entry['class'].constantize).to eq(T8t::Commercial::FollowUpJob)
+  end
+end

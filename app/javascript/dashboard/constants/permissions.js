@@ -42,7 +42,7 @@ export const ASSIGNEE_TYPE_TAB_PERMISSIONS = {
       CONVERSATION_UNASSIGNED_PERMISSIONS,
     ],
   },
-  // ARROYO: pestaña No leídos (módulo unread_tab)
+  // T8T: pestaña No leídos (módulo unread_tab)
   unread: {
     count: 'unreadCount',
     permissions: [

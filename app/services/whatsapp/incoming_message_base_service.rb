@@ -42,7 +42,7 @@ class Whatsapp::IncomingMessageBaseService
 
     ActiveRecord::Base.transaction do
       set_conversation
-      Arroyo::Ads::ReferralRecorderService.new(conversation: @conversation, message: messages_data.first).perform # ARROYO: atribución de anuncios
+      T8t::Ads::ReferralRecorderService.new(conversation: @conversation, message: messages_data.first).perform # T8T: atribución de anuncios
       create_messages
     end
   end
@@ -146,7 +146,7 @@ class Whatsapp::IncomingMessageBaseService
     )
   end
 
-  # ARROYO: usar el filename que manda WhatsApp y limpiar el sufijo filename*= que Down arrastra
+  # T8T: usar el filename que manda WhatsApp y limpiar el sufijo filename*= que Down arrastra
   # del Content-Disposition en minúsculas (ej. INSUMOS.xlsx-filename*=utf-8''...).
   def attachment_filename(attachment_payload, attachment_file)
     attachment_payload[:filename].presence ||

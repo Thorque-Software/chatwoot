@@ -1,0 +1,692 @@
+{
+  "T8T": {
+    "NEW_MESSAGE_NOTIFICATIONS": {
+      "TITLE": "Mensaje nuevo",
+      "TITLE_WITH_NAME": "Mensaje nuevo de {name}",
+      "BODY_WITHOUT_PREVIEW": "Tenés un mensaje nuevo.",
+      "ATTACHMENT": "Te envió un archivo adjunto.",
+      "EMPTY_BODY": "Tenés un mensaje nuevo."
+    },
+    "SIDEBAR": {
+      "SETTINGS": "T8t",
+      "PANEL": "Panel de vendedores",
+      "FOLLOW_UPS": "Seguimientos",
+      "WINDOWS": "Ventanas de 24 hs",
+      "POST_SALE": "Postventa"
+    },
+    "SETTINGS": {
+      "HEADER": {
+        "TITLE": "T8t",
+        "DESCRIPTION": "Configurá las funciones de T8t para esta cuenta. Todas arrancan apagadas."
+      },
+      "SAVE": "Guardar",
+      "API": {
+        "FETCH_ERROR": "No se pudo cargar la configuración de T8t",
+        "SUCCESS": "Configuración guardada",
+        "ERROR": "No se pudo guardar la configuración"
+      },
+      "STATUSES": {
+        "OPEN": "Abierta",
+        "SNOOZED": "Pospuesta"
+      },
+      "GENERAL": {
+        "TITLE": "General",
+        "DESCRIPTION": "Datos del negocio que usan todas las funciones.",
+        "TIMEZONE": {
+          "LABEL": "Zona horaria",
+          "HELP": "Identificador IANA, por ejemplo America/Argentina/Buenos_Aires. Se usa para las horas de envío y para agrupar el panel por día."
+        }
+      },
+      "WINDOW_KEEPER": {
+        "TITLE": "Ventana de 24 hs",
+        "DESCRIPTION": "Antes de que cierre la ventana de 24 hs de una conversación de WhatsApp, manda un único mensaje con botones que invita al cliente a responder. Solo la respuesta del cliente reabre la ventana.",
+        "NUDGE_AFTER_HOURS": {
+          "LABEL": "Enviar después de (horas)",
+          "HELP": "Horas desde el último mensaje del cliente. El mensaje sale antes de las 23 h 45 min."
+        },
+        "ONLY_STATUSES": {
+          "LABEL": "Estados de conversación"
+        },
+        "ONLY_ASSIGNED": {
+          "LABEL": "Solo conversaciones asignadas"
+        },
+        "NUDGE_TEXT": {
+          "LABEL": "Mensaje",
+          "HELP": "Podés usar variables como {variable}."
+        },
+        "NUDGE_BUTTONS": {
+          "LABEL": "Botones",
+          "HELP": "Hasta 3 botones de hasta 20 caracteres. Apretá Enter para agregar cada uno.",
+          "PLACEHOLDER": "Agregar botón"
+        },
+        "SKIP_LABELS": {
+          "LABEL": "Saltear conversaciones con estas etiquetas",
+          "HELP": "Apretá Enter para agregar cada etiqueta.",
+          "PLACEHOLDER": "Agregar etiqueta"
+        },
+        "REENGAGEMENT_TEMPLATE": {
+          "LABEL": "Plantilla de re-contacto",
+          "HELP": "Opcional. Plantilla de WhatsApp aprobada que se manda cuando la ventana cierra sin respuesta. Dejala vacía para no usarla (las plantillas se pagan)."
+        }
+      },
+      "POST_SALE": {
+        "TITLE": "Post-venta",
+        "DESCRIPTION": "Chatwoot registra la compra al aplicar la etiqueta de venta. n8n consulta esta configuración, programa y envía los seguimientos; Chatwoot verifica la entrega y crea tareas manuales. Las alertas usan menciones nativas y las preferencias de notificación de cada responsable.",
+        "TRIGGER_LABEL": {
+          "LABEL": "Etiqueta de venta",
+          "HELP": "Al poner esta etiqueta se registra la fecha de compra y el vendedor. n8n programa las etapas desde esa fecha."
+        },
+        "SEND_HOUR_LOCAL": {
+          "LABEL": "Hora de envío",
+          "HELP": "Hora del día (0 a 23) que usa n8n en la zona horaria del negocio. Por defecto, 10:00 todos los días."
+        },
+        "SKIP_SUNDAYS": {
+          "LABEL": "Pasar los envíos del domingo al lunes"
+        },
+        "STAGE": {
+          "TITLE": "Seguimiento {stage}",
+          "DAYS": {
+            "LABEL": "Días después de la venta"
+          },
+          "TEMPLATE": {
+            "LABEL": "Plantilla de Meta",
+            "HELP": "Se usa siempre esta plantilla aprobada. El mensaje se edita en Meta."
+          }
+        },
+        "DELIVERY_TIMEOUT_HOURS": {
+          "LABEL": "Plazo de entrega (horas)",
+          "HELP": "Chatwoot genera una tarea si no confirma entrega tras el intento, o si n8n no programa o ejecuta a tiempo. Por defecto, 6 horas."
+        },
+        "ALERT_USERS": {
+          "LABEL": "Responsables de alertas",
+          "HELP": "Se los menciona en una nota privada cuando hace falta contacto manual. Configurá responsables con acceso a los inboxes antes de activar."
+        }
+      },
+      "AGENT_PANEL": {
+        "TITLE": "Panel de vendedores",
+        "DESCRIPTION": "Panel de actividad diaria por vendedor.",
+        "AGENTS_SEE_ONLY_OWN": {
+          "LABEL": "Los vendedores solo ven su propia actividad"
+        },
+        "HIDE_NATIVE_REPORTS": {
+          "LABEL": "Ocultar los reportes nativos del menú"
+        },
+        "FUNNEL_ENABLED": {
+          "LABEL": "Embudo comercial"
+        },
+        "BALANCED_ASSIGNMENT_ENABLED": {
+          "LABEL": "Reparto equilibrado con historial"
+        },
+        "SELLER_IDS": {
+          "LABEL": "Vendedores del reparto"
+        },
+        "RESPONSE_HOURS": {
+          "LABEL": "Plazo de respuesta (horas laborables)"
+        },
+        "LOOKBACK_DAYS": {
+          "LABEL": "Ventana de reparto (días)"
+        },
+        "COMMERCIAL_HELP": "El plazo cuenta de lunes a sábado, de 08:30 a 12:00 y de 16:30 a 20:30. El reparto contempla derivaciones, tomas manuales y traspasos en la ventana configurada."
+      },
+      "EMAIL_MARKETING": {
+        "TITLE": "Email marketing",
+        "DESCRIPTION": "Campañas de email enviadas por un inbox de email con SMTP propio.",
+        "MAX_PER_HOUR": {
+          "LABEL": "Máximo de emails por hora"
+        },
+        "MAX_PER_DAY": {
+          "LABEL": "Máximo de emails por día"
+        },
+        "FOOTER_HTML": {
+          "LABEL": "Pie (HTML)",
+          "HELP": "Razón social y dirección que se muestran al final de cada email de campaña. El link de baja se agrega solo."
+        }
+      },
+      "FOLLOW_UP": {
+        "TITLE": "Seguimiento comercial automático",
+        "DESCRIPTION": "Envío automático de seguimientos desde Chatwoot. Se envía todos los días a la hora configurada en el módulo (send_hour_local, por defecto 10:00, hora de Argentina) con las plantillas seg_dia_1, seg_dia_3 y seg_dia_5, y reemplaza al flujo de n8n. Requiere el embudo comercial activo.",
+        "ALIASES": {
+          "LABEL": "Alias de los asesores",
+          "HELP": "Con qué nombre firma cada asesor en la plantilla. Por ejemplo, Julieta Peralta firma como Juli.",
+          "EMPTY": "Todavía no hay alias. Sin alias, la plantilla firma con el nombre completo del agente.",
+          "NAME": "Nombre del agente en Chatwoot",
+          "ALIAS": "Firma en el mensaje",
+          "ADD": "Agregar alias",
+          "REMOVE": "Quitar alias",
+          "INVALID": "Completá el nombre y el alias de todas las filas o quitá las que sobren."
+        }
+      },
+      "ADS_ATTRIBUTION": {
+        "TITLE": "Atribución de anuncios",
+        "DESCRIPTION": "Guarda de qué anuncio de Meta (Click-to-WhatsApp) viene cada lead. Con un token de acceso, además busca los nombres de la campaña, el conjunto y el anuncio.",
+        "TOKEN": {
+          "LABEL": "Token de acceso de Meta",
+          "HELP": "Token de un usuario del sistema con el permiso ads_read. Sin token, solo se guarda el ID del anuncio.",
+          "SET": "Ya hay un token guardado. Pegá uno nuevo solo para reemplazarlo.",
+          "PLACEHOLDER": "Pegá el token"
+        }
+      },
+      "FUNNEL_BOARD": {
+        "TITLE": "Embudo del panel",
+        "DESCRIPTION": "Todo el embudo del panel de vendedores en un solo lugar: consultas abandonadas, etiquetas, números de WhatsApp y el aviso antes de que cierre la ventana. Necesita el embudo comercial prendido.",
+        "ABANDON_HOURS": {
+          "LABEL": "Horas para considerar abandonada",
+          "HELP": "Horas corridas tras el aviso de ventana."
+        },
+        "LOST_LABEL": {
+          "LABEL": "Etiqueta de venta perdida",
+          "HELP": "Al ponerla, la consulta cuenta como perdida."
+        },
+        "REPURCHASE_LABEL": {
+          "LABEL": "Etiqueta de recompra",
+          "HELP": "Se pone sola en la segunda compra."
+        },
+        "INFO_LABELS": {
+          "LABEL": "Etiquetas informativas",
+          "HELP": "Se muestran al costado del embudo solo como referencia. Apagá las que no quieras ver.",
+          "NEW": "Nueva etiqueta",
+          "ADD": "Agregar",
+          "REMOVE": "Quitar {label}"
+        },
+        "INBOXES": {
+          "LABEL": "Números de WhatsApp",
+          "HELP": "Elegí qué bandejas aparecen en el filtro por número y con qué nombre. Si no elegís ninguna, se muestran todas.",
+          "NAME": "Nombre en el panel"
+        },
+        "WINDOW_NUDGE": {
+          "TITLE": "Aviso antes de que cierre la ventana",
+          "HELP": "Se manda una sola vez a los clientes que no le contestaron al vendedor, antes de que cierre la ventana de 24 h. Si la ventana dura hasta la mañana siguiente, sale a la hora de la mañana; si no, sale antes del límite de la tarde. No se manda a conversaciones con las etiquetas excluidas.",
+          "ENABLED": "Mandar el aviso",
+          "TEXT": "Mensaje",
+          "VARIABLES": "Variables que podés usar:",
+          "MORNING_TIME": "Hora de la mañana",
+          "EVENING_TIME": "Límite de la tarde",
+          "MARGIN": "Margen antes del cierre (minutos)",
+          "SKIP_SUNDAYS": "No mandar los domingos",
+          "SKIP_LABELS": "Etiquetas excluidas",
+          "SKIP_LABELS_HELP": "Separadas por coma. Ejemplo: seguimiento, cuota"
+        },
+        "INVALID": "Revisá los campos marcados: las horas tienen que ser entre 1 y 720, las etiquetas y el mensaje no pueden quedar vacíos, cada número elegido necesita nombre y la hora de la mañana tiene que ser anterior al límite de la tarde."
+      }
+    },
+    "PANEL": {
+      "TITLE": "Panel de vendedores",
+      "DESCRIPTION": "Actividad diaria por vendedor. Hacé clic en cualquier número para ver las conversaciones.",
+      "EXPORT": "Exportar CSV",
+      "CONVERSATION_ID": "#{id}",
+      "UNASSIGNED": "Sin asignar",
+      "NO_DATA": "—",
+      "AGENT": "Vendedor",
+      "WEEK_OF": "Semana del {date}",
+      "CHART_TITLE": "Consultas atendidas por vendedor",
+      "SUMMARY_TITLE": "Resumen por vendedor",
+      "DAILY_TITLE": "Consultas atendidas por período",
+      "TABS": {
+        "ACTIVITY": "Actividad",
+        "WINDOWS": "Ventanas de 24 hs",
+        "POST_SALE": "Postventa",
+        "FOLLOW_UPS": "Seguimientos"
+      },
+      "POST_SALE": {
+        "DESCRIPTION": "n8n programa y envía los seguimientos. Acá verificás su entrega y registrás el contacto manual cuando hace falta.",
+        "NEW_OPPORTUNITY_CANCELLATION": "Etapa interrumpida al confirmar otra intención de compra. La venta anterior y sus mensajes se conservan.",
+        "DISABLED_HISTORY": "La integración está desactivada; el historial sigue disponible y podés resolver las tareas manuales pendientes.",
+        "STATUS_FILTER": "Estado exacto",
+        "ALL_STATUSES": "Todos",
+        "RETRY": "Reintentar",
+        "LOAD_ERROR": "No se pudieron cargar los seguimientos",
+        "SAVE_ERROR": "No se pudo guardar el cambio",
+        "EMPTY": "No hay seguimientos para estos filtros",
+        "LIMIT": "Mostrando {shown} de {total} seguimientos.",
+        "PREVIOUS_PAGE": "Página anterior",
+        "NEXT_PAGE": "Página siguiente",
+        "TEMPLATE": "Plantilla:",
+        "DETAIL": "Detalle de postventa",
+        "OPEN_CONVERSATION": "Abrir conversación",
+        "PURCHASE_DATE": "Fecha de compra",
+        "DATE_HELP": "Hora de {timezone}. La corrección cambia solo etapas todavía no intentadas; n8n vuelve a programarlas.",
+        "SAVE_DATE": "Guardar fecha",
+        "PURCHASE_STAGES": "Etapas de esta compra",
+        "MESSAGE": "Mensaje de la etapa",
+        "PROVIDER_ID": "ID del proveedor: {id}",
+        "OPEN_MESSAGE": "Ver mensaje en la conversación",
+        "NO_MESSAGE": "Todavía no se creó un mensaje para esta etapa.",
+        "RESOLVE": "Registrar seguimiento manual",
+        "RESOLVE_HELP": "Registrá el contacto que ya hiciste. Esto no envía mensajes ni cambia el estado de entrega automática.",
+        "METHOD": "Medio de contacto",
+        "NOTE": "Resultado y nota",
+        "RESOLUTION": "Seguimiento manual registrado",
+        "STATUSES": {
+          "AWAITING_PLAN": "Por programar",
+          "SCHEDULED": "Programado",
+          "QUEUED": "En proceso",
+          "SENT": "Enviado",
+          "DELIVERED": "Entregado",
+          "READ": "Leído",
+          "FAILED": "Fallido",
+          "UNCONFIRMED": "Entrega no confirmada",
+          "NOT_EXECUTED": "No ejecutado",
+          "CANCELLED": "Cancelado"
+        },
+        "MANUAL_STATUSES": {
+          "PENDING": "Pendiente",
+          "RESOLVED": "Resuelto manualmente",
+          "CLOSED_AUTOMATICALLY": "Cerrado por entrega comprobada"
+        },
+        "SUMMARY": {
+          "SCHEDULED": "Pendientes",
+          "PROCESSING": "En curso",
+          "DELIVERED": "Entregados",
+          "FAILED": "Con incidencias",
+          "UNCONFIRMED": "Sin entrega confirmada",
+          "MANUAL_PENDING": "Contacto manual pendiente"
+        },
+        "COLUMNS": {
+          "CUSTOMER": "Cliente",
+          "PRODUCT": "Producto",
+          "SELLER": "Vendedor original",
+          "STAGE": "Etapa",
+          "SCHEDULED_AT": "Fecha prevista",
+          "ATTEMPTED_AT": "Intento",
+          "STATUS": "Estado automático",
+          "REASON": "Motivo",
+          "ASSIGNEE": "Responsable",
+          "MANUAL": "Tarea manual"
+        },
+        "DATES": {
+          "SCHEDULED_AT": "Fecha prevista",
+          "ATTEMPTED_AT": "Intento",
+          "DELIVERED_AT": "Entrega",
+          "READ_AT": "Lectura",
+          "RESOLVED_AT": "Resolución manual"
+        },
+        "METHODS": {
+          "CALL": "Llamada",
+          "PERSONAL_WHATSAPP": "WhatsApp personal",
+          "OTHER": "Otro"
+        },
+        "STAGES": {
+          "D1": "D+1",
+          "D7": "D+7",
+          "D30": "D+30"
+        },
+        "QUICK_FILTERS": "Filtrar seguimientos",
+        "VIEW_DETAIL": "Ver detalle",
+        "FIELD_VALUE": "{label}: {value}",
+        "COUNTS_HELP": "Los números cuentan etapas con los filtros aplicados. El contacto manual es independiente del estado. Cancelados: en «Más filtros».",
+        "EMPTY_HELP": "Revisá la fecha de compra, el vendedor y los filtros de estado. Podés ampliar la búsqueda con «Quitar filtros».",
+        "SUMMARY_HELP": {
+          "ALL": "Pendientes: por programar o programados. En curso: en cola o enviados sin confirmar entrega. Entregados: entrega o lectura confirmadas. Con incidencias: fallidos, no ejecutados o sin confirmación en plazo.",
+          "SCHEDULED": "Por programar: falta asignar fecha. Programado: espera la fecha prevista para el envío.",
+          "PROCESSING": "En proceso: Chatwoot dejó el mensaje en cola. Enviado: el proveedor lo aceptó, pero aún no confirma entrega.",
+          "DELIVERED": "Entregado: se confirmó la entrega. Leído: también se confirmó la lectura. Ninguno implica una respuesta del cliente.",
+          "FAILED": "Fallido: hubo un error de envío. No ejecutado: no se intentó en plazo. Entrega no confirmada: se intentó, pero falta confirmación; podría haber llegado.",
+          "MANUAL_PENDING": "Requiere contacto del vendedor. Registrá el resultado en «Registrar seguimiento manual»."
+        },
+        "STATE_HELP": {
+          "AWAITING_PLAN": "La compra está registrada; falta asignar fecha a esta etapa.",
+          "SCHEDULED": "Esta etapa espera su fecha prevista. No requiere contacto manual por ahora.",
+          "QUEUED": "Chatwoot creó el mensaje y lo dejó en cola para enviarlo. Todavía no acredita envío ni entrega.",
+          "SENT": "El proveedor aceptó la solicitud y asignó un identificador. Todavía no hay confirmación de entrega al cliente.",
+          "DELIVERED": "El canal confirmó la entrega. No implica que el cliente haya respondido.",
+          "READ": "El canal confirmó que el cliente leyó el mensaje.",
+          "FAILED": "El envío no se completó. Revisá el motivo y el estado de la tarea manual.",
+          "UNCONFIRMED": "No se recibió confirmación de entrega dentro del plazo. Revisá la tarea manual.",
+          "NOT_EXECUTED": "Esta etapa no se envió en la fecha prevista. Revisá si requiere contacto manual.",
+          "CANCELLED": "El seguimiento se interrumpió por cancelación de venta o exclusión del contacto. No se enviará esta etapa."
+        },
+        "NEXT_ACTION": {
+          "PENDING": "Requiere contacto manual. Contactá al cliente y registrá el resultado desde el botón de esta fila.",
+          "RESOLVED": "El contacto manual ya fue registrado. Se conserva el estado original del mensaje automático."
+        },
+        "ADVANCED_FILTERS": "Más filtros",
+        "VIEW_HELP": "Ayuda de esta vista",
+        "SPECIFIC_STATUS": "Estado filtrado: {status}",
+        "STAGE_FILTER": "Etapa postventa",
+        "ALL_STAGES": "Todas las etapas",
+        "VIEW_HELP_TITLE": "Guía de esta vista"
+      },
+      "FILTERS": {
+        "PERIOD": "Período",
+        "SINCE": "Desde",
+        "UNTIL": "Hasta",
+        "AGENTS": "Vendedores",
+        "INBOXES": "Inboxes",
+        "PRESETS": {
+          "TODAY": "Hoy",
+          "YESTERDAY": "Ayer",
+          "LAST_7_DAYS": "Últimos 7 días",
+          "THIS_MONTH": "Este mes",
+          "LAST_MONTH": "Mes pasado",
+          "CUSTOM": "Personalizado"
+        },
+        "GROUP_BY": {
+          "LABEL": "Agrupar por",
+          "DAY": "Día",
+          "WEEK": "Semana"
+        },
+        "ALL_PURCHASES": "Todas las compras",
+        "PURCHASE_PERIOD": "Fecha de compra",
+        "PURCHASE_SELLER": "Vendedor",
+        "PURCHASE_INBOX": "Bandeja",
+        "SCOPE": {
+          "TITLE": "Estás viendo compras con estos filtros",
+          "CLEAR": "Quitar filtros",
+          "DATE_RANGE": "Compradas del {since} al {until}",
+          "OPTION_ID": "Selección {id}"
+        }
+      },
+      "METRICS": {
+        "CONVERSATIONS_ATTENDED": "Consultas atendidas",
+        "MESSAGES_SENT": "Mensajes enviados",
+        "ASSIGNMENTS": "Conversaciones nuevas asignadas",
+        "FIRST_RESPONSE_MEDIAN": "Mediana de primera respuesta",
+        "WINDOWS_CLOSED": "Ventanas cerradas sin respuesta",
+        "SALES": "Ventas registradas"
+      },
+      "DRAWER": {
+        "CLOSE": "Cerrar",
+        "EMPTY": "No hay conversaciones para esta métrica",
+        "TRUNCATED": "Mostrando {shown} de {count} conversaciones",
+        "ALL_AGENTS": "Todos los vendedores",
+        "SUBTITLE": "{agent} · {since} a {until}"
+      },
+      "WINDOWS": {
+        "CLOSING_SOON": "Por cerrar",
+        "CLOSING_SOON_HELP": "Conversaciones de WhatsApp cuya ventana de 24 hs cierra en las próximas 6 horas.",
+        "CLOSED_TODAY": "Cerradas hoy",
+        "CLOSED_TODAY_HELP": "Conversaciones de WhatsApp cuya ventana de 24 hs cerró hoy. Ahora solo se les puede escribir con una plantilla aprobada.",
+        "EMPTY": "No hay conversaciones",
+        "CLOSES_AT": "La ventana cierra a las {time}"
+      },
+      "API": {
+        "ERROR": "No se pudo cargar el panel de vendedores"
+      },
+      "PAGES": {
+        "WINDOWS": {
+          "TITLE": "Ventanas de 24 hs",
+          "DESCRIPTION": "Revisá las ventanas de WhatsApp y abrí cada conversación para continuar la atención."
+        },
+        "POST_SALE": {
+          "TITLE": "Postventa",
+          "DESCRIPTION": "Revisá los seguimientos de cada compra, comprobá su entrega y atendé las tareas manuales pendientes."
+        },
+        "FOLLOW_UPS": {
+          "TITLE": "Seguimientos",
+          "DESCRIPTION": "Mirá quiénes están en seguimiento, a quiénes se les mandó cada paso y qué envíos están programados para cada día. Podés enviar o reprogramar un seguimiento cuando haga falta."
+        }
+      },
+      "FUNNEL": {
+        "DESCRIPTION": "Consultas, atención y resultados comerciales. Seleccioná una cifra para ver su detalle.",
+        "METRICS": {
+          "RECEIVED": "Consultas ingresadas",
+          "BOT": "En el bot",
+          "UNASSIGNED": "Sin asignar",
+          "PENDING": "Sin primera atención humana",
+          "ATTENDED": "Tuvieron atención humana",
+          "IN_PROGRESS": "En gestión",
+          "WON": "Exitosas",
+          "LOST": "Perdidas",
+          "INACTIVE": "Cliente dejó de responder",
+          "UNKNOWN": "Sin información suficiente",
+          "OVERDUE": "Sin respuesta del vendedor",
+          "ASSIGNED": "Derivadas",
+          "REPEAT_SALES": "Recompras exitosas",
+          "POST_SALE_REPLIES": "Retomaron contacto tras postventa",
+          "POST_SALE_ISSUES": "Postventas que requieren intervención",
+          "ABANDONED": "Abandonadas"
+        },
+        "CURRENT_STATE": "Estado actual",
+        "AS_OF": "Actualizado {date}",
+        "COHORT_TITLE": "Recorrido de las consultas ingresadas",
+        "COHORT_HELP_TITLE": "¿Cómo se cuentan estas consultas?",
+        "COHORT_HELP": "Usa la fecha de inicio de la consulta. Cada consulta tiene un estado actual. Derivación y atención son hitos; los atrasos son incidencias separadas. Una venta puede no tener atención humana registrada.",
+        "MILESTONES": "Hitos alcanzados",
+        "COVERAGE": "Cobertura: {complete} completa · {partial} parcial",
+        "PARTIAL": "Histórico con cobertura parcial",
+        "AGENT_SUMMARY": "Estado actual por vendedor",
+        "ACTIVITY_TITLE": "Actividad realizada",
+        "METRIC": "Métrica",
+        "ACTIVITY_HELP_TITLE": "¿Qué fecha se usa acá?",
+        "ACTIVITY_HELP": "Los totales cuentan consultas distintas. Una consulta puede aparecer en varios vendedores o días: no sumes filas ni días para calcular el total único del período.",
+        "PERIOD_TOTAL": "{metric} en el período: {count}",
+        "REPURCHASE_TITLE": "Recompra y postventa",
+        "EMPTY": "No ingresaron consultas en este período. La actividad puede incluir consultas anteriores.",
+        "LOAD_ERROR": "No se pudo cargar el reporte comercial. Volvé a intentar.",
+        "UPDATING": "Actualizando resultados…",
+        "PREVIOUS_RESULTS": "Se conservan los resultados anteriores. Reintentá para aplicar los filtros seleccionados.",
+        "LIST_ERROR": "No se pudieron cargar las consultas. Volvé a intentar.",
+        "ACTION_ERROR": "No se pudo guardar el cambio. Volvé a intentar.",
+        "EXPORT_ERROR": "No se pudieron exportar las consultas. Volvé a intentar.",
+        "RETRY": "Reintentar",
+        "LIST_COUNT": "Consultas: {count}",
+        "PREVIOUS": "Anterior",
+        "NEXT": "Siguiente",
+        "PAGE": "Página {page}",
+        "OWNER": "Responsable comercial: {name}",
+        "MANAGE": "Gestionar consulta",
+        "PRODUCT": "Producto (opcional)",
+        "NEW_CONFIRMATION": "Confirmá una nueva intención de compra. Las consultas de garantía, soporte y agradecimientos no crean otra oportunidad. La venta anterior se conserva.",
+        "ACTIONS": {
+          "WON": "Registrar venta",
+          "LOST": "Marcar perdida",
+          "RESUME": "Retomar consulta",
+          "NEW": "Nueva oportunidad",
+          "CONFIRM": "Confirmar nueva oportunidad",
+          "CANCEL": "Cancelar"
+        },
+        "MILESTONE_COUNT": "{metric}: {count}",
+        "DATE_RANGE": "{since} – {until}",
+        "OPEN_POST_SALE": "Abrir tareas de postventa",
+        "ALL_STATES": "Ver todos los estados",
+        "OVERDUE_ALERT": "{count} consulta sin respuesta del vendedor | {count} consultas sin respuesta del vendedor",
+        "REVIEW": "Revisar consultas",
+        "SHOW_DAILY": "Ver detalle por vendedor y período",
+        "HIDE_DAILY": "Ocultar detalle del período",
+        "TOTAL_SERIES": "Total general",
+        "FLOW": {
+          "INGRESS": "Ingreso",
+          "HANDOFF": "Derivación",
+          "TEAM_RESULTS": "Atención y resultados",
+          "PERIOD": "Ingresadas en el período seleccionado",
+          "WON": "exitosas",
+          "PENDING": "sin atender",
+          "LOST": "perdidas",
+          "IN_PROGRESS": "en gestión",
+          "INACTIVE": "cliente sin respuesta",
+          "NO_SELLERS": "No hay vendedores con consultas para estos filtros."
+        },
+        "ACTIVITY_METRIC_HELP": {
+          "RECEIVED": "Usa la fecha de inicio de la consulta y su responsable comercial en el reporte.",
+          "ASSIGNED": "Usa la fecha de derivación o reasignación. El vendedor es quien recibió la consulta.",
+          "ATTENDED": "Usa la fecha de la respuesta humana y el vendedor que respondió. Los envíos automáticos no cuentan.",
+          "WON": "Usa la fecha de registro de la venta y el vendedor conservado en el resultado, aunque otra persona registre la venta."
+        }
+      },
+      "FOLLOW_UPS": {
+        "QUICK_FILTERS": "Filtrar por estado del seguimiento",
+        "ALL_STATUSES": "Todos",
+        "STATUSES": {
+          "SCHEDULED": "Programados",
+          "AWAITING_FINISH": "Por cerrar",
+          "FINISHED": "Terminados",
+          "PAUSED": "Pausados",
+          "UNENROLLED": "Sin inscribir"
+        },
+        "STATUS_HELP": {
+          "ALL": "Todos los chats con la etiqueta seguimiento o con una secuencia ya registrada.",
+          "SCHEDULED": "Inscriptos con mensajes pendientes. Cada paso sale a las {hour} del día programado.",
+          "AWAITING_FINISH": "Recibieron los tres mensajes. La secuencia se cierra sola pasados dos días del último envío.",
+          "FINISHED": "La secuencia terminó: recibieron los tres mensajes y se les retiró la etiqueta.",
+          "PAUSED": "Alguien quitó la etiqueta seguimiento. No reciben nada hasta que se vuelva a agregar.",
+          "UNENROLLED": "Tienen la etiqueta pero nunca se inscribieron, por eso no reciben mensajes. Inscribilos para que el primero salga mañana a las {hour}."
+        },
+        "STEP": "Paso {step}",
+        "STEP_STATUSES": {
+          "PENDING": "Pendiente",
+          "SCHEDULED": "Programado",
+          "SENT": "Enviado",
+          "DELIVERED": "Entregado",
+          "READ": "Leído",
+          "FAILED": "Falló"
+        },
+        "BLOCKED": {
+          "NO_SELLER": "No sale: la conversación no está asignada a un vendedor del seguimiento.",
+          "CHANNEL": "No sale: el canal no es WhatsApp Cloud.",
+          "CONTACT_BLOCKED": "No sale: el contacto está bloqueado.",
+          "EXCLUDED_LABEL": "No sale: tiene una etiqueta de exclusión (no-contactar, venta-cancelada o venta-perdida).",
+          "TERMINAL": "No sale: la consulta ya terminó como venta o pérdida.",
+          "NOT_ENROLLED": "No sale: todavía no está inscripto en el seguimiento."
+        },
+        "AGENDA": {
+          "TITLE": "Agenda de envíos",
+          "HELP": "Cantidad de seguimientos programados para cada día. Los envíos salen a las {hour} hora de Argentina.",
+          "EMPTY": "No hay envíos programados.",
+          "TODAY": "Hoy",
+          "COUNT": "Envíos: {count}"
+        },
+        "FIELDS": {
+          "SELLER": "Vendedor",
+          "SIGNS_AS": "Firma como",
+          "ENROLLED_AT": "Inscripto",
+          "FINISHED_AT": "Terminó"
+        },
+        "FIELD_VALUE": "{label}: {value}",
+        "NEXT_SEND": "Próximo envío: paso {step}, {date}",
+        "DUE_TODAY": "Sale hoy",
+        "SELECT_ALL": "Seleccionar todos los que se pueden inscribir",
+        "SELECT_ROW": "Seleccionar {name}",
+        "ACTIONS": {
+          "SEND_NOW": "Enviar ahora",
+          "RESCHEDULE": "Reprogramar",
+          "ENROLL": "Inscribir",
+          "ENROLL_SELECTED": "Inscribir seleccionados ({count})",
+          "SAVE_DATE": "Guardar fecha",
+          "CONFIRM": "Confirmar",
+          "CANCEL": "Cancelar"
+        },
+        "CONFIRM_SEND": "Se enviará ahora el paso {step} del seguimiento a {name}. ¿Confirmás?",
+        "CONFIRM_ENROLL": "Se inscribirá a {name}. El primer mensaje sale mañana a las {hour} (hora de Argentina). ¿Confirmás?",
+        "CONFIRM_ENROLL_SELECTED": "Se inscribirán {count} chats. A cada uno le sale el primer mensaje mañana a las {hour} (hora de Argentina). ¿Confirmás?",
+        "NEW_DATE": "Nueva fecha del próximo envío",
+        "RESCHEDULE_HELP": "Elegí una fecha posterior a hoy ({timezone}). El mensaje sale ese día a las {hour}.",
+        "SEND_SUCCESS": "Seguimiento enviado",
+        "RESCHEDULE_SUCCESS": "Seguimiento reprogramado",
+        "ENROLL_RESULT": "Inscriptos: {enrolled}. Omitidos: {skipped}.",
+        "ACTION_ERROR": "No se pudo completar la acción",
+        "LOAD_ERROR": "No se pudo cargar el seguimiento comercial",
+        "RETRY": "Reintentar",
+        "EMPTY": "Todavía no hay chats en seguimiento",
+        "EMPTY_FILTER": "No hay chats con este estado"
+      },
+      "BOARD": {
+        "KPI": {
+          "RECEIVED": "Consultas",
+          "WAITING": "En bot o sin asignar",
+          "PENDING": "Sin atender",
+          "ATTENDED": "Atendidas",
+          "WON": "Ganadas",
+          "LOST": "Perdidas",
+          "ABANDONED": "Abandonadas",
+          "FROM_ADS": "{ads} por anuncio · {organic} orgánicas",
+          "WAITING_NOTE": "{bot} en el bot · {unassigned} sin asignar",
+          "PENDING_NOTE": "Derivadas y sin respuesta del vendedor",
+          "ATTENDED_RATE": "{rate}% de las derivadas",
+          "WON_RATE": "{rate}% de las consultas",
+          "LOST_NOTE": "Con la etiqueta de venta perdida",
+          "NUDGED": "{count} avisos de ventana enviados"
+        },
+        "STUCK_ALERT": "Hay {total} consultas trabadas: {pending} sin atender y {abandoned} abandonadas.",
+        "FLOW": {
+          "TITLE": "Recorrido de las consultas",
+          "HELP": "De izquierda a derecha: de dónde vino cada consulta (campaña, anuncio u orgánica), a quién le toca ahora y en qué quedó. El grosor de cada banda es la cantidad de consultas. Los estados donde se traban las consultas (sin atender y abandonadas) aparecen remarcados. Tocá cualquier bloque para ver las conversaciones.",
+          "ARIA": "Recorrido de las consultas desde su origen hasta el resultado",
+          "LEVEL": "Agrupar el origen",
+          "LEVEL_CAMPAIGN": "Por campaña",
+          "LEVEL_AD": "Por anuncio",
+          "ORGANIC": "Orgánica (sin anuncio)",
+          "OTHER": "Otros anuncios",
+          "COLUMNS": {
+            "ORIGIN": "Origen",
+            "OWNER": "A quién le toca",
+            "STAGE": "En qué quedó"
+          }
+        },
+        "STAGES": {
+          "BOT": "En el bot",
+          "UNASSIGNED": "Sin asignar",
+          "PENDING": "Sin atender",
+          "IN_PROGRESS": "En curso",
+          "INACTIVE": "Cliente dejó de responder",
+          "ABANDONED": "Abandonada",
+          "LOST": "Perdida",
+          "WON": "Ganada"
+        },
+        "COUNTERS": {
+          "RECEIVED": "Recibidas",
+          "ATTENDED": "Atendidas",
+          "PENDING": "Sin atender",
+          "IN_PROGRESS": "En curso",
+          "INACTIVE": "Inactivas",
+          "ABANDONED": "Abandonadas",
+          "LOST": "Perdidas",
+          "WON": "Ganadas"
+        },
+        "INFO_LABELS": "Etiquetas (referencia):",
+        "SELLERS": {
+          "TITLE": "Por vendedor",
+          "HELP": "Consultas que llegaron en el período y en qué quedaron, por vendedor. Una consulta reasignada cuenta completa para quien la tiene ahora. Atendida = el vendedor mandó al menos un mensaje.",
+          "SELLER": "Vendedor",
+          "RATE_WON": "% ganadas",
+          "TOTAL": "Total vendedores"
+        },
+        "DAYS": {
+          "TITLE": "Por día",
+          "HELP": "Consultas que llegaron cada día y su estado actual, por vendedor. Elegí el dato a mostrar y tocá un número para ver las conversaciones. El total incluye las del bot y sin asignar.",
+          "METRIC": "Dato",
+          "DAY": "Día",
+          "TOTAL": "Total del día"
+        },
+        "ORIGINS": {
+          "TITLE": "Ventas por anuncio",
+          "HELP": "Consultas, atendidas, ganadas y perdidas por campaña de Meta; abrí una campaña para ver cada anuncio. Sale del anuncio que tocó el cliente, aunque después borre el mensaje precargado.",
+          "NAME": "Campaña / anuncio",
+          "CONVERSION": "% ganadas",
+          "EMPTY": "No llegaron consultas por anuncios en este período."
+        },
+        "EXTRAS": {
+          "REPURCHASE_TITLE": "Recompras",
+          "REPEAT_SALES": "Clientes que volvieron a comprar",
+          "POST_SALE_REPLIES": "Respondieron a un mensaje de postventa",
+          "ISSUES_TITLE": "Postventa que no salió",
+          "ISSUES_EMPTY": "Todos los mensajes de postventa del período salieron.",
+          "ISSUES_MORE": "Y {count} más.",
+          "STATUS": {
+            "FAILED": "Falló",
+            "NOT_EXECUTED": "No se ejecutó",
+            "UNCONFIRMED": "Sin confirmar entrega"
+          }
+        },
+        "EMPTY": "No llegaron consultas en este período.",
+        "LOAD_ERROR": "No se pudo cargar el embudo.",
+        "EXPORT_ERROR": "No se pudo exportar el embudo.",
+        "RETRY": "Reintentar",
+        "AS_OF": "Datos al {date}.",
+        "REASSIGN_NOTE": "Las consultas reasignadas cuentan completas para el vendedor que las tiene ahora.",
+        "HISTORY_NOTE": "El embudo registra consultas desde el 21/10/2026."
+      }
+    },
+    "AD_SOURCE": {
+      "TITLE": "Anuncio de Meta",
+      "CAMPAIGN": "Campaña",
+      "ADSET": "Conjunto de anuncios",
+      "AD": "Anuncio",
+      "AD_ID": "ID del anuncio",
+      "HEADLINE": "Título",
+      "BODY": "Texto del anuncio",
+      "OPEN_AD": "Abrir el anuncio",
+      "SHOW_MORE": "Ver más",
+      "SHOW_LESS": "Ver menos"
+    }
+  }
+}

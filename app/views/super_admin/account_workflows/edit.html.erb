@@ -1,0 +1,18 @@
+<% content_for(:title) do %>
+  <%= @workflow.new_record? ? t('t8t.admin.workflows.new') : @workflow.name %> — <%= @account.name %>
+<% end %>
+
+<%= render_vue_component('WorkflowBuilder', {
+  account_id: @account.id,
+  workflow_id: @workflow.id,
+  name: @workflow.name,
+  description: @workflow.description.to_s,
+  enabled: @workflow.enabled?,
+  version: @workflow.version,
+  definition: @workflow.definition,
+  node_types: T8t::Workflows::NodeCatalog.all,
+  save_url: @workflow.persisted? ? super_admin_account_workflow_path(@account, @workflow) : super_admin_account_workflows_path(@account),
+  test_url: @workflow.persisted? ? test_super_admin_account_workflow_path(@account, @workflow) : nil,
+  runs_url: @workflow.persisted? ? super_admin_account_workflow_runs_path(@account, @workflow) : nil,
+  index_url: super_admin_account_workflows_path(@account)
+}) %>

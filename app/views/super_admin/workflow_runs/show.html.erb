@@ -1,0 +1,32 @@
+<% content_for(:title) do %>
+  <%= @workflow.name %> — <%= t('t8t.admin.workflows.run') %> #<%= @run.id %>
+<% end %>
+
+<header class="main-content__header" role="banner">
+  <h1 class="main-content__page-title"><%= @workflow.name %> — <%= t('t8t.admin.workflows.run') %> #<%= @run.id %></h1>
+  <div>
+    <%= link_to t('t8t.admin.workflows.runs'), super_admin_account_workflow_runs_path(@account, @workflow), class: 'button' %>
+  </div>
+</header>
+
+<section class="main-content__body space-y-4">
+  <div class="rounded border border-n-weak bg-n-slate-1 p-4 text-sm">
+    <p><strong><%= t('t8t.admin.workflows.status') %>:</strong> <%= @run.status %></p>
+    <p><strong><%= t('t8t.admin.workflows.trigger') %>:</strong> <%= @run.trigger_type %></p>
+    <% if @run.error.present? %>
+      <p class="mt-2 text-red-600"><strong>Error:</strong> <%= @run.error %></p>
+    <% end %>
+  </div>
+
+  <div class="space-y-3">
+    <% @steps.each do |step| %>
+      <div class="rounded border border-n-weak bg-n-slate-1 p-4 text-sm">
+        <p class="font-medium"><%= step.node_id %> · <%= step.node_type %> · <%= step.status %></p>
+        <% if step.error.present? %>
+          <p class="mt-1 text-red-600"><%= step.error %></p>
+        <% end %>
+        <pre class="mt-2 overflow-auto rounded bg-n-background p-3 text-xs"><%= JSON.pretty_generate(step.output) %></pre>
+      </div>
+    <% end %>
+  </div>
+</section>

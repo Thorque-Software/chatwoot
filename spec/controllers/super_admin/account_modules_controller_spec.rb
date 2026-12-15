@@ -20,8 +20,8 @@ RSpec.describe 'Super Admin account modules', type: :request do
         get "/super_admin/accounts/#{account.id}/modules"
 
         expect(response).to have_http_status(:success)
-        expect(response.body).to include(I18n.t('thorque.admin.modules.title'))
-        expect(response.body).to include('Guía de configuración de Arroyo')
+        expect(response.body).to include(I18n.t('t8t.admin.modules.title'))
+        expect(response.body).to include('Guía de configuración de T8t')
       end
     end
   end
@@ -38,7 +38,7 @@ RSpec.describe 'Super Admin account modules', type: :request do
       }
 
       expect(response).to have_http_status(:redirect)
-      config = Thorque::AccountConfig.for(account)
+      config = T8t::AccountConfig.for(account)
       expect(config.module_enabled?(:post_sale)).to be(true)
       expect(config.module_config(:post_sale)['send_hour_local']).to eq(9)
     end
@@ -51,7 +51,7 @@ RSpec.describe 'Super Admin account modules', type: :request do
       }
 
       expect(response).to have_http_status(:redirect)
-      config = Thorque::AccountConfig.for(account)
+      config = T8t::AccountConfig.for(account)
       expect(config.timezone).to eq('America/Argentina/Cordoba')
       expect(config.labels['lost']).to eq('no-interesado')
     end
@@ -64,11 +64,11 @@ RSpec.describe 'Super Admin account modules', type: :request do
       }
 
       expect(response).to have_http_status(:redirect)
-      expect(Thorque::AccountConfig.for(account).meta_ads_token).to eq('secret-token')
+      expect(T8t::AccountConfig.for(account).meta_ads_token).to eq('secret-token')
     end
 
     it 'keeps the current Meta ads token when the field is blank' do
-      Thorque::AccountConfig.for(account).update!(meta_ads_token: 'existing-token')
+      T8t::AccountConfig.for(account).update!(meta_ads_token: 'existing-token')
 
       patch "/super_admin/accounts/#{account.id}/modules", params: {
         section: 'account',
@@ -77,11 +77,11 @@ RSpec.describe 'Super Admin account modules', type: :request do
       }
 
       expect(response).to have_http_status(:redirect)
-      expect(Thorque::AccountConfig.for(account).meta_ads_token).to eq('existing-token')
+      expect(T8t::AccountConfig.for(account).meta_ads_token).to eq('existing-token')
     end
 
     it 'clears the Meta ads token' do
-      Thorque::AccountConfig.for(account).update!(meta_ads_token: 'existing-token')
+      T8t::AccountConfig.for(account).update!(meta_ads_token: 'existing-token')
 
       patch "/super_admin/accounts/#{account.id}/modules", params: {
         section: 'account',
@@ -90,7 +90,7 @@ RSpec.describe 'Super Admin account modules', type: :request do
       }
 
       expect(response).to have_http_status(:redirect)
-      expect(Thorque::AccountConfig.for(account).meta_ads_token).to be_nil
+      expect(T8t::AccountConfig.for(account).meta_ads_token).to be_nil
     end
 
     it 'rejects invalid JSON without saving' do
@@ -103,7 +103,7 @@ RSpec.describe 'Super Admin account modules', type: :request do
 
       expect(response).to have_http_status(:redirect)
       expect(flash[:alert]).to be_present
-      expect(Thorque::AccountConfig.for(account)).to be_new_record
+      expect(T8t::AccountConfig.for(account)).to be_new_record
     end
 
     it 'rejects unknown modules' do

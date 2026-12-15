@@ -3,7 +3,7 @@ export default {
   ASSIGNEE_TYPE: {
     ME: 'me',
     UNASSIGNED: 'unassigned',
-    // ARROYO: pestaña No leídos (módulo unread_tab)
+    // T8T: pestaña No leídos (módulo unread_tab)
     UNREAD: 'unread',
     ALL: 'all',
   },

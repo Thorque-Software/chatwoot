@@ -94,7 +94,7 @@ Revisar en `.env`:
 - `FRONTEND_URL`: el dominio con el que va a quedar (si se mantiene `https://chatarroyo.thorque.com.ar`, no cambia).
 - `POSTGRES_HOST`, `POSTGRES_PASSWORD`, `REDIS_URL`, `REDIS_PASSWORD`: que apunten a los servicios del compose nuevo.
 
-Crear `docker-compose.yaml` a partir de `docker-compose.production.yaml` del repo, cambiando solo la imagen de `base`:
+Crear `docker-compose.yaml` equivalente al de `arroyo-back/infra/chatwoot/docker-compose.yaml`, cambiando solo la imagen de `base`:
 
 ```yaml
 services:
@@ -103,7 +103,7 @@ services:
     env_file: .env
     volumes:
       - storage_data:/app/storage
-  # rails, sidekiq, postgres (pgvector/pgvector:pg16) y redis: igual que docker-compose.production.yaml
+  # rails, sidekiq, postgres (pgvector/pgvector:pg16) y redis: igual que el compose de arroyo-back
 ```
 
 Postgres tiene que ser la imagen `pgvector/pgvector` (Chatwoot usa la extensión `vector`), con versión mayor igual o superior a la de origen (paso 3.3).

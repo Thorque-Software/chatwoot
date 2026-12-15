@@ -104,7 +104,7 @@ const getters = {
       return isUnAssigned && shouldFilter;
     });
   },
-  // ARROYO: pestaña No leídos (módulo unread_tab)
+  // T8T: pestaña No leídos (módulo unread_tab)
   getUnreadChats: (_state, _, __, rootGetters) => activeFilters => {
     const currentUser = rootGetters.getCurrentUser;
     const currentUserId = rootGetters.getCurrentUser.id;

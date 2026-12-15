@@ -9,8 +9,8 @@ import { useSnakeCase } from 'dashboard/composables/useTransformKeys';
 import ReplyBox from './ReplyBox.vue';
 import MessageList from 'next/message/MessageList.vue';
 import ConversationLabelSuggestion from './conversation/LabelSuggestion.vue';
-// ARROYO: anuncio de Meta de origen de la conversación
-import AdSourceBanner from 'dashboard/routes/dashboard/arroyo/components/AdSourceBanner.vue';
+// T8T: anuncio de Meta de origen de la conversación
+import AdSourceBanner from 'dashboard/routes/dashboard/t8t/components/AdSourceBanner.vue';
 import Banner from 'dashboard/components/ui/Banner.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
 import ResizableEditorWrapper from './ResizableEditorWrapper.vue';
@@ -239,7 +239,7 @@ export default {
           : 'CONVERSATION.UNREAD_MESSAGE';
       return `${count} ${this.$t(label)}`;
     },
-    // ARROYO: atributos de la conversación para el anuncio de Meta
+    // T8T: atributos de la conversación para el anuncio de Meta
     conversationAttributes() {
       const metadata =
         this.$store.getters['conversationMetadata/getConversationMetadata'](
@@ -468,7 +468,7 @@ export default {
     class="flex flex-col justify-between flex-grow h-full min-w-0 m-0"
   >
     <div ref="topBannerRef">
-      <!-- ARROYO: anuncio de Meta de origen -->
+      <!-- T8T: anuncio de Meta de origen -->
       <AdSourceBanner :conversation-attributes="conversationAttributes" />
       <Banner
         v-if="!currentChat.can_reply"

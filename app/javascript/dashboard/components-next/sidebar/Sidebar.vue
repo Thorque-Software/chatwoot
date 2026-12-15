@@ -21,8 +21,8 @@ import ChannelIcon from 'next/icon/ChannelIcon.vue';
 import SidebarAccountSwitcher from './SidebarAccountSwitcher.vue';
 import Logo from 'next/icon/Logo.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
-// ARROYO: flags del panel de vendedores
-import { useArroyoFeatures } from 'dashboard/routes/dashboard/arroyo/composables/useArroyoFeatures';
+// T8T: flags del panel de vendedores
+import { useT8tFeatures } from 'dashboard/routes/dashboard/t8t/composables/useT8tFeatures';
 
 const props = defineProps({
   isMobileSidebarOpen: {
@@ -42,17 +42,17 @@ const { accountScopedRoute, isOnChatwootCloud } = useAccount();
 const store = useStore();
 const searchShortcut = useKbd([`$mod`, 'k']);
 const { t } = useI18n();
-// ARROYO: flags del panel de vendedores
+// T8T: flags del panel de vendedores
 const {
-  fetchFeatures: fetchArroyoFeatures,
+  fetchFeatures: fetchT8tFeatures,
   isAgentPanelEnabled,
   isFunnelEnabled,
   isPostSaleVisible,
   hideNativeReports,
-} = useArroyoFeatures();
-const arroyoCurrentRole = useMapGetter('getCurrentRole');
+} = useT8tFeatures();
+const t8tCurrentRole = useMapGetter('getCurrentRole');
 const isCommercialFollowUpsVisible = computed(
-  () => isFunnelEnabled.value && arroyoCurrentRole.value === 'administrator'
+  () => isFunnelEnabled.value && t8tCurrentRole.value === 'administrator'
 );
 
 const isACustomBrandedInstance = useMapGetter(
@@ -64,8 +64,8 @@ const { width: windowWidth } = useWindowSize();
 const isMobile = computed(() => windowWidth.value < 768);
 
 const accountId = useMapGetter('getCurrentAccountId');
-// ARROYO: recargar flags al cambiar de cuenta
-watch(accountId, fetchArroyoFeatures, { immediate: true });
+// T8T: recargar flags al cambiar de cuenta
+watch(accountId, fetchT8tFeatures, { immediate: true });
 const isFeatureEnabledonAccount = useMapGetter(
   'accounts/isFeatureEnabledonAccount'
 );
@@ -397,32 +397,32 @@ const menuItems = computed(() => {
         },
       ],
     },
-    // ARROYO: accesos diarios para vendedores, con los mismos flags y permisos del panel.
+    // T8T: accesos diarios para vendedores, con los mismos flags y permisos del panel.
     ...(isAgentPanelEnabled.value
       ? [
           ...(isCommercialFollowUpsVisible.value
             ? [
                 {
-                  name: 'Arroyo Follow Ups',
-                  label: t('ARROYO.SIDEBAR.FOLLOW_UPS'),
+                  name: 'T8t Follow Ups',
+                  label: t('T8T.SIDEBAR.FOLLOW_UPS'),
                   icon: 'i-lucide-calendar-clock',
-                  to: accountScopedRoute('arroyo_follow_ups'),
+                  to: accountScopedRoute('t8t_follow_ups'),
                 },
               ]
             : []),
           {
-            name: 'Arroyo Windows',
-            label: t('ARROYO.SIDEBAR.WINDOWS'),
+            name: 'T8t Windows',
+            label: t('T8T.SIDEBAR.WINDOWS'),
             icon: 'i-lucide-clock-3',
-            to: accountScopedRoute('arroyo_windows'),
+            to: accountScopedRoute('t8t_windows'),
           },
           ...(isPostSaleVisible.value
             ? [
                 {
-                  name: 'Arroyo Post Sale',
-                  label: t('ARROYO.SIDEBAR.POST_SALE'),
+                  name: 'T8t Post Sale',
+                  label: t('T8T.SIDEBAR.POST_SALE'),
                   icon: 'i-lucide-calendar-check',
-                  to: accountScopedRoute('arroyo_post_sale'),
+                  to: accountScopedRoute('t8t_post_sale'),
                 },
               ]
             : []),
@@ -579,14 +579,14 @@ const menuItems = computed(() => {
         },
       ],
     },
-    // ARROYO: panel de vendedores
+    // T8T: panel de vendedores
     ...(isAgentPanelEnabled.value
       ? [
           {
-            name: 'Arroyo Panel',
-            label: t('ARROYO.SIDEBAR.PANEL'),
+            name: 'T8t Panel',
+            label: t('T8T.SIDEBAR.PANEL'),
             icon: 'i-lucide-users-round',
-            to: accountScopedRoute('arroyo_agent_panel'),
+            to: accountScopedRoute('t8t_agent_panel'),
           },
         ]
       : []),
@@ -844,7 +844,7 @@ const menuItems = computed(() => {
         },
       ],
     },
-    // ARROYO: el panel puede reemplazar a los reportes nativos (la ruta sigue existiendo)
+    // T8T: el panel puede reemplazar a los reportes nativos (la ruta sigue existiendo)
   ].filter(item => !(hideNativeReports.value && item.name === 'Reports'));
 });
 </script>

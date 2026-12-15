@@ -1,20 +1,45 @@
 .bundle
 .env
 .env.*
+.git
+.github
+.circleci
+.devcontainer
+.qlty
+.vscode
+.windsurf
+.codeclimate.yml
+.agents
+AGENTS.md
+CLAUDE.md
+Capfile
+Makefile
+README.md
+Procfile*
+app.json
+clevercloud
+deployment
+design-plans
+docs
 docker-compose.*
 docker/Dockerfile
 docker/dockerfiles
 log
 storage
-public/system
+spec
+swagger
+tests
 tmp
-.codeclimate.yml
+public/system
 public/packs
+public/packs*
+public/vite*
 node_modules
 vendor/bundle
+vendor/db/sentiment-analysis.onnx
 .DS_Store
 *.swp
 *~
 
-# ARROYO: no incluir respaldo ni secretos locales en las imágenes
+# T8T: no incluir respaldo ni secretos locales en las imágenes
 carpeta levantar local

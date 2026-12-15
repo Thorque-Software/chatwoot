@@ -1,0 +1,43 @@
+<% content_for(:title) do %>
+  <%= t('t8t.admin.workflows.title') %> — <%= @account.name %>
+<% end %>
+
+<header class="main-content__header" role="banner">
+  <h1 class="main-content__page-title">
+    <%= t('t8t.admin.workflows.title') %> — <%= @account.name %>
+  </h1>
+
+  <div class="flex items-center gap-2">
+    <%= link_to t('t8t.admin.workflows.new'), new_super_admin_account_workflow_path(@account), class: 'button' %>
+    <%= link_to t('t8t.admin.workflows.back'), super_admin_account_path(@account), class: 'button' %>
+  </div>
+</header>
+
+<section class="main-content__body">
+  <% if @workflows.empty? %>
+    <p class="text-sm text-n-slate-11"><%= t('t8t.admin.workflows.empty') %></p>
+  <% else %>
+    <div class="space-y-3">
+      <% @workflows.each do |workflow| %>
+        <div class="flex items-center justify-between gap-4 rounded border border-n-weak bg-n-slate-1 p-4">
+          <div>
+            <h2 class="text-base font-medium text-n-slate-12"><%= workflow.name %></h2>
+            <p class="text-xs text-n-slate-11">
+              v<%= workflow.version %> ·
+              <%= workflow.enabled? ? t('t8t.admin.workflows.enabled') : t('t8t.admin.workflows.disabled') %> ·
+              <%= t('t8t.admin.workflows.nodes_count', count: workflow.nodes.size) %>
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= link_to t('t8t.admin.workflows.edit'), edit_super_admin_account_workflow_path(@account, workflow), class: 'button' %>
+            <%= link_to t('t8t.admin.workflows.runs'), super_admin_account_workflow_runs_path(@account, workflow), class: 'button' %>
+            <%= button_to(workflow.enabled? ? t('t8t.admin.workflows.disable') : t('t8t.admin.workflows.enable'),
+                          toggle_super_admin_account_workflow_path(@account, workflow), method: :patch, class: 'button') %>
+            <%= button_to t('t8t.admin.workflows.delete'), super_admin_account_workflow_path(@account, workflow),
+                          method: :delete, class: 'button', form: { onsubmit: "return confirm('#{j(t('t8t.admin.workflows.confirm_delete'))}')" } %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</section>

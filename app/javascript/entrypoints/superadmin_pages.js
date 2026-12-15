@@ -4,10 +4,12 @@ import VueDOMPurifyHTML from 'vue-dompurify-html';
 
 import PlaygroundIndex from '../superadmin_pages/views/playground/Index.vue';
 import DashboardIndex from '../superadmin_pages/views/dashboard/Index.vue';
+import WorkflowBuilder from '../superadmin_pages/views/workflows/WorkflowBuilder.vue';
 
 const ComponentMapping = {
   PlaygroundIndex: PlaygroundIndex,
   DashboardIndex: DashboardIndex,
+  WorkflowBuilder: WorkflowBuilder,
 };
 
 const renderComponent = (componentName, props) => {

@@ -30,8 +30,8 @@ import {
 } from 'dashboard/composables/useTransformKeys';
 import { useEmitter } from 'dashboard/composables/emitter';
 import { useConversationRequiredAttributes } from 'dashboard/composables/useConversationRequiredAttributes';
-// ARROYO: pestaña No leídos (módulo unread_tab)
-import { useArroyoFeatures } from 'dashboard/routes/dashboard/arroyo/composables/useArroyoFeatures';
+// T8T: pestaña No leídos (módulo unread_tab)
+import { useT8tFeatures } from 'dashboard/routes/dashboard/t8t/composables/useT8tFeatures';
 
 import { emitter } from 'shared/helpers/mitt';
 
@@ -68,8 +68,8 @@ const props = defineProps({
 const emit = defineEmits(['conversationLoad']);
 const { uiSettings } = useUISettings();
 const { t } = useI18n();
-// ARROYO: pestaña No leídos (módulo unread_tab)
-const { isUnreadTabEnabled } = useArroyoFeatures();
+// T8T: pestaña No leídos (módulo unread_tab)
+const { isUnreadTabEnabled } = useT8tFeatures();
 const router = useRouter();
 const route = useRoute();
 const store = useStore();
@@ -99,7 +99,7 @@ const chatLists = useMapGetter('getFilteredConversations');
 const mineChatsList = useMapGetter('getMineChats');
 const allChatList = useMapGetter('getAllStatusChats');
 const unAssignedChatsList = useMapGetter('getUnAssignedChats');
-// ARROYO: pestaña No leídos (módulo unread_tab)
+// T8T: pestaña No leídos (módulo unread_tab)
 const unreadChatsList = useMapGetter('getUnreadChats');
 const participatingChatsList = useMapGetter('getParticipatingChats');
 const chatListLoading = useMapGetter('getChatListLoadingStatus');
@@ -188,7 +188,7 @@ const assigneeTabItems = computed(() => {
       userPermissions.value,
       item => item.permissions
     )
-      // ARROYO: la pestaña No leídos depende del módulo unread_tab
+      // T8T: la pestaña No leídos depende del módulo unread_tab
       .filter(
         ({ key }) =>
           key !== wootConstants.ASSIGNEE_TYPE.UNREAD || isUnreadTabEnabled.value
@@ -319,7 +319,7 @@ function filterByAssigneeTab(conversations) {
   if (activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.UNASSIGNED) {
     return conversations.filter(c => !c.meta?.assignee);
   }
-  // ARROYO: pestaña No leídos (módulo unread_tab)
+  // T8T: pestaña No leídos (módulo unread_tab)
   if (activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.UNREAD) {
     return conversations.filter(c => c.unread_count > 0);
   }
@@ -342,7 +342,7 @@ const conversationList = computed(() => {
     } else if (activeAssigneeTab.value === 'unassigned') {
       localConversationList = [...unAssignedChatsList.value(filters)];
     } else if (
-      // ARROYO: pestaña No leídos (módulo unread_tab)
+      // T8T: pestaña No leídos (módulo unread_tab)
       activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.UNREAD
     ) {
       localConversationList = [...unreadChatsList.value(filters)];

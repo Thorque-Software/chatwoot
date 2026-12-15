@@ -38,8 +38,8 @@ import signup from './signup.json';
 import sla from './sla.json';
 import teamsSettings from './teamsSettings.json';
 import whatsappTemplates from './whatsappTemplates.json';
-// ARROYO: textos del fork Arroyo
-import arroyo from './arroyo.json';
+// T8T: textos del fork T8t
+import t8t from './t8t.json';
 
 export default {
   ...advancedFilters,
@@ -82,6 +82,6 @@ export default {
   ...sla,
   ...teamsSettings,
   ...whatsappTemplates,
-  // ARROYO: textos del fork Arroyo
-  ...arroyo,
+  // T8T: textos del fork T8t
+  ...t8t,
 };

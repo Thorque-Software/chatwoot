@@ -1,14 +1,14 @@
 <% content_for(:title) do %>
-  <%= t('thorque.admin.modules.title') %> — <%= @account.name %>
+  <%= t('t8t.admin.modules.title') %> — <%= @account.name %>
 <% end %>
 
 <header class="main-content__header" role="banner">
   <h1 class="main-content__page-title">
-    <%= t('thorque.admin.modules.title') %> — <%= @account.name %>
+    <%= t('t8t.admin.modules.title') %> — <%= @account.name %>
   </h1>
 
   <div>
-    <%= link_to t('thorque.admin.modules.back'), super_admin_account_path(@account), class: 'button' %>
+    <%= link_to t('t8t.admin.modules.back'), super_admin_account_path(@account), class: 'button' %>
   </div>
 </header>
 
@@ -16,10 +16,10 @@
   <div class="space-y-6">
     <details class="rounded border border-n-weak bg-n-slate-1 p-4">
       <summary class="cursor-pointer text-lg font-medium text-n-slate-12">
-        <%= t('thorque.admin.modules.guide.title', locale: :es, default: 'Guía de configuración de Arroyo (español)') %>
+        <%= t('t8t.admin.modules.guide.title', locale: :es, default: 'Guía de configuración de T8t (español)') %>
       </summary>
       <p class="mt-2 text-sm text-n-slate-11">
-        <%= t('thorque.admin.modules.guide.teaser', locale: :es, default: 'Qué hace cada módulo, qué opciones tiene y cómo se guarda.') %>
+        <%= t('t8t.admin.modules.guide.teaser', locale: :es, default: 'Qué hace cada módulo, qué opciones tiene y cómo se guarda.') %>
       </p>
       <div class="mt-4">
         <%= render 'guide' %>
@@ -28,49 +28,49 @@
 
     <div class="rounded border border-n-weak bg-n-slate-1 p-4">
       <h2 class="mb-2 text-lg font-medium text-n-slate-12">
-        <%= t('thorque.admin.modules.account') %>
+        <%= t('t8t.admin.modules.account') %>
       </h2>
 
       <%= form_with url: super_admin_account_modules_path(@account), method: :patch, class: 'space-y-4' do %>
         <%= hidden_field_tag :section, 'account' %>
 
         <div>
-          <%= label_tag :timezone, t('thorque.admin.modules.timezone'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
+          <%= label_tag :timezone, t('t8t.admin.modules.timezone'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
           <%= text_field_tag :timezone, @config.timezone, class: 'w-full rounded border border-n-weak bg-n-background px-3 py-2 text-sm text-n-slate-12' %>
         </div>
 
         <div>
-          <%= label_tag :labels_json, t('thorque.admin.modules.labels'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
+          <%= label_tag :labels_json, t('t8t.admin.modules.labels'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
           <%= text_area_tag :labels_json, JSON.pretty_generate(@config.labels), rows: 12,
                             class: 'w-full rounded border border-n-weak bg-n-background px-3 py-2 font-mono text-sm text-n-slate-12' %>
         </div>
 
         <div>
-          <%= label_tag :meta_ads_token, t('thorque.admin.modules.meta_ads_token'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
+          <%= label_tag :meta_ads_token, t('t8t.admin.modules.meta_ads_token'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
           <%= password_field_tag :meta_ads_token, nil,
                                  autocomplete: 'new-password',
                                  spellcheck: false,
-                                 placeholder: @config.meta_ads_token.present? ? t('thorque.admin.modules.meta_ads_token_saved') : t('thorque.admin.modules.meta_ads_token_placeholder'),
+                                 placeholder: @config.meta_ads_token.present? ? t('t8t.admin.modules.meta_ads_token_saved') : t('t8t.admin.modules.meta_ads_token_placeholder'),
                                  class: 'w-full rounded border border-n-weak bg-n-background px-3 py-2 text-sm text-n-slate-12' %>
           <p class="mt-1 text-xs text-n-slate-11">
-            <%= t('thorque.admin.modules.meta_ads_token_help') %>
+            <%= t('t8t.admin.modules.meta_ads_token_help') %>
           </p>
           <% if @config.meta_ads_token.present? %>
             <label class="mt-2 flex items-center gap-2 text-sm text-n-slate-12">
               <%= check_box_tag :clear_meta_ads_token, '1', false %>
-              <%= t('thorque.admin.modules.meta_ads_token_clear') %>
+              <%= t('t8t.admin.modules.meta_ads_token_clear') %>
             </label>
           <% end %>
         </div>
 
-        <%= submit_tag t('thorque.admin.modules.save'), class: 'button' %>
+        <%= submit_tag t('t8t.admin.modules.save'), class: 'button' %>
       <% end %>
     </div>
 
     <div class="rounded border border-n-weak bg-n-slate-1 p-4">
       <div class="grid gap-6 md:grid-cols-2">
         <div>
-          <h2 class="mb-2 text-sm font-medium text-n-slate-12"><%= t('thorque.admin.modules.users') %></h2>
+          <h2 class="mb-2 text-sm font-medium text-n-slate-12"><%= t('t8t.admin.modules.users') %></h2>
           <ul class="space-y-1 text-sm text-n-slate-11">
             <% @users.each do |user| %>
               <li><span class="font-mono text-n-slate-12"><%= user.id %></span> — <%= user.name %> (<%= user.email %>)</li>
@@ -79,7 +79,7 @@
         </div>
 
         <div>
-          <h2 class="mb-2 text-sm font-medium text-n-slate-12"><%= t('thorque.admin.modules.inboxes') %></h2>
+          <h2 class="mb-2 text-sm font-medium text-n-slate-12"><%= t('t8t.admin.modules.inboxes') %></h2>
           <ul class="space-y-1 text-sm text-n-slate-11">
             <% @inboxes.each do |inbox| %>
               <li><span class="font-mono text-n-slate-12"><%= inbox.id %></span> — <%= inbox.name %> (<%= inbox.channel_type %>)</li>
@@ -96,11 +96,11 @@
             <h2 class="text-lg font-medium text-n-slate-12"><%= mod.name %></h2>
             <p class="text-sm text-n-slate-11"><%= mod.description %></p>
             <p class="text-xs text-n-slate-11">
-              <%= t('thorque.admin.modules.channels') %>: <%= mod.channels.join(', ') %>
+              <%= t('t8t.admin.modules.channels') %>: <%= mod.channels.join(', ') %>
             </p>
             <% if mod.key == 'ads_attribution' %>
               <p class="mt-2 text-xs text-n-slate-11">
-                <%= t('thorque.admin.modules.meta_ads_token_hint') %>
+                <%= t('t8t.admin.modules.meta_ads_token_hint') %>
               </p>
             <% end %>
           </div>
@@ -116,16 +116,16 @@
 
           <label class="flex items-center gap-2 text-sm text-n-slate-12">
             <%= check_box_tag :enabled, '1', @config.module_enabled?(mod.key) %>
-            <%= t('thorque.admin.modules.enabled') %>
+            <%= t('t8t.admin.modules.enabled') %>
           </label>
 
           <div>
-            <%= label_tag :config_json, t('thorque.admin.modules.advanced_json'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
+            <%= label_tag :config_json, t('t8t.admin.modules.advanced_json'), class: 'mb-1 block text-sm font-medium text-n-slate-12' %>
             <%= text_area_tag :config_json, JSON.pretty_generate(@config.module_config(mod.key).except('enabled')), rows: 14,
                               class: 'w-full rounded border border-n-weak bg-n-background px-3 py-2 font-mono text-sm text-n-slate-12' %>
           </div>
 
-          <%= submit_tag t('thorque.admin.modules.save'), class: 'button' %>
+          <%= submit_tag t('t8t.admin.modules.save'), class: 'button' %>
         <% end %>
       </div>
     <% end %>

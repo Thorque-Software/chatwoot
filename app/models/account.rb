@@ -57,9 +57,10 @@ class Account < ApplicationRecord
   store_accessor :settings, :captain_auto_resolve_mode
   include AccountCaptainAutoResolve
 
-  # THORQUE: configuración por módulos
-  has_one :thorque_account_config, dependent: :destroy, class_name: '::Thorque::AccountConfig',
+  # T8T: configuración por módulos
+  has_one :t8t_account_config, dependent: :destroy, class_name: '::T8t::AccountConfig',
                                    inverse_of: :account
+  has_many :t8t_workflows, dependent: :destroy_async, class_name: '::T8t::Workflow'
   has_many :account_users, dependent: :destroy_async
   has_many :agent_bot_inboxes, dependent: :destroy_async
   has_many :agent_bots, dependent: :destroy_async
