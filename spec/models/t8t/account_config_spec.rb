@@ -108,6 +108,22 @@ RSpec.describe T8t::AccountConfig do
     end
   end
 
+  describe 'native account feature form sync' do
+    it 'updates the T8t modules from the account feature flags submitted in Super Admin' do
+      account.update!(t8t_module_flags: { '_present' => '1', 'post_sale' => '1', 'marketing_templates' => '1' })
+
+      config = described_class.for(account)
+      expect(config.module_enabled?(:post_sale)).to be(true)
+      expect(config.module_enabled?(:marketing_templates)).to be(true)
+      expect(config.module_enabled?(:started_conversations)).to be(false)
+
+      account.update!(t8t_module_flags: { '_present' => '1', 'marketing_templates' => '1' })
+      updated = described_class.for(account).reload
+      expect(updated.module_enabled?(:post_sale)).to be(false)
+      expect(updated.module_enabled?(:marketing_templates)).to be(true)
+    end
+  end
+
   describe '#labels' do
     it 'exposes the default label roles' do
       expect(config.labels).to include(

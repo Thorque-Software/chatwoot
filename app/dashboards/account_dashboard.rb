@@ -16,8 +16,8 @@ class AccountDashboard < Administrate::BaseDashboard
                                  # Only show manually managed features in Chatwoot Cloud deployment
                                  attributes[:manually_managed_features] = ManuallyManagedFeaturesField if ChatwootApp.chatwoot_cloud?
 
-                                 # Add all_features last so it appears after manually_managed_features
-                                 attributes[:all_features] = AccountFeaturesField
+                                 # T8T: grilla de features con los módulos T8t incluidos
+                                 attributes[:all_features] = T8tAccountFeaturesField
 
                                  attributes
                                else
@@ -121,6 +121,8 @@ class AccountDashboard < Administrate::BaseDashboard
 
     # Add manually_managed_features to permitted attributes only for Chatwoot Cloud
     attrs << { manually_managed_features: [] } if ChatwootApp.chatwoot_cloud?
+    # T8T: módulos T8t editables desde la grilla de features
+    attrs << { t8t_module_flags: ::T8t::Modules.all.map(&:key) + ['_present'] }
 
     attrs
   end

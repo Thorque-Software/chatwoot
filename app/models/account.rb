@@ -58,8 +58,7 @@ class Account < ApplicationRecord
   include AccountCaptainAutoResolve
 
   # T8T: configuración por módulos
-  has_one :t8t_account_config, dependent: :destroy, class_name: '::T8t::AccountConfig',
-                                   inverse_of: :account
+  has_one :t8t_account_config, dependent: :destroy, class_name: '::T8t::AccountConfig', inverse_of: :account
   has_many :t8t_workflows, dependent: :destroy_async, class_name: '::T8t::Workflow'
   has_many :account_users, dependent: :destroy_async
   has_many :agent_bot_inboxes, dependent: :destroy_async
@@ -115,6 +114,14 @@ class Account < ApplicationRecord
   after_create_commit :notify_creation
   after_update_commit :clear_unread_conversation_counts_cache, if: :saved_change_to_feature_conversation_unread_counts?
   after_destroy :remove_account_sequences
+  # T8T: módulos T8t editables desde el formulario de Features de Super Admin
+  after_save :sync_t8t_module_flags
+
+  def t8t_module_flags=(flags)
+    hash = flags.respond_to?(:to_unsafe_h) ? flags.to_unsafe_h : flags&.to_h
+    @t8t_module_flags = hash&.transform_keys(&:to_s)
+    sync_t8t_module_flags if persisted? && @t8t_module_flags
+  end
 
   def agents
     users.where(account_users: { role: :agent })
@@ -182,6 +189,18 @@ class Account < ApplicationRecord
 
   def notify_creation
     Rails.configuration.dispatcher.dispatch(ACCOUNT_CREATED, Time.zone.now, account: self)
+  end
+
+  # T8T: guarda los interruptores de módulos T8t enviados desde Features
+  def sync_t8t_module_flags
+    return if @t8t_module_flags.nil?
+
+    config = ::T8t::AccountConfig.for(self)
+    ::T8t::Modules::DEFINITIONS.each_value do |mod|
+      config.update_module(mod.key, 'enabled' => @t8t_module_flags[mod.key].to_s == '1')
+    end
+    config.save!
+    @t8t_module_flags = nil
   end
 
   def clear_unread_conversation_counts_cache

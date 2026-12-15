@@ -141,6 +141,10 @@ es:
         name: Notificaciones de mensajes nuevos
         description: Muestra una notificación de escritorio cuando entra un mensaje
           nuevo.
+      reception_bot:
+        name: Bot de recepción
+        description: Bot nativo de recepción para conversaciones pendientes, localidades
+          y promociones.
       marketing_templates:
         name: Plantillas de Meta
         description: Crea plantillas de marketing para Meta y envíalas desde Thorque CRM.

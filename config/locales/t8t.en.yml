@@ -137,6 +137,10 @@ en:
       new_message_notifications:
         name: New message notifications
         description: Shows a desktop notification when a new message arrives.
+      reception_bot:
+        name: Reception bot
+        description: Native reception bot for pending conversations, localities and
+          promotions.
       marketing_templates:
         name: Meta templates
         description: Create marketing templates for Meta and send them from Thorque CRM.
