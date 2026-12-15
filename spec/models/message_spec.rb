@@ -440,6 +440,21 @@ RSpec.describe Message do
       expect(hook_execution_service).to have_received(:perform)
     end
 
+    it 'uploads the attachment before dispatching message.created' do
+      uploaded_at_dispatch = nil
+      allow(Rails.configuration.dispatcher).to receive(:dispatch).and_wrap_original do |original, event_name, timestamp, data, *rest|
+        if event_name == Events::Types::MESSAGE_CREATED
+          blob = data[:message].attachments.first.file.blob
+          uploaded_at_dispatch = ActiveStorage::Blob.service.exist?(blob.key)
+        end
+        original.call(event_name, timestamp, data, *rest)
+      end
+
+      build(:message, :with_attachment).save!
+
+      expect(uploaded_at_dispatch).to be(true)
+    end
+
     context 'with conversation continuity' do
       let(:inbox_with_continuity) do
         create(:inbox, account: message.account,

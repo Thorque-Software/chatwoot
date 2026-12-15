@@ -322,6 +322,8 @@ class Message < ApplicationRecord
   end
 
   def execute_after_create_commit_callbacks
+    # ARROYO: subir los adjuntos antes de difundir message.created para que la imagen exista cuando el frontend la pide
+    upload_pending_attachments
     # rails issue with order of active record callbacks being executed https://github.com/rails/rails/issues/20911
     reopen_conversation
     mark_pending_conversation_as_open_for_human_response
@@ -334,6 +336,14 @@ class Message < ApplicationRecord
 
   def update_contact_activity
     sender.update(last_activity_at: DateTime.now) if sender.is_a?(Contact)
+  end
+
+  # ARROYO: ActiveStorage sube el archivo recién en el after_commit de Attachment, después de este callback
+  def upload_pending_attachments
+    attachments.each do |attachment|
+      change = attachment.attachment_changes.delete('file')
+      change&.upload
+    end
   end
 
   def update_waiting_since
