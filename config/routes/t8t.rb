@@ -37,6 +37,9 @@ namespace :t8t do
     post '/', action: :create
     post 'sync', action: :sync
   end
+  scope :started_conversations, controller: 'started_conversations' do
+    get '/', action: :show
+  end
   resource :features, only: [:show]
   resource :agent_panel, only: [:show], controller: 'agent_panel' do
     get :conversations
@@ -82,6 +85,9 @@ namespace :arroyo, module: 't8t' do
     get '/', action: :index
     post '/', action: :create
     post 'sync', action: :sync
+  end
+  scope :started_conversations, controller: 'started_conversations' do
+    get '/', action: :show
   end
   resource :features, only: [:show]
   resource :agent_panel, only: [:show], controller: 'agent_panel' do

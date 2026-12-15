@@ -45,5 +45,8 @@ export function useT8tFeatures() {
     isMarketingTemplatesEnabled: computed(() =>
       Boolean(features.value?.marketing_templates?.enabled)
     ),
+    isStartedConversationsEnabled: computed(() =>
+      Boolean(features.value?.started_conversations?.enabled)
+    ),
   };
 }

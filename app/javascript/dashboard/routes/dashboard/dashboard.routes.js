@@ -13,6 +13,8 @@ import { routes as captainRoutes } from './captain/captain.routes';
 import t8tPanelRoutes from './t8t/panel/panel.routes';
 // T8T: plantillas de Meta
 import t8tMarketingTemplatesRoutes from './t8t/marketingTemplates/marketingTemplates.routes';
+// T8T: panel de conversaciones iniciadas
+import t8tStartedConversationsRoutes from './t8t/startedConversations/startedConversations.routes';
 import AppContainer from './Dashboard.vue';
 import Suspended from './suspended/Index.vue';
 import NoAccounts from './noAccounts/Index.vue';
@@ -38,6 +40,8 @@ export default {
         ...t8tPanelRoutes.routes,
         // T8T: plantillas de Meta
         ...t8tMarketingTemplatesRoutes.routes,
+        // T8T: panel de conversaciones iniciadas
+        ...t8tStartedConversationsRoutes.routes,
       ],
     },
     {

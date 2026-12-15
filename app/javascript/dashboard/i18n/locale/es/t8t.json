@@ -13,7 +13,8 @@
       "FOLLOW_UPS": "Seguimientos",
       "WINDOWS": "Ventanas de 24 hs",
       "POST_SALE": "Postventa",
-      "MARKETING_TEMPLATES": "Plantillas de Meta"
+      "MARKETING_TEMPLATES": "Plantillas de Meta",
+      "STARTED_CONVERSATIONS": "Conversaciones iniciadas"
     },
     "SETTINGS": {
       "HEADER": {
@@ -835,6 +836,63 @@
         "button_copy_too_long": "El código de ejemplo del botón puede tener hasta 20 caracteres.",
         "buttons_type_limit": "Se permiten hasta {max} botones de tipo {type}.",
         "buttons_grouping": "Los botones de respuesta rápida deben ir agrupados, separados de los demás tipos."
+      }
+    },
+    "STARTED_CONVERSATIONS": {
+      "TITLE": "Conversaciones iniciadas",
+      "DESCRIPTION": "Cuántas conversaciones se iniciaron en el período y cuánto costaron aproximadamente los mensajes entregados según las tarifas de Meta.",
+      "ERROR": "No se pudo cargar el panel de conversaciones iniciadas.",
+      "PERIOD": "Período",
+      "SINCE": "Desde",
+      "UNTIL": "Hasta",
+      "REFRESH": "Actualizar",
+      "PRESETS": {
+        "TODAY": "Hoy",
+        "YESTERDAY": "Ayer",
+        "LAST_7_DAYS": "Últimos 7 días",
+        "THIS_MONTH": "Este mes",
+        "LAST_MONTH": "Mes pasado",
+        "CUSTOM": "Personalizado"
+      },
+      "CARDS": {
+        "CONVERSATIONS": "Conversaciones iniciadas",
+        "CLIENT": "Iniciadas por el cliente",
+        "MARKETING": "Iniciadas por marketing",
+        "MESSAGES": "Mensajes entregados facturables",
+        "COST": "Costo aprox. Meta",
+        "AVERAGE": "Promedio por conversación: {amount}"
+      },
+      "CATEGORIES": {
+        "MARKETING": "Marketing",
+        "UTILITY": "Utilidad",
+        "AUTHENTICATION": "Autenticación",
+        "SERVICE": "Servicio"
+      },
+      "BREAKDOWN": {
+        "TITLE": "Detalle del costo estimado",
+        "DESCRIPTION": "Mensajes salientes entregados o leídos en el período, agrupados por categoría de Meta.",
+        "CONCEPT": "Concepto",
+        "MESSAGES": "Mensajes",
+        "RATE": "Tarifa",
+        "COST": "Costo",
+        "SERVICE_NOTE": "{free} gratis de {total} entregados",
+        "TOTAL": "Total"
+      },
+      "INBOXES": {
+        "TITLE": "Por número de WhatsApp",
+        "NUMBER": "Número",
+        "CONVERSATIONS": "Conversaciones",
+        "CLIENT": "Cliente",
+        "MARKETING": "Marketing",
+        "COST": "Costo aprox."
+      },
+      "NOTE": {
+        "TITLE": "Cómo se calcula el costo",
+        "PER_MESSAGE": "Desde el 1/7/2025 Meta cobra por mensaje entregado y no por conversación iniciada.",
+        "FREE_SERVICE": "Desde el 1/10/2026 los primeros 1000 mensajes de servicio de cada número por mes son gratis; el resto se cobra.",
+        "ARGENTINA_RATES": "Tarifas de Argentina vigentes desde el 1/10/2026: Marketing {marketing} por mensaje entregado; Utilidad, Autenticación y Servicio {service} por mensaje entregado.",
+        "NO_CONVERSATION_RATE": "La tarifa oficial vigente no tiene un costo de USD 0,008 por conversación de marketing iniciada.",
+        "APPROXIMATE": "Es un costo aproximado con los mensajes registrados en Chatwoot: no descuenta ventanas gratis de anuncios Click-to-WhatsApp, créditos, impuestos ni conversión de moneda. Las tarifas se pueden ajustar en la configuración del módulo."
       }
     }
   }

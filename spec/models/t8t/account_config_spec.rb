@@ -67,6 +67,17 @@ RSpec.describe T8t::AccountConfig do
       expect(config.module_config(:marketing_templates)).to eq('enabled' => false)
     end
 
+    it 'returns the started conversations defaults' do
+      expect(config.module_config(:started_conversations)).to include(
+        'enabled' => false,
+        'inbox_ids' => [],
+        'currency' => 'USD',
+        'marketing_message_cost' => 0.0618,
+        'service_message_cost' => 0.026,
+        'free_service_messages_per_month' => 1000
+      )
+    end
+
     it 'returns an empty hash for an unknown module' do
       expect(config.module_config(:unknown)).to eq({})
     end

@@ -140,6 +140,12 @@ en:
       marketing_templates:
         name: Meta templates
         description: Create marketing templates for Meta and send them from Thorque CRM.
+      started_conversations:
+        name: Started conversations
+        description: How many conversations started and estimated Meta cost.
+    started_conversations:
+      errors:
+        disabled: The Started conversations module is disabled for this account.
     marketing_templates:
       button_types:
         quick_reply: quick reply

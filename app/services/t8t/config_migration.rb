@@ -23,7 +23,8 @@ class T8t::ConfigMigration
         'unread_tab' => module_defaults('unread_tab'),
         'new_message_notifications' => module_defaults('new_message_notifications'),
         'reception_bot' => module_defaults('reception_bot'),
-        'marketing_templates' => module_defaults('marketing_templates')
+        'marketing_templates' => module_defaults('marketing_templates'),
+        'started_conversations' => module_defaults('started_conversations')
       }
     }
   end

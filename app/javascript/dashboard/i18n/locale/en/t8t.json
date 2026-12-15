@@ -13,7 +13,8 @@
       "FOLLOW_UPS": "Follow-ups",
       "WINDOWS": "24-hour windows",
       "POST_SALE": "Post-sale",
-      "MARKETING_TEMPLATES": "Meta templates"
+      "MARKETING_TEMPLATES": "Meta templates",
+      "STARTED_CONVERSATIONS": "Started conversations"
     },
     "SETTINGS": {
       "HEADER": {
@@ -835,6 +836,63 @@
         "button_copy_too_long": "The button sample code can be up to 20 characters long.",
         "buttons_type_limit": "Up to {max} {type} buttons are allowed.",
         "buttons_grouping": "Quick reply buttons must be grouped together, separate from other button types."
+      }
+    },
+    "STARTED_CONVERSATIONS": {
+      "TITLE": "Started conversations",
+      "DESCRIPTION": "How many conversations started in the period and the approximate cost of delivered messages based on Meta rates.",
+      "ERROR": "Could not load the started conversations panel.",
+      "PERIOD": "Period",
+      "SINCE": "From",
+      "UNTIL": "Until",
+      "REFRESH": "Refresh",
+      "PRESETS": {
+        "TODAY": "Today",
+        "YESTERDAY": "Yesterday",
+        "LAST_7_DAYS": "Last 7 days",
+        "THIS_MONTH": "This month",
+        "LAST_MONTH": "Last month",
+        "CUSTOM": "Custom"
+      },
+      "CARDS": {
+        "CONVERSATIONS": "Started conversations",
+        "CLIENT": "Started by customer",
+        "MARKETING": "Started by marketing",
+        "MESSAGES": "Delivered billable messages",
+        "COST": "Est. Meta cost",
+        "AVERAGE": "Average per conversation: {amount}"
+      },
+      "CATEGORIES": {
+        "MARKETING": "Marketing",
+        "UTILITY": "Utility",
+        "AUTHENTICATION": "Authentication",
+        "SERVICE": "Service"
+      },
+      "BREAKDOWN": {
+        "TITLE": "Estimated cost breakdown",
+        "DESCRIPTION": "Outbound messages delivered or read in the period, grouped by Meta category.",
+        "CONCEPT": "Concept",
+        "MESSAGES": "Messages",
+        "RATE": "Rate",
+        "COST": "Cost",
+        "SERVICE_NOTE": "{free} free out of {total} delivered",
+        "TOTAL": "Total"
+      },
+      "INBOXES": {
+        "TITLE": "By WhatsApp number",
+        "NUMBER": "Number",
+        "CONVERSATIONS": "Conversations",
+        "CLIENT": "Customer",
+        "MARKETING": "Marketing",
+        "COST": "Est. cost"
+      },
+      "NOTE": {
+        "TITLE": "How the cost is calculated",
+        "PER_MESSAGE": "Since Jul 1, 2025 Meta charges per delivered message, not per started conversation.",
+        "FREE_SERVICE": "Since Oct 1, 2026 the first 1,000 service messages per number per month are free; the rest are charged.",
+        "ARGENTINA_RATES": "Argentina rates effective Oct 1, 2026: Marketing {marketing} per delivered message; Utility, Authentication and Service {service} per delivered message.",
+        "NO_CONVERSATION_RATE": "The current official rate card has no USD 0.008 fee per marketing conversation started.",
+        "APPROXIMATE": "This is an approximate cost based on messages recorded in Chatwoot: it does not deduct Click-to-WhatsApp free entry point windows, credits, taxes or currency conversion. Rates can be adjusted in the module configuration."
       }
     }
   }

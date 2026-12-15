@@ -144,6 +144,13 @@ es:
       marketing_templates:
         name: Plantillas de Meta
         description: Crea plantillas de marketing para Meta y envíalas desde Thorque CRM.
+      started_conversations:
+        name: Conversaciones iniciadas
+        description: Cuántas conversaciones se iniciaron y costo estimado de Meta.
+    started_conversations:
+      errors:
+        disabled: El módulo de Conversaciones iniciadas está desactivado para esta
+          cuenta.
     marketing_templates:
       button_types:
         quick_reply: respuesta rápida
@@ -422,6 +429,30 @@ es:
                 Meta puede tardar hasta 24 horas; usá Actualizar para ver el estado.
                 Cuando figure aprobada, se envía desde la conversación de WhatsApp
                 en Thorque CRM.
+            started_conversations:
+              what: 'Panel de conversaciones iniciadas y costo aproximado de Meta.
+                Cuenta las conversaciones creadas en el período (iniciadas por el
+                cliente, por el negocio o por una plantilla de Marketing) y estima
+                el costo de los mensajes salientes entregados con las tarifas de
+                Meta vigentes desde el 1 de octubre de 2026: Argentina, marketing
+                USD 0,0618 por mensaje entregado; utilidad, autenticación y servicio
+                USD 0,026 por mensaje entregado; y los primeros 1000 mensajes de
+                servicio de cada número por mes son gratis. Meta cobra por mensaje
+                entregado, no por conversación iniciada.'
+              options:
+              - 'inbox_ids: IDs de bandejas de WhatsApp a incluir; array de IDs.
+                Vacío significa todas las bandejas de WhatsApp de la cuenta.'
+              - 'currency: moneda de referencia que se muestra en el panel. Default
+                USD.'
+              - 'marketing_message_cost, utility_message_cost, authentication_message_cost
+                y service_message_cost: tarifa por mensaje entregado en la moneda
+                elegida. Default tarifas de Argentina en USD vigentes desde el 1/10/2026.'
+              - 'free_service_messages_per_month: cantidad de mensajes de servicio
+                gratis por número y por mes calendario. Default 1000.'
+              how: 'Prendé el interruptor y guardá. Abrí Conversaciones iniciadas
+                en el menú y elegí el período. El costo es aproximado: cuenta los
+                mensajes entregados según Chatwoot y no descuenta ventanas gratis
+                de anuncios Click-to-WhatsApp ni ajustes de facturación de Meta.'
           dependencies:
             title: Dependencias prácticas
             items:
@@ -441,6 +472,9 @@ es:
             - 'Plantillas de Meta: requiere una bandeja de WhatsApp Cloud API con
               credenciales de Meta. Crear plantillas está reservado a administradores;
               los agentes ven la lista y las envían desde las conversaciones.'
+            - 'Conversaciones iniciadas: usa las bandejas de WhatsApp de la cuenta
+              y, si se configuran tarifas, la moneda elegida. No reemplaza la factura
+              real de Meta.'
           equivalence:
             title: Equivalencias con la configuración vieja
             items:

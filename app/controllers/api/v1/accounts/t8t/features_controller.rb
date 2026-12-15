@@ -10,6 +10,7 @@ class Api::V1::Accounts::T8t::FeaturesController < Api::V1::Accounts::BaseContro
                    unread_tab: { enabled: setting.feature_enabled?(:unread_tab) },
                    new_message_notifications: setting.module_config(:new_message_notifications).slice('enabled', 'inbox_ids',
                                                                                                       'show_preview'),
-                   marketing_templates: { enabled: setting.feature_enabled?(:marketing_templates) } }
+                   marketing_templates: { enabled: setting.feature_enabled?(:marketing_templates) },
+                   started_conversations: { enabled: setting.feature_enabled?(:started_conversations) } }
   end
 end

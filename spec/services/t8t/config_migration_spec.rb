@@ -143,6 +143,9 @@ RSpec.describe T8t::ConfigMigration do
         'enabled' => false, 'inbox_ids' => [], 'debounce_seconds' => 8, 'locality_timeout_minutes' => 30
       )
       expect(migrated['modules']['marketing_templates']).to eq('enabled' => false)
+      expect(migrated['modules']['started_conversations']).to include(
+        'enabled' => false, 'inbox_ids' => [], 'free_service_messages_per_month' => 1000
+      )
     end
   end
 

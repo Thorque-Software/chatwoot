@@ -50,6 +50,7 @@ const {
   isPostSaleVisible,
   hideNativeReports,
   isMarketingTemplatesEnabled,
+  isStartedConversationsEnabled,
 } = useT8tFeatures();
 const t8tCurrentRole = useMapGetter('getCurrentRole');
 const isCommercialFollowUpsVisible = computed(
@@ -599,6 +600,17 @@ const menuItems = computed(() => {
             label: t('T8T.SIDEBAR.MARKETING_TEMPLATES'),
             icon: 'i-lucide-file-text',
             to: accountScopedRoute('t8t_marketing_templates'),
+          },
+        ]
+      : []),
+    // T8T: panel de conversaciones iniciadas
+    ...(isStartedConversationsEnabled.value
+      ? [
+          {
+            name: 'T8t Started Conversations',
+            label: t('T8T.SIDEBAR.STARTED_CONVERSATIONS'),
+            icon: 'i-lucide-messages-square',
+            to: accountScopedRoute('t8t_started_conversations'),
           },
         ]
       : []),
