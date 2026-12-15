@@ -99,8 +99,7 @@ RUN mkdir -p /app/log
 
 # generate production assets if production environment
 # JS dependencies are already installed above, so skip vite_ruby's extra `pnpm install`.
-RUN --mount=type=cache,id=bootsnap,target=/app/tmp/cache/bootsnap \
-  if [ "$RAILS_ENV" = "production" ]; then \
+RUN if [ "$RAILS_ENV" = "production" ]; then \
     SECRET_KEY_BASE=precompile_placeholder RAILS_LOG_TO_STDOUT=enabled VITE_RUBY_SKIP_ASSETS_PRECOMPILE_INSTALL=true \
       bundle exec rake assets:precompile \
     && rm -rf spec tests node_modules tmp/cache; \
