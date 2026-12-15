@@ -32,7 +32,7 @@ watch(
   <div>
     <div
       v-if="attrs.ad_source"
-      class="mx-2 mt-2 rounded-xl border border-n-weak bg-n-solid-2 px-3 py-2.5"
+      class="border-b border-n-weak bg-n-solid-2 px-4 py-2"
     >
       <div class="flex items-start gap-2.5">
         <span
