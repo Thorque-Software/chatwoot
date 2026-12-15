@@ -140,10 +140,18 @@ class Whatsapp::IncomingMessageBaseService
       file_type: file_content_type(message_type),
       file: {
         io: attachment_file,
-        filename: attachment_file.original_filename,
+        filename: attachment_filename(attachment_payload, attachment_file),
         content_type: attachment_file.content_type
       }
     )
+  end
+
+  # ARROYO: usar el filename que manda WhatsApp y limpiar el sufijo filename*= que Down arrastra
+  # del Content-Disposition en minúsculas (ej. INSUMOS.xlsx-filename*=utf-8''...).
+  def attachment_filename(attachment_payload, attachment_file)
+    attachment_payload[:filename].presence ||
+      attachment_file.original_filename.to_s.sub(/\s*[;,]?\s*filename\*=.*\z/i, '').presence ||
+      attachment_file.original_filename
   end
 
   def attach_location

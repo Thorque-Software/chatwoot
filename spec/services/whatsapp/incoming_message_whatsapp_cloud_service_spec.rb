@@ -59,6 +59,73 @@ describe Whatsapp::IncomingMessageWhatsappCloudService do
       end
     end
 
+    context 'when a document message has a filename' do
+      let(:media_id) { 'b1c68f38-8734-4ad3-b4a1-ef0c10d683' }
+      let(:document_params) do
+        {
+          phone_number: whatsapp_channel.phone_number,
+          object: 'whatsapp_business_account',
+          entry: [{
+            changes: [{
+              value: {
+                contacts: [{ profile: { name: 'Claudia Hernandez' }, wa_id: '2423423243' }],
+                messages: [{
+                  from: '2423423243',
+                  id: 'wamid.document-message',
+                  document: {
+                    id: media_id,
+                    mime_type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    sha256: '29ed500fa64eb55fc19dc4124acb300e5dcca0f822a301ae99944db',
+                    filename: 'INSUMOS_ODONTOLOGICOS2027.xlsx'
+                  }.compact,
+                  timestamp: '1664799904', type: 'document'
+                }]
+              }
+            }]
+          }]
+        }.with_indifferent_access
+      end
+
+      before do
+        stub_request(:get, whatsapp_channel.media_url(media_id)).to_return(
+          status: 200,
+          body: {
+            messaging_product: 'whatsapp',
+            url: 'https://chatwoot-assets.local/document.xlsx',
+            mime_type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            sha256: 'sha256',
+            file_size: 'SIZE',
+            id: media_id
+          }.to_json,
+          headers: { 'content-type' => 'application/json' }
+        )
+        stub_request(:get, 'https://chatwoot-assets.local/document.xlsx').to_return(
+          status: 200,
+          body: File.read('spec/assets/sample.pdf'),
+          headers: {
+            'content-type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'content-disposition' => "attachment; filename=INSUMOS_ODONTOLOGICOS2027.xlsx;filename*=utf-8''INSUMOS_ODONTOLOGICOS2027.xlsx"
+          }
+        )
+      end
+
+      it 'uses the filename sent by WhatsApp' do
+        described_class.new(inbox: whatsapp_channel.inbox, params: document_params).perform
+
+        attachment = whatsapp_channel.inbox.messages.first.attachments.first
+        expect(attachment.file.filename.to_s).to eq('INSUMOS_ODONTOLOGICOS2027.xlsx')
+      end
+
+      it 'strips the malformed filename* suffix when the payload has no filename' do
+        document_params[:entry].first[:changes].first[:value][:messages].first[:document].delete(:filename)
+
+        described_class.new(inbox: whatsapp_channel.inbox, params: document_params).perform
+
+        attachment = whatsapp_channel.inbox.messages.first.attachments.first
+        expect(attachment.file.filename.to_s).to eq('INSUMOS_ODONTOLOGICOS2027.xlsx')
+      end
+    end
+
     context 'when invalid attachment message params' do
       let(:error_params) do
         {
