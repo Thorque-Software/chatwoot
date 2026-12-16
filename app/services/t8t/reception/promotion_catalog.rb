@@ -50,7 +50,7 @@ class T8t::Reception::PromotionCatalog
     http.read_timeout = @config.promotion_timeout
     request = Net::HTTP::Get.new(uri.request_uri)
     request['Accept'] = 'application/json'
-    request['User-Agent'] = 'Chatwoot Reception Bot'
+    request['User-Agent'] = 'Thorque CRM Reception Bot'
     http.request(request)
   end
 

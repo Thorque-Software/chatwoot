@@ -12,7 +12,7 @@ export const SUMMARY_METRICS = ['received', 'pending', 'bot', 'won'];
 // Canvas needs resolved colors; these match the existing n-blue/violet/iris/teal tokens.
 export const SELLER_PALETTE = [
   {
-    color: 'rgb(39, 129, 246)',
+    color: 'rgb(248, 119, 11)',
     avatar: 'bg-n-blue-3 text-n-blue-11',
     dot: 'bg-n-blue-9',
   },

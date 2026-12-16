@@ -1,6 +1,6 @@
 <tr>
   <td style="padding: 0 0 16px;">
-    <span style="display: inline-block; padding: 6px 10px; border-radius: 999px; background-color: #EFF6FF; color: #1D4ED8; font-size: 12px; line-height: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">
+    <span style="display: inline-block; padding: 6px 10px; border-radius: 999px; background-color: #FFF6EA; color: #C25A02; font-size: 12px; line-height: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">
       <%= eyebrow %>
     </span>
   </td>
@@ -28,7 +28,7 @@
 <% if detail_rows.any? %>
   <tr>
     <td style="padding: 0 0 24px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; border: 1px solid #DCE7F5; border-radius: 16px; background-color: #F8FBFF;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; border: 1px solid #FFE9CC; border-radius: 16px; background-color: #FFFBF6;">
         <% detail_rows.each_with_index do |(label, value), index| %>
           <tr>
             <td style="padding: 16px 18px;<%= ' border-top: 1px solid #E2E8F0;' unless index.zero? %>">
@@ -48,7 +48,7 @@
     <td style="padding: 0 0 24px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; margin: 0;">
         <tr>
-          <td bgcolor="#2781F6" style="border-radius: 14px; background-color: #2781F6;">
+          <td bgcolor="#F8770B" style="border-radius: 14px; background-color: #F8770B;">
             <%= link_to(
               action_text,
               action_url,
@@ -66,7 +66,7 @@
         <%= link_to(
           'this secure link',
           action_url,
-          style: 'color:#2781F6; text-decoration:none; font-weight:600;'
+          style: 'color:#F8770B; text-decoration:none; font-weight:600;'
         ) %>.
       </p>
     </td>
@@ -74,7 +74,7 @@
 <% elsif info_title.present? %>
   <tr>
     <td style="padding: 0 0 24px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; border: 1px solid #DBEAFE; border-radius: 16px; background-color: #EFF6FF;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; border: 1px solid #FED399; border-radius: 16px; background-color: #FFF6EA;">
         <tr>
           <td style="padding: 18px;">
             <p style="margin: 0 0 6px; font-size: 14px; line-height: 21px; font-weight: 700; color: #0F172A;">

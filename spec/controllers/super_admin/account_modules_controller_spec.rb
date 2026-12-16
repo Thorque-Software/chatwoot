@@ -21,7 +21,7 @@ RSpec.describe 'Super Admin account modules', type: :request do
 
         expect(response).to have_http_status(:success)
         expect(response.body).to include(I18n.t('t8t.admin.modules.title'))
-        expect(response.body).to include('Guía de configuración de T8t')
+        expect(response.body).to include('Guía de configuración de Thorque CRM')
       end
     end
   end

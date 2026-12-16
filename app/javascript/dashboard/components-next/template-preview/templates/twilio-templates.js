@@ -129,18 +129,18 @@ export const twilioTemplates = [
     template_type: 'quick_reply',
   },
   {
-    body: 'What type of Chatwoot installation are you using? Select "Chatwoot Cloud" if you are using app.chatwoot.com, otherwise select "Self-hosted Chatwoot".',
+    body: 'What type of Thorque CRM installation are you using? Select "Thorque CRM Cloud" if you are using app.chatwoot.com, otherwise select "Self-hosted Thorque CRM".',
     types: {
       'twilio/quick-reply': {
-        body: 'What type of Chatwoot installation are you using? Select "Chatwoot Cloud" if you are using app.chatwoot.com, otherwise select "Self-hosted Chatwoot".',
+        body: 'What type of Thorque CRM installation are you using? Select "Thorque CRM Cloud" if you are using app.chatwoot.com, otherwise select "Self-hosted Thorque CRM".',
         actions: [
           {
-            id: 'Chatwoot Cloud_payload',
-            title: 'Chatwoot Cloud',
+            id: 'Thorque CRM Cloud_payload',
+            title: 'Thorque CRM Cloud',
           },
           {
-            id: 'Self-hosted Chatwoot_payload',
-            title: 'Self-hosted Chatwoot',
+            id: 'Self-hosted Thorque CRM_payload',
+            title: 'Self-hosted Thorque CRM',
           },
         ],
       },

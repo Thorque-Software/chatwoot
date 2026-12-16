@@ -470,7 +470,7 @@ const inputClass =
               :key="edge.id"
               :d="edge.path"
               fill="none"
-              :stroke="selectedEdgeId === edge.id ? '#1f93ff' : '#64748b'"
+              :stroke="selectedEdgeId === edge.id ? '#f8770b' : '#64748b'"
               stroke-width="2"
               class="pointer-events-auto cursor-pointer"
               @click.stop="selectedEdgeId = edge.id"
@@ -479,7 +479,7 @@ const inputClass =
               v-if="pendingPath"
               :d="pendingPath"
               fill="none"
-              stroke="#1f93ff"
+              stroke="#f8770b"
               stroke-width="2"
               stroke-dasharray="6 4"
             />
