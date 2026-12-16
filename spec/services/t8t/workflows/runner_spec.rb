@@ -35,6 +35,50 @@ RSpec.describe T8t::Workflows::Runner do
     expect(run.steps.first.output['result']).to be(true)
   end
 
+  it 'runs the reception flow nodes' do
+    seller = create(:user, account: account, role: :agent)
+    other_seller = create(:user, account: account, role: :agent)
+    contact = create(:contact, account: account, custom_attributes: {})
+    pending_conversation = create(:conversation, account: account, contact: contact, status: 'pending')
+    flow = T8t::Workflow.create!(
+      account: account,
+      name: 'Recepción',
+      definition: {
+        'nodes' => [
+          { 'id' => 'trigger', 'type' => 'trigger.manual', 'config' => {} },
+          { 'id' => 'label', 'type' => 'action.label_by_keywords',
+            'config' => { 'text' => 'Quiero una bicicleta',
+                          'rules' => [{ 'label' => 'bici', 'keywords' => ['bicicleta'] }].to_json } },
+          { 'id' => 'hours', 'type' => 'action.business_hours',
+            'config' => { 'schedule' => { 'days' => (0..6).to_a,
+                                          'ranges' => [{ 'start' => '00:00', 'end' => '23:59' }] }.to_json } },
+          { 'id' => 'assign', 'type' => 'action.assign_next_user',
+            'config' => { 'sellers' => [{ 'id' => seller.id, 'presentation' => 'Hola, soy asesor.' },
+                                        { 'id' => other_seller.id, 'presentation' => 'Hola, soy otra asesora.' }].to_json } },
+          { 'id' => 'resolve', 'type' => 'action.change_status', 'config' => { 'status' => 'resolved' } },
+          { 'id' => 'end', 'type' => 'action.end', 'config' => {} }
+        ],
+        'edges' => [
+          { 'id' => 'e1', 'source' => 'trigger', 'sourceHandle' => 'default', 'target' => 'label' },
+          { 'id' => 'e2', 'source' => 'label', 'sourceHandle' => 'default', 'target' => 'hours' },
+          { 'id' => 'e3', 'source' => 'hours', 'sourceHandle' => 'true', 'target' => 'assign' },
+          { 'id' => 'e4', 'source' => 'assign', 'sourceHandle' => 'default', 'target' => 'resolve' },
+          { 'id' => 'e5', 'source' => 'resolve', 'sourceHandle' => 'default', 'target' => 'end' }
+        ]
+      }
+    )
+    run = flow.runs.create!(account: account, status: 'pending', trigger_type: 'manual',
+                            trigger_payload: { '__manual' => true, 'conversation_id' => pending_conversation.id,
+                                               'message_id' => nil })
+
+    described_class.new(run).perform
+
+    expect(run.reload.status).to eq('completed')
+    expect(pending_conversation.reload.label_list).to include('bici')
+    expect(pending_conversation.status).to eq('resolved')
+    expect(pending_conversation.assignee_id).to eq(seller.id)
+  end
+
   it 'dispatches matching triggers and enqueues a run' do
     workflow.update!(enabled: true, definition: workflow.definition.merge(
       'nodes' => [{ 'id' => 'trigger-1', 'type' => 'trigger.label_added', 'config' => { 'label' => 'seguimiento' } },

@@ -4,12 +4,19 @@ class SuperAdmin::AccountWorkflowsController < SuperAdmin::ApplicationController
 
   def index
     @workflows = @account.t8t_workflows.order(created_at: :desc)
+    @templates = T8t::Workflows::Templates.all
+  end
+
+  def show
+    redirect_to edit_super_admin_account_workflow_path(@account, @workflow)
   end
 
   def new
     @workflow = @account.t8t_workflows.new(name: 'Nuevo workflow', definition: default_definition)
     render :edit
   end
+
+  def edit; end
 
   def create
     @workflow = @account.t8t_workflows.new(workflow_params)
@@ -26,12 +33,6 @@ class SuperAdmin::AccountWorkflowsController < SuperAdmin::ApplicationController
     end
   end
 
-  def show
-    redirect_to edit_super_admin_account_workflow_path(@account, @workflow)
-  end
-
-  def edit; end
-
   def update
     if @workflow.update(workflow_params)
       respond_to do |format|
@@ -44,6 +45,19 @@ class SuperAdmin::AccountWorkflowsController < SuperAdmin::ApplicationController
         format.json { render json: { errors: @workflow.errors.full_messages }, status: :unprocessable_entity }
       end
     end
+  end
+
+  def install_template
+    template = T8t::Workflows::Templates.fetch(params.require(:template_key))
+    workflow = @account.t8t_workflows.create!(
+      name: template[:name],
+      description: template[:description],
+      enabled: false,
+      definition: template[:definition]
+    )
+    redirect_to edit_super_admin_account_workflow_path(@account, workflow), notice: t('t8t.admin.workflows.template_installed')
+  rescue KeyError
+    redirect_to super_admin_account_workflows_path(@account), alert: t('t8t.admin.workflows.unknown_template')
   end
 
   def destroy

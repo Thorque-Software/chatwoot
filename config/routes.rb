@@ -678,6 +678,7 @@ Rails.application.routes.draw do
       resource :push_diagnostics, only: [:show, :create] do
         post :destroy_subscriptions, on: :collection
       end
+      get 'workflows', to: 'workflows#index'
 
       # order of resources affect the order of sidebar navigation in super admin
       resources :accounts, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
@@ -685,6 +686,9 @@ Rails.application.routes.draw do
         post :reset_cache, on: :member
         resource :modules, only: [:show, :update], controller: 'account_modules'
         resources :workflows, controller: 'account_workflows' do
+          collection do
+            post :install_template
+          end
           member do
             patch :toggle
             post :test

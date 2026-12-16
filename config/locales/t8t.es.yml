@@ -141,10 +141,6 @@ es:
         name: Notificaciones de mensajes nuevos
         description: Muestra una notificación de escritorio cuando entra un mensaje
           nuevo.
-      reception_bot:
-        name: Bot de recepción
-        description: Bot nativo de recepción para conversaciones pendientes, localidades
-          y promociones.
       marketing_templates:
         name: Plantillas de Meta
         description: Crea plantillas de marketing para Meta y envíalas desde Thorque CRM.
@@ -435,8 +431,8 @@ es:
                 en Thorque CRM.
             started_conversations:
               what: 'Panel de conversaciones iniciadas y costo aproximado de Meta.
-                Cuenta las conversaciones creadas en el período (iniciadas por el
-                cliente, por el negocio o por una plantilla de Marketing) y estima
+                Cuenta las conversaciones iniciadas por el cliente o por una plantilla
+                de Marketing (no las iniciadas manualmente por el negocio) y estima
                 el costo de los mensajes salientes entregados con las tarifas de
                 Meta vigentes desde el 1 de octubre de 2026: Argentina, marketing
                 USD 0,0618 por mensaje entregado; utilidad, autenticación y servicio
@@ -503,6 +499,13 @@ es:
               los nombres de campaña, conjunto y anuncio.
       workflows:
         title: Workflows
+        nav: Flujos T8t
+        global_hint: 'Bots y automatizaciones de cada cuenta. Cada flujo se prende o apaga por separado y guarda sus ejecuciones.'
+        manage: Administrar flujos
+        templates_title: Instalar un flujo
+        templates_hint: 'Creá una copia editable del flujo en esta cuenta. Después lo prendés, apagás o editás desde Workflows.'
+        template_installed: Flujo instalado. Ya podés editarlo y activarlo.
+        unknown_template: La plantilla de flujo no existe
         new: Nuevo workflow
         edit: Editar
         runs: Ejecuciones

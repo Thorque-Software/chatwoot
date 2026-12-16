@@ -1,22 +1,19 @@
 require 'rails_helper'
 
-RSpec.describe T8t::Reception::PromotionCatalog do
+RSpec.describe T8t::Workflows::Promotions::Catalog do
   let(:account) { create(:account) }
   let(:inbox) { create(:inbox, account: account) }
   let(:contact) { create(:contact, account: account) }
   let(:conversation) { create(:conversation, account: account, inbox: inbox, contact: contact) }
   let(:endpoint) { 'https://disden.example/wp-json/wp/v2/promociones' }
   let(:config) do
-    record = T8t::AccountConfig.for(account)
-    record.update_module(:reception_bot, promotions: {
-                           enabled: true,
-                           endpoint: endpoint,
-                           general_url: 'https://disden.example/promociones-disden',
-                           max_results: 3,
-                           timeout_seconds: 2
-                         })
-    record.save!
-    T8t::Reception::Config.new(conversation)
+    T8t::Workflows::Promotions::Config.new(
+      'enabled' => true,
+      'endpoint' => endpoint,
+      'general_url' => 'https://disden.example/promociones-disden',
+      'max_results' => 3,
+      'timeout_seconds' => 2
+    )
   end
 
   it 'queries published promotions only and filters drafts defensively' do

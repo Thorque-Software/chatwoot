@@ -28,29 +28,10 @@
       'max_per_day' => 400,
       'footer_html' => '<p>Razón social y dirección</p>'
     },
-    'reception_bot' => {
-      'inbox_ids' => [1],
-      'debounce_seconds' => 8,
-      'locality_timeout_minutes' => 30,
-      'schedule' => {
-        'days' => [1, 2, 3, 4, 5, 6],
-        'ranges' => [{ 'start' => '08:30', 'end' => '12:00' }, { 'start' => '16:30', 'end' => '20:30' }]
-      },
-      'sellers' => [
-        { 'id' => 4, 'presentation' => 'Hola, soy Julieta. ¿En qué te ayudo?' },
-        { 'id' => 5, 'presentation' => 'Hola, soy Marcos. ¿En qué te ayudo?' }
-      ],
-      'rubros' => [
-        { 'label' => 'bici', 'keywords' => ['bicicleta', 'bici', 'mtb'] },
-        { 'label' => 'aparatosgim', 'keywords' => ['gimnasio', 'gym', 'spinning', 'bicicleta fija'] }
-      ],
-      'promotions' => {
-        'enabled' => true,
-        'endpoint' => 'https://disden.com.ar/wp-json/wp/v2/promociones',
-        'general_url' => 'https://disden.com.ar/promociones-disden',
-        'max_results' => 3,
-        'ai_model' => 'gpt-6.1-terra'
-      }
+    'started_conversations' => {
+      'inbox_ids' => [],
+      'currency' => 'USD',
+      'free_service_messages_per_month' => 1000
     }
   }
 %>

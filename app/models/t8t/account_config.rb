@@ -11,7 +11,7 @@ class T8t::AccountConfig < ApplicationRecord
   VERSION = 1
 
   MODULE_KEYS = %w[sales_panel follow_ups post_sale window_nudge ads_attribution email_marketing unread_tab
-                   new_message_notifications reception_bot marketing_templates started_conversations].freeze
+                   new_message_notifications marketing_templates started_conversations].freeze
 
   STAGES = %w[d1 d7 d30].freeze
 
@@ -95,38 +95,6 @@ class T8t::AccountConfig < ApplicationRecord
         'enabled' => false,
         'inbox_ids' => [],
         'show_preview' => true
-      },
-      'reception_bot' => {
-        'enabled' => false,
-        'inbox_ids' => [],
-        'debounce_seconds' => 8,
-        'locality_timeout_minutes' => 30,
-        'locality_attribute' => 'localidad',
-        'schedule' => {
-          'days' => [1, 2, 3, 4, 5, 6],
-          'ranges' => [{ 'start' => '08:30', 'end' => '12:00' },
-                       { 'start' => '16:30', 'end' => '20:30' }]
-        },
-        'messages' => {
-          'greeting' => '¡Hola! Gracias por escribirnos.',
-          'ask_locality' => '¿De qué localidad nos escribís?',
-          'outside_hours_handoff' => 'Te derivamos al sector especializado.',
-          'outside_hours_wait' => 'Un asesor va a retomar tu consulta cuando esté en el local.'
-        },
-        'promotions' => {
-          'enabled' => false,
-          'endpoint' => '',
-          'general_url' => '',
-          'max_results' => 3,
-          'timeout_seconds' => 8,
-          'ai_model' => '',
-          'messages' => {
-            'intro' => 'Estas son las promociones que encontré:',
-            'empty' => 'Podés ver todas las promociones vigentes acá:'
-          }
-        },
-        'sellers' => [],
-        'rubros' => []
       },
       'marketing_templates' => { 'enabled' => false },
       'started_conversations' => {

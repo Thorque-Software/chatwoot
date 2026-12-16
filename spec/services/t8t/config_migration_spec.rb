@@ -139,9 +139,7 @@ RSpec.describe T8t::ConfigMigration do
       expect(migrated['modules']['new_message_notifications']).to eq(
         'enabled' => false, 'inbox_ids' => [], 'show_preview' => true
       )
-      expect(migrated['modules']['reception_bot']).to include(
-        'enabled' => false, 'inbox_ids' => [], 'debounce_seconds' => 8, 'locality_timeout_minutes' => 30
-      )
+      expect(migrated['modules']).not_to have_key('reception_bot')
       expect(migrated['modules']['marketing_templates']).to eq('enabled' => false)
       expect(migrated['modules']['started_conversations']).to include(
         'enabled' => false, 'inbox_ids' => [], 'free_service_messages_per_month' => 1000

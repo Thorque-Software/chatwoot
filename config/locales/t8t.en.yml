@@ -137,10 +137,6 @@ en:
       new_message_notifications:
         name: New message notifications
         description: Shows a desktop notification when a new message arrives.
-      reception_bot:
-        name: Reception bot
-        description: Native reception bot for pending conversations, localities and
-          promotions.
       marketing_templates:
         name: Meta templates
         description: Create marketing templates for Meta and send them from Thorque CRM.
@@ -232,6 +228,13 @@ en:
         meta_ads_token_hint: The Meta token is configured in the Account section.
       workflows:
         title: Workflows
+        nav: T8t Flows
+        global_hint: 'Bots and automations per account. Each flow is enabled or paused separately and keeps its runs.'
+        manage: Manage flows
+        templates_title: Install a flow
+        templates_hint: 'Create an editable copy of the flow in this account. Then enable, pause or edit it from Workflows.'
+        template_installed: Flow installed. You can now edit and enable it.
+        unknown_template: Flow template not found
         new: New workflow
         edit: Edit
         runs: Runs

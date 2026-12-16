@@ -1,7 +1,7 @@
 # Usa el modelo configurado en Chatwoot (misma clave que Captain/OpenAI) para
 # entender si el cliente pide promociones y redactar la respuesta con los links
 # validados que vienen de WordPress.
-class T8t::Reception::PromotionAiService
+class T8t::Workflows::Promotions::AiService
   INTENT_PROMPT = <<~PROMPT.freeze
     Sos el asistente de recepción de un comercio. Analizá el mensaje del cliente y devolvé:
     - asks_promotions: true si pide promociones, ofertas, descuentos, promociones de un producto/marca o el link de ofertas; false si es un saludo, una localidad, una consulta general u otro tema.
@@ -23,7 +23,7 @@ class T8t::Reception::PromotionAiService
 
   def detect_promotion_request(text)
     content = with_chat do |chat|
-      chat.with_schema(T8t::Reception::PromotionIntentSchema)
+      chat.with_schema(T8t::Workflows::Promotions::IntentSchema)
           .with_instructions(INTENT_PROMPT)
           .ask("Mensaje del cliente:\n#{text}")
           .content
@@ -66,7 +66,7 @@ class T8t::Reception::PromotionAiService
   def with_chat
     key = api_key
     if key.blank?
-      Rails.logger.warn 'T8t reception promotions ai: missing OpenAI API key'
+      Rails.logger.warn 'T8t workflows promotions ai: missing OpenAI API key'
       return nil
     end
 
@@ -115,6 +115,6 @@ class T8t::Reception::PromotionAiService
   end
 
   def log_error(stage, error)
-    Rails.logger.warn "T8t reception promotions ai #{stage}: #{error.class} #{error.message}"
+    Rails.logger.warn "T8t workflows promotions ai #{stage}: #{error.class} #{error.message}"
   end
 end

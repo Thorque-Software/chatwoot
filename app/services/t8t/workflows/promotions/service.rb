@@ -1,13 +1,13 @@
 # Responde links de promociones publicadas cuando el cliente las pide. La IA
 # interpreta el mensaje y redacta la respuesta; los links siempre salen del
 # catálogo de WordPress filtrado por status=publish.
-class T8t::Reception::PromotionService
+class T8t::Workflows::Promotions::Service
   def initialize(conversation:, message:, config:, ai_service: nil, catalog: nil)
     @conversation = conversation
     @message = message
     @config = config
-    @ai = ai_service || T8t::Reception::PromotionAiService.new(conversation: conversation, config: config)
-    @catalog = catalog || T8t::Reception::PromotionCatalog.new(config)
+    @ai = ai_service || T8t::Workflows::Promotions::AiService.new(conversation: conversation, config: config)
+    @catalog = catalog || T8t::Workflows::Promotions::Catalog.new(config)
   end
 
   def reply
@@ -21,7 +21,7 @@ class T8t::Reception::PromotionService
 
     promotions_for(text, intent[:query].to_s.strip)
   rescue StandardError => e
-    Rails.logger.warn "T8t reception promotions: #{e.class} #{e.message}"
+    Rails.logger.warn "T8t workflows promotions: #{e.class} #{e.message}"
     nil
   end
 

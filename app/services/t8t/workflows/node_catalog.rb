@@ -10,7 +10,9 @@ class T8t::Workflows::NodeCatalog
           options: [{ value: 'incoming', label: 'Entrante' }, { value: 'outgoing', label: 'Saliente' },
                     { value: 'both', label: 'Ambas' }] },
         { key: 'only_pending', label: 'Solo conversaciones pendientes', type: 'boolean', default: false },
-        { key: 'ignore_private', label: 'Ignorar notas privadas', type: 'boolean', default: true }
+        { key: 'ignore_private', label: 'Ignorar notas privadas', type: 'boolean', default: true },
+        { key: 'inbox_ids', label: 'IDs de bandejas (separados por coma, vacío = todas)', type: 'text', default: '' },
+        { key: 'debounce_seconds', label: 'Esperar mensajes seguidos (segundos)', type: 'number', default: 0 }
       ]
     },
     'trigger.label_added' => {
@@ -113,6 +115,58 @@ class T8t::Workflows::NodeCatalog
       description: 'Asigna la conversación a un usuario de la cuenta.',
       outputs: ['default'],
       fields: [{ key: 'user_id', label: 'ID de usuario', type: 'number', default: '' }]
+    },
+    'action.assign_next_user' => {
+      category: 'action',
+      label: 'Asignar asesor por turno',
+      description: 'Abre la conversación y la asigna al siguiente asesor de la lista, guardando su presentación en vars.seller_presentation.',
+      outputs: ['default'],
+      fields: [{ key: 'sellers', label: 'Asesores (JSON)', type: 'json',
+                 default: '[{"id":1,"presentation":"Hola, soy un asesor."}]' }]
+    },
+    'action.change_status' => {
+      category: 'action',
+      label: 'Cambiar estado',
+      description: 'Cambia el estado de la conversación (abierta, pendiente, resuelta o pospuesta).',
+      outputs: ['default'],
+      fields: [{ key: 'status', label: 'Estado', type: 'select', default: 'open',
+                 options: [{ value: 'open', label: 'Abierta' }, { value: 'pending', label: 'Pendiente' },
+                           { value: 'resolved', label: 'Resuelta' }, { value: 'snoozed', label: 'Pospuesta' }] }]
+    },
+    'action.business_hours' => {
+      category: 'action',
+      label: 'Horario de atención',
+      description: 'Evalúa si la hora actual está dentro del horario configurado.',
+      outputs: %w[true false],
+      fields: [{ key: 'schedule', label: 'Horario (JSON)', type: 'json',
+                 default: '{"days":[1,2,3,4,5,6],"ranges":[{"start":"08:30","end":"12:00"},{"start":"16:30","end":"20:30"}]}' }]
+    },
+    'action.label_by_keywords' => {
+      category: 'action',
+      label: 'Etiquetar por palabras clave',
+      description: 'Agrega una etiqueta según las palabras clave del texto, sin pisar otras etiquetas.',
+      outputs: ['default'],
+      fields: [
+        { key: 'text', label: 'Texto', type: 'text', default: '{{message.content}}' },
+        { key: 'rules', label: 'Reglas (JSON)', type: 'json',
+          default: '[{"label":"rubro","keywords":["palabra"]}]' }
+      ]
+    },
+    'action.send_promotions' => {
+      category: 'action',
+      label: 'Responder promociones',
+      description: 'Detecta si el cliente pide promociones, busca publicadas en WordPress y responde con links permitidos.',
+      outputs: ['default'],
+      fields: [
+        { key: 'enabled', label: 'Activo', type: 'boolean', default: true },
+        { key: 'endpoint', label: 'Endpoint WordPress', type: 'text', default: '' },
+        { key: 'general_url', label: 'Link general de promociones', type: 'text', default: '' },
+        { key: 'max_results', label: 'Máximo de promociones', type: 'number', default: 3 },
+        { key: 'timeout_seconds', label: 'Timeout (segundos)', type: 'number', default: 8 },
+        { key: 'ai_model', label: 'Modelo IA (opcional)', type: 'text', default: '' },
+        { key: 'messages', label: 'Mensajes (JSON)', type: 'json',
+          default: '{"intro":"Estas son las promociones que encontré:","empty":"Podés ver todas las promociones vigentes acá:"}' }
+      ]
     },
     'action.update_contact_attribute' => {
       category: 'action',

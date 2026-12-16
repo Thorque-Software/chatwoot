@@ -9,11 +9,22 @@
 
   <div class="flex items-center gap-2">
     <%= link_to t('t8t.admin.workflows.new'), new_super_admin_account_workflow_path(@account), class: 'button' %>
+    <%= link_to t('t8t.admin.workflows.nav'), super_admin_workflows_path, class: 'button' %>
     <%= link_to t('t8t.admin.workflows.back'), super_admin_account_path(@account), class: 'button' %>
   </div>
 </header>
 
-<section class="main-content__body">
+<section class="main-content__body space-y-6">
+  <div class="rounded border border-n-weak bg-n-slate-1 p-4">
+    <h2 class="text-base font-medium text-n-slate-12"><%= t('t8t.admin.workflows.templates_title') %></h2>
+    <p class="mb-3 text-xs text-n-slate-11"><%= t('t8t.admin.workflows.templates_hint') %></p>
+    <div class="flex flex-wrap gap-2">
+      <% @templates.each do |key, template| %>
+        <%= button_to(template[:name], install_template_super_admin_account_workflows_path(@account, template_key: key), method: :post, class: 'button') %>
+      <% end %>
+    </div>
+  </div>
+
   <% if @workflows.empty? %>
     <p class="text-sm text-n-slate-11"><%= t('t8t.admin.workflows.empty') %></p>
   <% else %>

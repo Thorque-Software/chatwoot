@@ -1,11 +1,11 @@
 require 'rails_helper'
 
-RSpec.describe T8t::Reception::PromotionAiService do
+RSpec.describe T8t::Workflows::Promotions::AiService do
   let(:account) { create(:account) }
   let(:inbox) { create(:inbox, account: account) }
   let(:contact) { create(:contact, account: account) }
   let(:conversation) { create(:conversation, account: account, inbox: inbox, contact: contact) }
-  let(:config) { T8t::Reception::Config.new(conversation) }
+  let(:config) { T8t::Workflows::Promotions::Config.new('enabled' => true) }
   let(:chat) { instance_double(RubyLLM::Chat) }
   let(:context) { instance_double(RubyLLM::Context) }
   let(:response) { instance_double(RubyLLM::Message, content: { 'asks_promotions' => true, 'search_query' => 'composite' }) }
@@ -24,7 +24,7 @@ RSpec.describe T8t::Reception::PromotionAiService do
   end
 
   it 'loads the structured output schema' do
-    schema = T8t::Reception::PromotionIntentSchema.new.to_json_schema.to_s
+    schema = T8t::Workflows::Promotions::IntentSchema.new.to_json_schema.to_s
 
     expect(schema).to include('asks_promotions', 'search_query')
   end

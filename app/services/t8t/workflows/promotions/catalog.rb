@@ -6,7 +6,7 @@ require 'uri'
 # Consulta las promociones publicadas del CPT `promociones` de WordPress.
 # El endpoint público solo devuelve publicadas y además se pide status=publish
 # de forma explícita; nunca se envían borradores.
-class T8t::Reception::PromotionCatalog
+class T8t::Workflows::Promotions::Catalog
   FIELDS = 'id,title,link,status'.freeze
 
   def initialize(config)
@@ -23,7 +23,7 @@ class T8t::Reception::PromotionCatalog
 
     parse(response.body).filter_map { |item| normalize(item, endpoint) }.first(@config.promotion_max_results)
   rescue StandardError => e
-    Rails.logger.warn "T8t reception promotions catalog: #{e.class} #{e.message}"
+    Rails.logger.warn "T8t workflows promotions catalog: #{e.class} #{e.message}"
     []
   end
 
@@ -50,7 +50,7 @@ class T8t::Reception::PromotionCatalog
     http.read_timeout = @config.promotion_timeout
     request = Net::HTTP::Get.new(uri.request_uri)
     request['Accept'] = 'application/json'
-    request['User-Agent'] = 'Thorque CRM Reception Bot'
+    request['User-Agent'] = 'Thorque CRM T8t Workflows'
     http.request(request)
   end
 

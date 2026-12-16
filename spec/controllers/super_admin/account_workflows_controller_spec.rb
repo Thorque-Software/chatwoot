@@ -15,6 +15,26 @@ RSpec.describe 'Super Admin account workflows', type: :request do
     expect(response.body).to include('Recepción')
   end
 
+  it 'installs the reception template as an editable workflow' do
+    post "/super_admin/accounts/#{account.id}/workflows/install_template", params: { template_key: 'recepcion' }
+
+    workflow = account.t8t_workflows.find_by!(name: 'Bot de recepción')
+    expect(response).to redirect_to(edit_super_admin_account_workflow_path(account, workflow))
+    expect(workflow).not_to be_enabled
+    expect(workflow.nodes.map { |node| node['type'] }).to include(
+      'trigger.message_created', 'action.send_promotions', 'action.business_hours', 'action.assign_next_user'
+    )
+  end
+
+  it 'lists accounts and workflows in the global super admin flows section' do
+    workflow = account.t8t_workflows.create!(name: 'Recepción', definition: { nodes: [], edges: [] })
+
+    get '/super_admin/workflows'
+
+    expect(response).to have_http_status(:success)
+    expect(response.body).to include(account.name, workflow.name)
+  end
+
   it 'creates and updates a workflow through JSON' do
     post "/super_admin/accounts/#{account.id}/workflows", as: :json, params: {
       name: 'Nuevo',

@@ -1,4 +1,4 @@
-class T8t::Reception::PromotionIntentSchema < RubyLLM::Schema
+class T8t::Workflows::Promotions::IntentSchema < RubyLLM::Schema
   boolean :asks_promotions,
           description: 'true si el cliente pide promociones, ofertas, descuentos o links de ofertas; false en cualquier otro caso'
   string :search_query,

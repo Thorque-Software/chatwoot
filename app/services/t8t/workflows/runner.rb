@@ -13,7 +13,12 @@ class T8t::Workflows::Runner
     run.update!(status: 'running', started_at: run.started_at || Time.current)
     @context = build_context(run.trigger_payload || {})
     run.update!(context: @context)
-    execute_from(start_node_id)
+    node_id = start_node_id
+    if node_id == :skip
+      run.finish!('cancelled')
+      return
+    end
+    execute_from(node_id)
   rescue StandardError => e
     Rails.logger.error("T8t workflow run #{run.id} failed: #{e.class} #{e.message}")
     fail_run(e)
@@ -35,7 +40,24 @@ class T8t::Workflows::Runner
     run.update!(trigger_type: run.trigger_type.presence || event_type_for(trigger, payload))
     @context['trigger'] = { 'type' => trigger['type'], 'node_id' => trigger['id'], 'config' => trigger['config'] }
     run.update!(context: @context)
+    return :skip if outdated_latest_message?(trigger)
+
     next_node_id(trigger['id'], 'default')
+  end
+
+  def outdated_latest_message?(trigger)
+    return false unless trigger['type'].to_s == 'trigger.message_created'
+    return false unless trigger.dig('config', 'debounce_seconds').to_f.positive?
+
+    payload = (run.trigger_payload || {}).deep_stringify_keys
+    message_id = payload['message_id'] || payload.dig('message', 'id')
+    conversation_id = payload['conversation_id'] || payload.dig('conversation', 'id')
+    return false if message_id.blank? || conversation_id.blank?
+
+    latest = Redis::Alfred.get(T8t::Workflows::Keys.latest_message(workflow, conversation_id))
+    latest.present? && latest.to_s != message_id.to_s
+  rescue StandardError
+    false
   end
 
   def matching_trigger(payload)
@@ -88,6 +110,11 @@ class T8t::Workflows::Runner
     when 'action.add_label' then [add_label(node), 'default']
     when 'action.remove_label' then [remove_label(node), 'default']
     when 'action.assign_user' then [assign_user(node), 'default']
+    when 'action.assign_next_user' then [assign_next_user(node), 'default']
+    when 'action.change_status' then [change_status(node), 'default']
+    when 'action.business_hours' then execute_business_hours(node)
+    when 'action.label_by_keywords' then [label_by_keywords(node), 'default']
+    when 'action.send_promotions' then [send_promotions(node), 'default']
     when 'action.update_contact_attribute' then [update_contact_attribute(node), 'default']
     when 'action.update_conversation_attribute' then [update_conversation_attribute(node), 'default']
     when 'action.http_request' then [http_request(node), 'default']
@@ -104,8 +131,8 @@ class T8t::Workflows::Runner
     expected = interpolator.render(config['value'])
     actual = interpolator.lookup(field)
     result = compare(actual, config['operator'].presence || 'eq', expected)
-    [ { 'field' => field, 'actual' => actual, 'expected' => expected, 'result' => result },
-      result ? 'true' : 'false' ]
+    [{ 'field' => field, 'actual' => actual, 'expected' => expected, 'result' => result },
+     result ? 'true' : 'false']
   end
 
   def compare(actual, operator, expected)
@@ -136,8 +163,8 @@ class T8t::Workflows::Runner
 
     private_message = ActiveModel::Type::Boolean.new.cast((node['config'] || {})['private']) == true
     message = Messages::MessageBuilder.new(nil, conversation, content: text, message_type: 'outgoing',
-                                                                      private: private_message,
-                                                                      content_attributes: workflow_attributes(node)).perform
+                                                              private: private_message,
+                                                              content_attributes: workflow_attributes(node)).perform
     { 'message_id' => message.id }
   end
 
@@ -149,8 +176,8 @@ class T8t::Workflows::Runner
     params = template_params.deep_stringify_keys.merge('template_params' => template_params)
     content = interpolator.render(config['content']).to_s.presence || "Plantilla #{template_params['name']}"
     message = Messages::MessageBuilder.new(nil, conversation, content: content, message_type: 'outgoing', private: false,
-                                                                      template_params: template_params,
-                                                                      content_attributes: workflow_attributes(node)).perform
+                                                              template_params: template_params,
+                                                              content_attributes: workflow_attributes(node)).perform
     params.merge('message_id' => message.id)
   end
 
@@ -178,6 +205,78 @@ class T8t::Workflows::Runner
     assigned = Conversations::AssignmentService.new(conversation: conversation, assignee_id: user_id).perform
     refresh_conversation!(conversation)
     { 'assignee_id' => conversation.assignee_id, 'assigned' => assigned&.id }
+  end
+
+  def assign_next_user(node)
+    conversation = current_conversation!
+    sellers = available_sellers(node)
+    seller = next_seller(node, sellers)
+    conversation.bot_handoff!
+    Conversations::AssignmentService.new(conversation: conversation, assignee_id: seller['id'].to_i).perform
+    refresh_conversation!(conversation)
+    presentation = seller['presentation'].to_s
+    save_variable('seller_id', seller['id'].to_i)
+    save_variable('seller_presentation', presentation)
+    { 'assignee_id' => conversation.assignee_id, 'presentation' => presentation }
+  end
+
+  def available_sellers(node)
+    sellers = parse_json_array((node['config'] || {})['sellers']).select { |seller| seller['id'].present? }
+    sellers = sellers.select { |seller| account.users.exists?(id: seller['id'].to_i) }
+    raise 'No hay asesores configurados para asignar' if sellers.empty?
+
+    sellers
+  end
+
+  def next_seller(node, sellers)
+    index = (Redis::Alfred.incr(T8t::Workflows::Keys.round_robin(workflow, node['id'])) - 1) % sellers.size
+    sellers[index]
+  rescue StandardError
+    sellers.first
+  end
+
+  def change_status(node)
+    conversation = current_conversation!
+    status = (node['config'] || {})['status'].to_s
+    raise 'Estado inválido' unless %w[open pending resolved snoozed].include?(status)
+
+    conversation.update!(status: status)
+    refresh_conversation!(conversation)
+    { 'status' => conversation.status }
+  end
+
+  def execute_business_hours(node)
+    schedule = parse_json_object((node['config'] || {})['schedule']) || {}
+    timezone = ActiveSupport::TimeZone[T8t::Setting.for(account).timezone] || ActiveSupport::TimeZone['UTC']
+    result = T8t::Workflows::BusinessHours.new(schedule, timezone: timezone).open?
+    [{ 'open' => result }, result ? 'true' : 'false']
+  end
+
+  def label_by_keywords(node)
+    conversation = current_conversation!
+    config = node['config'] || {}
+    text = interpolator.render(config['text']).to_s
+    rules = parse_json_array(config['rules'])
+    label = T8t::Workflows::KeywordLabelService.new(conversation: conversation, text: text, rules: rules).perform
+    refresh_conversation!(conversation) if label.present?
+    { 'label' => label, 'labels' => conversation.label_list }
+  end
+
+  def send_promotions(node)
+    conversation = current_conversation!
+    message_id = @context.dig('message', 'id') || @context['message_id']
+    message = account.messages.find_by(id: message_id)
+    return { 'reply' => nil } unless message
+
+    raw = (node['config'] || {}).deep_dup
+    raw['messages'] = parse_json_object(raw['messages']) if raw['messages'].is_a?(String)
+    settings = T8t::Workflows::Promotions::Config.new(raw)
+    reply = T8t::Workflows::Promotions::Service.new(conversation: conversation, message: message, config: settings).reply
+    return { 'reply' => nil } if reply.blank?
+
+    sent = Messages::MessageBuilder.new(nil, conversation, content: reply, message_type: 'outgoing', private: false,
+                                                           content_attributes: workflow_attributes(node)).perform
+    { 'message_id' => sent.id, 'reply' => reply }
   end
 
   def update_contact_attribute(node)
@@ -218,7 +317,7 @@ class T8t::Workflows::Runner
     body = build_http_body(config['body'], request)
     request.body = body if body.present?
     response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https',
-                                                              open_timeout: 10, read_timeout: 20) do |http|
+                                                       open_timeout: 10, read_timeout: 20) do |http|
       http.request(request)
     end
     parsed = parse_json_value(response.body)
@@ -352,6 +451,17 @@ class T8t::Workflows::Runner
     parsed.is_a?(Hash) ? parsed.deep_stringify_keys : nil
   rescue JSON::ParserError
     nil
+  end
+
+  def parse_json_array(value)
+    parsed = value.is_a?(Array) ? value : JSON.parse(value.to_s)
+    if parsed.is_a?(Array)
+      parsed.map { |item| item.respond_to?(:deep_stringify_keys) ? item.deep_stringify_keys : item }
+    else
+      []
+    end
+  rescue JSON::ParserError, TypeError
+    []
   end
 
   def parse_json_value(value)

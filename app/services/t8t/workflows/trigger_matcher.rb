@@ -10,6 +10,7 @@ class T8t::Workflows::TriggerMatcher
     @payload = (payload || {}).deep_stringify_keys
   end
 
+  # rubocop:disable Metrics/CyclomaticComplexity
   def matches?
     case @node['type'].to_s
     when 'trigger.message_created' then message_created?
@@ -22,9 +23,11 @@ class T8t::Workflows::TriggerMatcher
     else false
     end
   end
+  # rubocop:enable Metrics/CyclomaticComplexity
 
   private
 
+  # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
   def message_created?
     return false unless @event_type == 'message_created'
 
@@ -34,8 +37,15 @@ class T8t::Workflows::TriggerMatcher
     return false if direction != 'both' && message['message_type'].to_s != direction
     return false if truthy?(@config['only_pending']) && conversation['status'].to_s != 'pending'
     return false if truthy?(@config.fetch('ignore_private', true)) && message['private'] == true
+    return false unless inbox_selected?(conversation)
 
     true
+  end
+  # rubocop:enable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+
+  def inbox_selected?(conversation)
+    ids = @config['inbox_ids'].to_s.split(',').filter_map { |id| id.strip.to_i if id.strip.match?(/\A\d+\z/) }
+    ids.empty? || ids.include?(conversation['inbox_id'].to_i)
   end
 
   def label_event?(event_type)

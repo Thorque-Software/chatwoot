@@ -1,0 +1,46 @@
+<% content_for(:title) do %>
+  <%= t('t8t.admin.workflows.nav') %>
+<% end %>
+
+<header class="main-content__header" role="banner">
+  <h1 class="main-content__page-title"><%= t('t8t.admin.workflows.nav') %></h1>
+</header>
+
+<section class="main-content__body space-y-6">
+  <p class="text-sm text-n-slate-11"><%= t('t8t.admin.workflows.global_hint') %></p>
+
+  <% @accounts.each do |account| %>
+    <div class="rounded border border-n-weak bg-n-slate-1 p-4">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-base font-medium text-n-slate-12"><%= account.name %></h2>
+        <%= link_to t('t8t.admin.workflows.manage'), super_admin_account_workflows_path(account), class: 'button' %>
+      </div>
+
+      <% workflows = account.t8t_workflows.order(created_at: :desc) %>
+      <% if workflows.empty? %>
+        <p class="text-xs text-n-slate-11"><%= t('t8t.admin.workflows.empty') %></p>
+      <% else %>
+        <div class="space-y-2">
+          <% workflows.each do |workflow| %>
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded border border-n-weak bg-n-background p-3">
+              <div>
+                <p class="text-sm font-medium text-n-slate-12"><%= workflow.name %></p>
+                <p class="text-xs text-n-slate-11">
+                  v<%= workflow.version %> ·
+                  <%= workflow.enabled? ? t('t8t.admin.workflows.enabled') : t('t8t.admin.workflows.disabled') %> ·
+                  <%= t('t8t.admin.workflows.nodes_count', count: workflow.nodes.size) %>
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <%= link_to t('t8t.admin.workflows.edit'), edit_super_admin_account_workflow_path(account, workflow), class: 'button' %>
+                <%= link_to t('t8t.admin.workflows.runs'), super_admin_account_workflow_runs_path(account, workflow), class: 'button' %>
+                <%= button_to(workflow.enabled? ? t('t8t.admin.workflows.disable') : t('t8t.admin.workflows.enable'),
+                              toggle_super_admin_account_workflow_path(account, workflow), method: :patch, class: 'button') %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</section>

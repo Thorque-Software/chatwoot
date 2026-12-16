@@ -22,7 +22,6 @@ class AsyncDispatcher < BaseDispatcher
       WebhookListener.instance,
       T8t::AssignmentListener.instance, # T8T: asignaciones para el panel de vendedores
       T8t::PostSaleDeliveryListener.instance, # T8T: entrega real de postventa
-      T8t::Reception::MessageListener.instance, # T8T: bot nativo de recepción
       T8t::WorkflowListener.instance # T8T: workflows nativos
     ]
   end

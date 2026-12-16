@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe T8t::Reception::PromotionService do
+RSpec.describe T8t::Workflows::Promotions::Service do
   subject(:service) do
     described_class.new(conversation: conversation, message: message, config: config, ai_service: ai, catalog: catalog)
   end
@@ -10,18 +10,15 @@ RSpec.describe T8t::Reception::PromotionService do
   let(:contact) { create(:contact, account: account) }
   let(:conversation) { create(:conversation, account: account, inbox: inbox, contact: contact) }
   let(:message) { build_stubbed(:message, content: '¿Tenés promos de composite?') }
-  let(:ai) { instance_double(T8t::Reception::PromotionAiService) }
-  let(:catalog) { instance_double(T8t::Reception::PromotionCatalog) }
+  let(:ai) { instance_double(T8t::Workflows::Promotions::AiService) }
+  let(:catalog) { instance_double(T8t::Workflows::Promotions::Catalog) }
   let(:config) do
-    record = T8t::AccountConfig.for(account)
-    record.update_module(:reception_bot, promotions: {
-                           enabled: true,
-                           endpoint: 'https://disden.example/wp-json/wp/v2/promociones',
-                           general_url: 'https://disden.example/promociones-disden',
-                           max_results: 3
-                         })
-    record.save!
-    T8t::Reception::Config.new(conversation)
+    T8t::Workflows::Promotions::Config.new(
+      'enabled' => true,
+      'endpoint' => 'https://disden.example/wp-json/wp/v2/promociones',
+      'general_url' => 'https://disden.example/promociones-disden',
+      'max_results' => 3
+    )
   end
   let(:promotions) do
     [
@@ -36,10 +33,7 @@ RSpec.describe T8t::Reception::PromotionService do
   end
 
   it 'does nothing when promotions are disabled' do
-    record = T8t::AccountConfig.for(account)
-    record.update_module(:reception_bot, promotions: { enabled: false })
-    record.save!
-    disabled_config = T8t::Reception::Config.new(conversation)
+    disabled_config = T8t::Workflows::Promotions::Config.new('enabled' => false)
 
     service = described_class.new(
       conversation: conversation, message: message, config: disabled_config, ai_service: ai, catalog: catalog

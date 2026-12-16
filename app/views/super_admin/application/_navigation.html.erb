@@ -32,8 +32,10 @@ as defined by the routes in the `admin/` namespace
 
     <ul class="my-4">
       <%= render partial: "nav_item", locals: { icon: 'icon-grid-line', url: super_admin_root_url, label: 'Dashboard' } %>
+      <%= render partial: "nav_item", locals: { icon: 'icon-robot-line', url: super_admin_workflows_url, label: t('t8t.admin.workflows.nav') } %>
+      <% hidden_resources = ["account_users", "account_modules", "account_workflows", "workflow_runs", "workflows", "access_tokens", "installation_configs", "dashboard", "devise/sessions", "app_configs", "instance_statuses", "settings", "push_diagnostics"] %>
       <% Administrate::Namespace.new(namespace).resources.each do |resource| %>
-        <% next if ["account_users", "account_modules", "account_workflows", "workflow_runs", "workflows", "access_tokens", "installation_configs", "dashboard", "devise/sessions", "app_configs", "instance_statuses", "settings", "push_diagnostics"].include?  resource.resource %>
+        <% next if hidden_resources.include?(resource.resource.to_s) || hidden_resources.include?(resource.resource.to_s.split('/').last) %>
         <% next if resource.resource == "platform_banners" && !ChatwootApp.chatwoot_cloud? %>
         <%= render partial: "nav_item", locals: {
             icon: sidebar_icons[resource.resource.to_sym],

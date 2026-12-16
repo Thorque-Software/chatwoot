@@ -68,13 +68,6 @@ module T8t::Modules
       channels: %w[whatsapp instagram email],
       depends_on: []
     ),
-    'reception_bot' => Definition.new(
-      key: 'reception_bot',
-      name_key: 't8t.modules.reception_bot.name',
-      description_key: 't8t.modules.reception_bot.description',
-      channels: %w[whatsapp],
-      depends_on: []
-    ),
     'marketing_templates' => Definition.new(
       key: 'marketing_templates',
       name_key: 't8t.modules.marketing_templates.name',

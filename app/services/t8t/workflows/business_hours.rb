@@ -1,10 +1,11 @@
-class T8t::Reception::BusinessHours
-  def initialize(config)
-    @config = config
+class T8t::Workflows::BusinessHours
+  def initialize(schedule, timezone:)
+    @schedule = schedule.is_a?(Hash) ? schedule.deep_stringify_keys : {}
+    @timezone = timezone
   end
 
   def open?(now = Time.current)
-    local = now.in_time_zone(@config.timezone)
+    local = now.in_time_zone(@timezone)
     return false unless days.include?(local.wday)
 
     minutes = (local.hour * 60) + local.min
@@ -14,12 +15,12 @@ class T8t::Reception::BusinessHours
   private
 
   def days
-    days = Array(@config.schedule['days']).map(&:to_i)
+    days = Array(@schedule['days']).map(&:to_i)
     days.presence || [1, 2, 3, 4, 5, 6]
   end
 
   def ranges
-    ranges = Array(@config.schedule['ranges']).select { |range| range.is_a?(Hash) }
+    ranges = Array(@schedule['ranges']).select { |range| range.is_a?(Hash) }
     ranges.presence || [{ 'start' => '08:30', 'end' => '12:00' }, { 'start' => '16:30', 'end' => '20:30' }]
   end
 

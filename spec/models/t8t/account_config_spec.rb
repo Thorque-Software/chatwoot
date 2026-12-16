@@ -51,18 +51,6 @@ RSpec.describe T8t::AccountConfig do
       )
     end
 
-    it 'returns the reception bot defaults' do
-      expect(config.module_config(:reception_bot)).to include(
-        'enabled' => false,
-        'inbox_ids' => [],
-        'debounce_seconds' => 8,
-        'locality_timeout_minutes' => 30,
-        'locality_attribute' => 'localidad',
-        'promotions' => include('enabled' => false, 'endpoint' => '', 'max_results' => 3),
-        'rubros' => []
-      )
-    end
-
     it 'returns the marketing templates defaults' do
       expect(config.module_config(:marketing_templates)).to eq('enabled' => false)
     end
