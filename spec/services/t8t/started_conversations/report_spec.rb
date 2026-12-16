@@ -90,6 +90,29 @@ RSpec.describe T8t::StartedConversations::Report do
     )
   end
 
+  it 'counts only conversations initiated by the client or by a marketing template' do
+    client_started = create_conversation(created_at: zone.parse('2026-12-05 10:00'), contact: create(:contact, account: account))
+    create_message(client_started, type: :incoming, status: :sent, created_at: zone.parse('2026-12-05 10:00'))
+
+    marketing_started = create_conversation(created_at: zone.parse('2026-12-06 11:00'), contact: create(:contact, account: account))
+    marketing = { name: 'promo', category: 'MARKETING', language: 'es_AR', processed_params: {} }
+    create_message(marketing_started, type: :outgoing, status: :delivered,
+                                      created_at: zone.parse('2026-12-06 11:00'), template_params: marketing)
+
+    manual_started = create_conversation(created_at: zone.parse('2026-12-07 12:00'), contact: create(:contact, account: account))
+    create_message(manual_started, type: :outgoing, status: :delivered, created_at: zone.parse('2026-12-07 12:00'))
+
+    report = build_report
+
+    expect(report[:totals]).to include(
+      conversations: 2,
+      client_initiated: 1,
+      business_initiated: 2,
+      marketing_started: 1
+    )
+    expect(report[:by_inbox].sole).to include(conversations: 2, client_initiated: 1, marketing_started: 1)
+  end
+
   it 'applies the monthly free service tier per number and month, including messages before a partial range' do
     conversation = create_conversation(created_at: zone.parse('2026-12-01 09:00'), contact: create(:contact, account: account))
     create_message(conversation, type: :incoming, status: :sent, created_at: zone.parse('2026-12-01 09:00'))

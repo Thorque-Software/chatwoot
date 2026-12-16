@@ -37,15 +37,16 @@ class T8t::StartedConversations::Report
 
   def conversation_stats(inboxes)
     result = inboxes.to_h do |inbox|
-      [inbox.id, { conversations: 0, client_initiated: 0, marketing_started: 0 }]
+      [inbox.id, { all_conversations: 0, client_initiated: 0, marketing_started: 0 }]
     end
     scope = Conversation.where(account_id: @account.id, inbox_id: inboxes.map(&:id), created_at: filters.time_range)
     scope.group(:inbox_id).count.each do |inbox_id, count|
-      result[inbox_id][:conversations] = count if result.key?(inbox_id)
+      result[inbox_id][:all_conversations] = count if result.key?(inbox_id)
     end
     first_message_rows(scope).each do |_, inbox_id, message_type, attributes|
       apply_first_message(result[inbox_id], message_type, attributes)
     end
+    result.each_value { |row| row[:conversations] = row[:client_initiated] + row[:marketing_started] }
     result
   end
 
@@ -83,7 +84,7 @@ class T8t::StartedConversations::Report
   end
 
   def inbox_row(inbox, started, usage)
-    stats = started.fetch(inbox.id, { conversations: 0, client_initiated: 0, marketing_started: 0 })
+    stats = started.fetch(inbox.id, { all_conversations: 0, conversations: 0, client_initiated: 0, marketing_started: 0 })
     messages = usage.fetch(inbox.id, EMPTY_MESSAGES)
     {
       id: inbox.id,
@@ -91,7 +92,7 @@ class T8t::StartedConversations::Report
       phone_number: inbox.channel.try(:phone_number),
       conversations: stats[:conversations],
       client_initiated: stats[:client_initiated],
-      business_initiated: stats[:conversations] - stats[:client_initiated],
+      business_initiated: stats[:all_conversations] - stats[:client_initiated],
       marketing_started: stats[:marketing_started],
       messages: messages,
       billable_messages: billable_messages(messages),
@@ -111,7 +112,7 @@ class T8t::StartedConversations::Report
     {
       conversations: conversations,
       client_initiated: client_initiated,
-      business_initiated: conversations - client_initiated,
+      business_initiated: rows.sum { |row| row[:business_initiated] },
       marketing_started: rows.sum { |row| row[:marketing_started] },
       messages: messages,
       billable_messages: billable_messages(messages),
