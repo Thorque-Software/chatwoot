@@ -16,6 +16,7 @@ RSpec.describe 'Super Admin account workflows', type: :request do
   end
 
   it 'installs the reception template as an editable workflow' do
+    agent = create(:user, account: account, role: :agent, name: 'Julieta Pérez')
     post "/super_admin/accounts/#{account.id}/workflows/install_template", params: { template_key: 'recepcion' }
 
     workflow = account.t8t_workflows.find_by!(name: 'Bot de recepción')
@@ -23,6 +24,10 @@ RSpec.describe 'Super Admin account workflows', type: :request do
     expect(workflow).not_to be_enabled
     expect(workflow.nodes.map { |node| node['type'] }).to include(
       'trigger.message_created', 'action.send_promotions', 'action.business_hours', 'action.assign_next_user'
+    )
+    assign_node = workflow.nodes.find { |node| node['type'] == 'action.assign_next_user' }
+    expect(JSON.parse(assign_node.dig('config', 'sellers')).first).to include(
+      'id' => agent.id, 'presentation' => 'Hola, soy Julieta. ¿En qué te ayudo?'
     )
   end
 

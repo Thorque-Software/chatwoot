@@ -11,10 +11,7 @@ class T8t::Workflows::Templates
     { 'id' => 1, 'presentation' => 'Hola, soy un asesor. ¿En qué puedo ayudarte?' }
   ].freeze
 
-  DEFAULT_RUBROS = [
-    { 'label' => 'bici', 'keywords' => %w[bicicleta bici mtb] },
-    { 'label' => 'aparatosgim', 'keywords' => ['gimnasio', 'gym', 'spinning', 'bicicleta fija'] }
-  ].freeze
+  DEFAULT_RUBROS = [].freeze
 
   def self.all
     {
@@ -28,8 +25,15 @@ class T8t::Workflows::Templates
     }
   end
 
-  def self.fetch(key)
-    all.fetch(key.to_s) { raise KeyError, "unknown workflow template #{key}" }
+  def self.fetch(key, account: nil)
+    template = all.fetch(key.to_s) { raise KeyError, "unknown workflow template #{key}" }
+    return template unless key.to_s == 'recepcion' && account
+
+    template.merge(definition: new(account: account).reception_definition)
+  end
+
+  def initialize(account: nil)
+    @account = account
   end
 
   # rubocop:disable Metrics/MethodLength, Metrics/AbcSize
@@ -101,7 +105,7 @@ class T8t::Workflows::Templates
              'value' => 'pending'
            }),
       node('assign', 'action.assign_next_user', 'Asignar asesor por turno', 1980, 120, {
-             'sellers' => DEFAULT_SELLERS.to_json
+             'sellers' => sellers.to_json
            }),
       node('business-hours', 'action.business_hours', '¿Está en horario?', 2300, 120, {
              'schedule' => DEFAULT_SCHEDULE.to_json
@@ -158,6 +162,18 @@ class T8t::Workflows::Templates
   # rubocop:enable Metrics/MethodLength, Metrics/AbcSize
 
   private
+
+  def sellers
+    return DEFAULT_SELLERS unless @account
+
+    users = @account.users.order(:id).limit(3).to_a
+    return DEFAULT_SELLERS if users.empty?
+
+    users.map do |user|
+      first_name = user.name.to_s.split.first.presence || 'un asesor'
+      { 'id' => user.id, 'presentation' => "Hola, soy #{first_name}. ¿En qué te ayudo?" }
+    end
+  end
 
   # rubocop:disable Metrics/ParameterLists
   def node(id, type, name, pos_x, pos_y, config)

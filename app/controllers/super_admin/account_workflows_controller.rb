@@ -48,7 +48,7 @@ class SuperAdmin::AccountWorkflowsController < SuperAdmin::ApplicationController
   end
 
   def install_template
-    template = T8t::Workflows::Templates.fetch(params.require(:template_key))
+    template = T8t::Workflows::Templates.fetch(params.require(:template_key), account: @account)
     workflow = @account.t8t_workflows.create!(
       name: template[:name],
       description: template[:description],
