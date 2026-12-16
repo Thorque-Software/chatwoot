@@ -37,6 +37,8 @@ class UserDashboard < Administrate::BaseDashboard
     pubsub_token: Field::String,
     type: Field::Select.with_options(collection: [nil, 'SuperAdmin']),
     accounts: CountField,
+    account_names: UserAccountNamesField,
+    account_roles: UserAccountRolesField,
     access_token: Field::HasOne
   }.freeze
 
@@ -50,7 +52,8 @@ class UserDashboard < Administrate::BaseDashboard
     avatar_url
     name
     email
-    accounts
+    account_names
+    account_roles
     type
   ].freeze
 

@@ -17,6 +17,11 @@
 #To learn more, please read the Rails Internationalization guide
 #available at https://guides.rubyonrails.org/i18n.html.
 es:
+  helpers:
+    label:
+      user:
+        account_names: "Cuenta"
+        account_roles: "Rol"
   hello: 'Hola mundo'
   inbox:
     reauthorization:

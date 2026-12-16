@@ -53,6 +53,18 @@ RSpec.describe 'Super Admin Users API', type: :request do
         expect(response.body).to include('New user')
         expect(response.body).to include(CGI.escapeHTML(user.name))
         expect(header_texts).not_to include('MFA')
+        expect(header_texts).to include('Account', 'Role')
+      end
+
+      it 'shows the associated account and role of each user' do
+        account = create(:account, name: 'Disden')
+        create(:account_user, account: account, user: user, role: 'administrator')
+        sign_in(super_admin, scope: :super_admin)
+        get '/super_admin/users'
+
+        expect(response).to have_http_status(:success)
+        expect(response.body).to include('Disden')
+        expect(response.body).to include('Administrador')
       end
 
       it 'prefills confirmed_at on new user form' do

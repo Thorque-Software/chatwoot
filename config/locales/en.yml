@@ -30,6 +30,11 @@
 # available at https://guides.rubyonrails.org/i18n.html.
 
 en:
+  helpers:
+    label:
+      user:
+        account_names: "Account"
+        account_roles: "Role"
   hello: 'Hello world'
   inbox:
     reauthorization:
