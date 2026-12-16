@@ -2,53 +2,127 @@
   <%= t('t8t.admin.workflows.title') %> — <%= @account.name %>
 <% end %>
 
-<header class="main-content__header" role="banner">
-  <h1 class="main-content__page-title">
-    <%= t('t8t.admin.workflows.title') %> — <%= @account.name %>
-  </h1>
+<div class="min-h-full bg-slate-50/70">
+  <div class="mx-auto max-w-7xl px-6 py-8">
+    <nav class="mb-4 flex items-center gap-2 text-xs font-medium text-slate-500">
+      <%= link_to t('t8t.admin.workflows.nav'), super_admin_workflows_path, class: 'transition hover:text-amber-600' %>
+      <span class="text-slate-300">/</span>
+      <%= link_to t('t8t.admin.workflows.accounts'), super_admin_accounts_path, class: 'transition hover:text-amber-600' %>
+      <span class="text-slate-300">/</span>
+      <span class="truncate text-slate-700"><%= @account.name %></span>
+    </nav>
 
-  <div class="flex items-center gap-2">
-    <%= link_to t('t8t.admin.workflows.new'), new_super_admin_account_workflow_path(@account), class: 'button' %>
-    <%= link_to t('t8t.admin.workflows.nav'), super_admin_workflows_path, class: 'button' %>
-    <%= link_to t('t8t.admin.workflows.back'), super_admin_account_path(@account), class: 'button' %>
-  </div>
-</header>
+    <header class="flex flex-wrap items-start justify-between gap-4">
+      <div class="flex min-w-0 items-start gap-3">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-base font-semibold text-white">
+          <%= @account.name.first.upcase %>
+        </span>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400"><%= t('t8t.admin.workflows.title') %></p>
+          <h1 class="truncate text-2xl font-semibold tracking-tight text-slate-900"><%= @account.name %></h1>
+          <p class="mt-1 text-sm text-slate-500"><%= t('t8t.admin.workflows.templates_hint') %></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <%= link_to t('t8t.admin.workflows.back'), super_admin_account_path(@account),
+                    class: 'inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50' %>
+        <%= link_to new_super_admin_account_workflow_path(@account),
+                    class: 'inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-600' do %>
+          <span class="text-base leading-none">+</span>
+          <%= t('t8t.admin.workflows.new') %>
+        <% end %>
+      </div>
+    </header>
 
-<section class="main-content__body space-y-6">
-  <div class="rounded border border-n-weak bg-n-slate-1 p-4">
-    <h2 class="text-base font-medium text-n-slate-12"><%= t('t8t.admin.workflows.templates_title') %></h2>
-    <p class="mb-3 text-xs text-n-slate-11"><%= t('t8t.admin.workflows.templates_hint') %></p>
-    <div class="flex flex-wrap gap-2">
-      <% @templates.each do |key, template| %>
-        <%= button_to(template[:name], install_template_super_admin_account_workflows_path(@account, template_key: key), method: :post, class: 'button') %>
-      <% end %>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><%= t('t8t.admin.workflows.stats_flows') %></p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900"><%= @stats[:flows] %></p>
+      </div>
+      <div class="rounded-2xl border border-emerald-200/70 bg-white p-4 shadow-sm">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-600"><%= t('t8t.admin.workflows.stats_active') %></p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900"><%= @stats[:active] %></p>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500"><%= t('t8t.admin.workflows.stats_paused') %></p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900"><%= @stats[:paused] %></p>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><%= t('t8t.admin.workflows.stats_runs') %></p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900"><%= @stats[:runs] %></p>
+      </div>
     </div>
-  </div>
 
-  <% if @workflows.empty? %>
-    <p class="text-sm text-n-slate-11"><%= t('t8t.admin.workflows.empty') %></p>
-  <% else %>
-    <div class="space-y-3">
-      <% @workflows.each do |workflow| %>
-        <div class="flex items-center justify-between gap-4 rounded border border-n-weak bg-n-slate-1 p-4">
-          <div>
-            <h2 class="text-base font-medium text-n-slate-12"><%= workflow.name %></h2>
-            <p class="text-xs text-n-slate-11">
-              v<%= workflow.version %> ·
-              <%= workflow.enabled? ? t('t8t.admin.workflows.enabled') : t('t8t.admin.workflows.disabled') %> ·
-              <%= t('t8t.admin.workflows.nodes_count', count: workflow.nodes.size) %>
-            </p>
-          </div>
-          <div class="flex items-center gap-2">
-            <%= link_to t('t8t.admin.workflows.edit'), edit_super_admin_account_workflow_path(@account, workflow), class: 'button' %>
-            <%= link_to t('t8t.admin.workflows.runs'), super_admin_account_workflow_runs_path(@account, workflow), class: 'button' %>
-            <%= button_to(workflow.enabled? ? t('t8t.admin.workflows.disable') : t('t8t.admin.workflows.enable'),
-                          toggle_super_admin_account_workflow_path(@account, workflow), method: :patch, class: 'button') %>
-            <%= button_to t('t8t.admin.workflows.delete'), super_admin_account_workflow_path(@account, workflow),
-                          method: :delete, class: 'button', form: { onsubmit: "return confirm('#{j(t('t8t.admin.workflows.confirm_delete'))}')" } %>
+    <section class="mt-8">
+      <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900"><%= t('t8t.admin.workflows.flows_title') %></h2>
+          <p class="mt-0.5 text-xs text-slate-500"><%= t('t8t.admin.workflows.flows_hint') %></p>
+        </div>
+        <span class="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">
+          <%= t('t8t.admin.workflows.flows_count', count: @workflows.size) %>
+        </span>
+      </div>
+
+      <% if @workflows.empty? %>
+        <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 ring-1 ring-inset ring-amber-600/15">
+            <svg width="22" height="22"><use xlink:href="#icon-robot-line" /></svg>
+          </span>
+          <h3 class="mt-4 text-sm font-semibold text-slate-900"><%= t('t8t.admin.workflows.empty_title') %></h3>
+          <p class="mt-1 max-w-md text-xs leading-relaxed text-slate-500"><%= t('t8t.admin.workflows.empty') %></p>
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
+            <% @templates.each do |key, template| %>
+              <%= button_to template[:name],
+                            install_template_super_admin_account_workflows_path(@account, template_key: key),
+                            method: :post,
+                            class: 'reset-base inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-600',
+                            form_class: 'inline-flex !mt-0' %>
+            <% end %>
+            <%= link_to t('t8t.admin.workflows.new'),
+                        new_super_admin_account_workflow_path(@account),
+                        class: 'inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50' %>
           </div>
         </div>
+      <% else %>
+        <div class="space-y-2.5">
+          <% @workflows.each do |workflow| %>
+            <%= render 'super_admin/workflows/workflow_row', account: @account, workflow: workflow, show_delete: true %>
+          <% end %>
+        </div>
       <% end %>
-    </div>
-  <% end %>
-</section>
+    </section>
+
+    <section class="mt-8">
+      <div class="mb-3">
+        <h2 class="text-base font-semibold text-slate-900"><%= t('t8t.admin.workflows.templates_title') %></h2>
+        <p class="mt-0.5 text-xs text-slate-500"><%= t('t8t.admin.workflows.templates_hint') %></p>
+      </div>
+      <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <% @templates.each do |key, template| %>
+          <div class="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-amber-300 hover:shadow-md">
+            <div class="flex items-start gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-inset ring-amber-600/15">
+                <svg width="18" height="18"><use xlink:href="#icon-robot-line" /></svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="text-sm font-semibold text-slate-900"><%= template[:name] %></h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-500"><%= template[:description] %></p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <span class="text-[11px] font-medium text-slate-400"><%= t('t8t.admin.workflows.template_editable') %></span>
+              <%= button_to install_template_super_admin_account_workflows_path(@account, template_key: key),
+                            method: :post,
+                            class: 'reset-base inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-800',
+                            form_class: 'inline-flex !mt-0' do %>
+                <%= t('t8t.admin.workflows.install_template') %>
+                <span>→</span>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  </div>
+</div>

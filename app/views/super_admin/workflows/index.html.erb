@@ -2,45 +2,169 @@
   <%= t('t8t.admin.workflows.nav') %>
 <% end %>
 
-<header class="main-content__header" role="banner">
-  <h1 class="main-content__page-title"><%= t('t8t.admin.workflows.nav') %></h1>
-</header>
-
-<section class="main-content__body space-y-6">
-  <p class="text-sm text-n-slate-11"><%= t('t8t.admin.workflows.global_hint') %></p>
-
-  <% @accounts.each do |account| %>
-    <div class="rounded border border-n-weak bg-n-slate-1 p-4">
-      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h2 class="text-base font-medium text-n-slate-12"><%= account.name %></h2>
-        <%= link_to t('t8t.admin.workflows.manage'), super_admin_account_workflows_path(account), class: 'button' %>
+<div class="min-h-full bg-slate-50/70" data-flows-page>
+  <div class="mx-auto max-w-7xl px-6 py-8">
+    <header class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Super Admin</p>
+        <h1 class="mt-1 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-900">
+          <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 ring-1 ring-inset ring-amber-600/15">
+            <svg width="20" height="20"><use xlink:href="#icon-robot-line" /></svg>
+          </span>
+          <%= t('t8t.admin.workflows.nav') %>
+        </h1>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500">
+          <%= t('t8t.admin.workflows.global_hint') %>
+        </p>
       </div>
+      <%= link_to super_admin_accounts_path,
+                  class: 'inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50' do %>
+        Cuentas
+        <span class="text-slate-400">→</span>
+      <% end %>
+    </header>
 
-      <% workflows = account.t8t_workflows.order(created_at: :desc) %>
-      <% if workflows.empty? %>
-        <p class="text-xs text-n-slate-11"><%= t('t8t.admin.workflows.empty') %></p>
-      <% else %>
-        <div class="space-y-2">
-          <% workflows.each do |workflow| %>
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded border border-n-weak bg-n-background p-3">
-              <div>
-                <p class="text-sm font-medium text-n-slate-12"><%= workflow.name %></p>
-                <p class="text-xs text-n-slate-11">
-                  v<%= workflow.version %> ·
-                  <%= workflow.enabled? ? t('t8t.admin.workflows.enabled') : t('t8t.admin.workflows.disabled') %> ·
-                  <%= t('t8t.admin.workflows.nodes_count', count: workflow.nodes.size) %>
-                </p>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><%= t('t8t.admin.workflows.stats_accounts') %></p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900"><%= @stats[:accounts] %></p>
+      </div>
+      <div class="rounded-2xl border border-emerald-200/70 bg-white p-4 shadow-sm">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-600"><%= t('t8t.admin.workflows.stats_active') %></p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900"><%= @stats[:active] %></p>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500"><%= t('t8t.admin.workflows.stats_paused') %></p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900"><%= @stats[:paused] %></p>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+        <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400"><%= t('t8t.admin.workflows.stats_runs') %></p>
+        <p class="mt-1 text-2xl font-semibold tracking-tight text-slate-900"><%= @stats[:runs] %></p>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <label class="relative min-w-64 flex-1">
+        <span class="sr-only"><%= t('t8t.admin.workflows.search_placeholder') %></span>
+        <input
+          type="search"
+          placeholder="<%= t('t8t.admin.workflows.search_placeholder') %>"
+          class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+          data-flow-search
+        />
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M8.5 3a5.5 5.5 0 1 0 3.36 9.85l3.14 3.15a.75.75 0 1 0 1.06-1.06l-3.15-3.15A5.5 5.5 0 0 0 8.5 3Zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" />
+        </svg>
+      </label>
+      <div class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
+        <button type="button" data-flow-filter="all" class="reset-base rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition">
+          <%= t('t8t.admin.workflows.filter_all') %>
+        </button>
+        <button type="button" data-flow-filter="active" class="reset-base rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">
+          <%= t('t8t.admin.workflows.filter_active') %>
+        </button>
+        <button type="button" data-flow-filter="paused" class="reset-base rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">
+          <%= t('t8t.admin.workflows.filter_paused') %>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-5 space-y-5" data-flow-accounts>
+      <% @accounts.each do |account| %>
+        <% workflows = account.t8t_workflows.order(created_at: :desc) %>
+        <% active_count = workflows.count(&:enabled?) %>
+        <section
+          class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+          data-flow-account
+          data-search="<%= ([account.name] + workflows.map(&:name)).join(' ').downcase %>"
+        >
+          <div class="flex flex-wrap items-center gap-3 border-b border-slate-100 px-5 py-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-sm font-semibold text-white">
+              <%= account.name.first.upcase %>
+            </span>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-sm font-semibold text-slate-900"><%= account.name %></h2>
+              <p class="mt-0.5 text-xs text-slate-500">
+                <%= t('t8t.admin.workflows.account_summary', total: workflows.size, active: active_count) %>
+              </p>
+            </div>
+            <%= link_to super_admin_account_workflows_path(account),
+                        class: 'inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700' do %>
+              <%= t('t8t.admin.workflows.manage') %>
+              <span class="text-slate-400">→</span>
+            <% end %>
+          </div>
+
+          <% if workflows.empty? %>
+            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-6">
+              <div class="flex items-center gap-3">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+                  <svg width="18" height="18"><use xlink:href="#icon-robot-line" /></svg>
+                </span>
+                <p class="text-xs text-slate-500"><%= t('t8t.admin.workflows.empty') %></p>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <%= link_to t('t8t.admin.workflows.edit'), edit_super_admin_account_workflow_path(account, workflow), class: 'button' %>
-                <%= link_to t('t8t.admin.workflows.runs'), super_admin_account_workflow_runs_path(account, workflow), class: 'button' %>
-                <%= button_to(workflow.enabled? ? t('t8t.admin.workflows.disable') : t('t8t.admin.workflows.enable'),
-                              toggle_super_admin_account_workflow_path(account, workflow), method: :patch, class: 'button') %>
-              </div>
+              <%= link_to t('t8t.admin.workflows.install_first'),
+                          super_admin_account_workflows_path(account),
+                          class: 'inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-600' %>
+            </div>
+          <% else %>
+            <div class="space-y-2 px-4 py-4">
+              <% workflows.each do |workflow| %>
+                <%= render 'super_admin/workflows/workflow_row', account: account, workflow: workflow %>
+              <% end %>
             </div>
           <% end %>
-        </div>
+        </section>
       <% end %>
     </div>
-  <% end %>
-</section>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('[data-flows-page]');
+    if (!root) return;
+    var search = root.querySelector('[data-flow-search]');
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-flow-filter]'));
+    var accounts = Array.prototype.slice.call(root.querySelectorAll('[data-flow-account]'));
+    var filter = 'all';
+
+    var setActive = function (value) {
+      filter = value;
+      buttons.forEach(function (button) {
+        var active = button.getAttribute('data-flow-filter') === value;
+        button.classList.toggle('bg-slate-900', active);
+        button.classList.toggle('text-white', active);
+        button.classList.toggle('text-slate-600', !active);
+        button.classList.toggle('hover:bg-slate-50', !active);
+      });
+    };
+
+    var apply = function () {
+      var query = (search && search.value ? search.value : '').trim().toLowerCase();
+      accounts.forEach(function (account) {
+        var accountText = account.getAttribute('data-search') || '';
+        var items = Array.prototype.slice.call(account.querySelectorAll('[data-flow-item]'));
+        var visible = 0;
+        items.forEach(function (item) {
+          var stateOk = filter === 'all' || item.getAttribute('data-state') === filter;
+          var textOk = !query || (item.getAttribute('data-search') || '').indexOf(query) >= 0 || accountText.indexOf(query) >= 0;
+          var show = stateOk && textOk;
+          item.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+        var showAccount = query ? accountText.indexOf(query) >= 0 || visible > 0 : (items.length ? visible > 0 : filter === 'all');
+        account.classList.toggle('hidden', !showAccount);
+      });
+    };
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        setActive(button.getAttribute('data-flow-filter'));
+        apply();
+      });
+    });
+    if (search) search.addEventListener('input', apply);
+    apply();
+  })();
+</script>

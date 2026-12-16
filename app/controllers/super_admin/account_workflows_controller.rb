@@ -5,6 +5,12 @@ class SuperAdmin::AccountWorkflowsController < SuperAdmin::ApplicationController
   def index
     @workflows = @account.t8t_workflows.order(created_at: :desc)
     @templates = T8t::Workflows::Templates.all
+    @stats = {
+      flows: @workflows.size,
+      active: @workflows.count(&:enabled?),
+      paused: @workflows.count { |workflow| !workflow.enabled? },
+      runs: T8t::WorkflowRun.where(workflow_id: @workflows.map(&:id)).count
+    }
   end
 
   def show

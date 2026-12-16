@@ -231,6 +231,28 @@ en:
         nav: T8t Flows
         global_hint: 'Bots and automations per account. Each flow is enabled or paused separately and keeps its runs.'
         manage: Manage flows
+        accounts: Accounts
+        stats_accounts: Accounts
+        stats_flows: Flows
+        stats_active: Active
+        stats_paused: Paused
+        stats_runs: Runs
+        search_placeholder: Search account or flow…
+        filter_all: All
+        filter_active: Active
+        filter_paused: Paused
+        account_summary: '%{total} flows · %{active} active'
+        flows_count:
+          one: "%{count} flow"
+          other: "%{count} flows"
+        install_first: Install flow
+        flows_title: Account flows
+        flows_hint: Enable, pause or edit each flow separately.
+        empty_title: There are no flows in this account yet
+        template_editable: It is created paused and can be edited.
+        install_template: Install
+        updated_at: Updated
+        steps: Executed steps
         templates_title: Install a flow
         templates_hint: 'Create an editable copy of the flow in this account. Then enable, pause or edit it from Workflows.'
         template_installed: Flow installed. You can now edit and enable it.

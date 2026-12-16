@@ -40,6 +40,27 @@ RSpec.describe 'Super Admin account workflows', type: :request do
     expect(response.body).to include(account.name, workflow.name)
   end
 
+  it 'renders the runs list and detail pages' do
+    workflow = account.t8t_workflows.create!(
+      name: 'Recepción',
+      definition: {
+        'nodes' => [{ 'id' => 'end', 'type' => 'action.end', 'config' => {} }],
+        'edges' => []
+      }
+    )
+    run = workflow.runs.create!(account: account, status: 'completed', trigger_type: 'manual',
+                                trigger_payload: {}, started_at: Time.current, finished_at: Time.current)
+    run.steps.create!(node_id: 'end', node_type: 'action.end', status: 'completed', output: { 'ok' => true })
+
+    get "/super_admin/accounts/#{account.id}/workflows/#{workflow.id}/runs"
+    expect(response).to have_http_status(:success)
+    expect(response.body).to include("##{run.id}")
+
+    get "/super_admin/accounts/#{account.id}/workflows/#{workflow.id}/runs/#{run.id}"
+    expect(response).to have_http_status(:success)
+    expect(response.body).to include('action.end')
+  end
+
   it 'creates and updates a workflow through JSON' do
     post "/super_admin/accounts/#{account.id}/workflows", as: :json, params: {
       name: 'Nuevo',

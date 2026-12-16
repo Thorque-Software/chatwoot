@@ -45,9 +45,19 @@ const message = ref('');
 const errorMessage = ref('');
 const testConversationId = ref('');
 const lastRun = ref(null);
+const nodeSearch = ref('');
 
 const NODE_WIDTH = 250;
-const NODE_HEADER_HEIGHT = 46;
+
+const snapshotOf = () =>
+  JSON.stringify({
+    name: name.value,
+    description: description.value,
+    enabled: enabled.value,
+    definition: definition.value,
+  });
+const savedSnapshot = ref(snapshotOf());
+const hasChanges = computed(() => snapshotOf() !== savedSnapshot.value);
 
 const nodes = computed(() => definition.value.nodes || []);
 const edges = computed(() => definition.value.edges || []);
@@ -63,6 +73,15 @@ const groupedTypes = computed(() => ({
   triggers: nodeTypes.value.filter(item => item.category === 'trigger'),
   actions: nodeTypes.value.filter(item => item.category === 'action'),
 }));
+const filteredGroupedTypes = computed(() => {
+  const query = nodeSearch.value.trim().toLowerCase();
+  const matches = item =>
+    !query || `${item.label} ${item.type}`.toLowerCase().includes(query);
+  return {
+    triggers: groupedTypes.value.triggers.filter(matches),
+    actions: groupedTypes.value.actions.filter(matches),
+  };
+});
 
 const canvasSize = computed(() => {
   const maxX = Math.max(
@@ -99,12 +118,6 @@ const pendingPath = computed(() => {
   const start = outputPoint(source, pendingConnection.value.handle);
   return `M ${start.x} ${start.y} C ${start.x + 60} ${start.y}, ${start.x + 60} ${start.y + 60}, ${start.x + 110} ${start.y + 60}`;
 });
-
-const nodeHeight = node => {
-  const config = node.config || {};
-  if (Object.keys(config).length === 0) return NODE_HEADER_HEIGHT + 18;
-  return NODE_HEADER_HEIGHT + 26;
-};
 
 const outputPoint = (node, handle) => {
   const baseY = node.position.y + 32;
@@ -292,6 +305,7 @@ const saveWorkflow = async ({ silent = false } = {}) => {
         window.history.replaceState({}, '', body.workflow.edit_url);
       }
     }
+    savedSnapshot.value = snapshotOf();
     message.value = 'Workflow guardado';
     return true;
   } catch (error) {
@@ -340,339 +354,611 @@ const testWorkflow = async () => {
 };
 
 const inputClass =
-  'w-full rounded border border-n-weak bg-n-background px-2 py-1 text-sm text-n-slate-12';
+  'w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20';
 </script>
 
 <!-- eslint-disable vue/no-bare-strings-in-template, @intlify/vue-i18n/no-raw-text, vue/no-static-inline-styles -->
 <template>
-  <div class="space-y-4 p-6">
-    <header class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-n-slate-12">
-          Constructor de workflows
-        </h1>
-        <p class="text-xs text-n-slate-11">
-          Arrastrá los nodos, conectá las salidas con las entradas y guardá.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <a v-if="runsUrl" :href="runsUrl" class="button">Ejecuciones</a>
-        <a :href="indexUrl" class="button">Volver</a>
-        <button
-          type="button"
-          class="button"
-          :disabled="saving"
-          @click="saveWorkflow()"
-        >
-          {{ saving ? 'Guardando…' : 'Guardar' }}
-        </button>
-        <button
-          type="button"
-          class="button"
-          :disabled="testing || !name"
-          @click="testWorkflow"
-        >
-          {{ testing ? 'Probando…' : 'Probar' }}
-        </button>
+  <div class="min-h-full bg-slate-50/70">
+    <header
+      class="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 px-6 py-4 backdrop-blur"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex min-w-0 items-center gap-3">
+          <a
+            :href="indexUrl"
+            class="reset-base inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+            title="Volver a los flujos"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M12.78 4.22a.75.75 0 0 1 0 1.06L9.06 9l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z"
+              />
+            </svg>
+          </a>
+          <div class="min-w-0">
+            <p
+              class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400"
+            >
+              Constructor de flujos T8t
+            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="truncate text-lg font-semibold text-slate-900">
+                {{ name || 'Nuevo workflow' }}
+              </h1>
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset"
+                :class="
+                  enabled
+                    ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20'
+                    : 'bg-slate-100 text-slate-600 ring-slate-500/10'
+                "
+              >
+                <span
+                  class="h-1.5 w-1.5 rounded-full"
+                  :class="enabled ? 'bg-emerald-500' : 'bg-slate-400'"
+                />
+                {{ enabled ? 'Activo' : 'Pausado' }}
+              </span>
+              <span
+                v-if="hasChanges"
+                class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                Sin guardar
+              </span>
+              <span v-else class="text-[11px] font-medium text-slate-400">
+                v{{ data.version || 1 }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            v-if="runsUrl"
+            :href="runsUrl"
+            class="reset-base inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+          >
+            <svg
+              class="h-4 w-4 text-slate-400"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-1.5a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13Zm.75-10.25v3.69l2.6 1.56-.75 1.25-3.35-2V6.25h1.5Z"
+              />
+            </svg>
+            Ejecuciones
+          </a>
+          <button
+            type="button"
+            class="reset-base inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            :disabled="testing || !name"
+            @click="testWorkflow"
+          >
+            <svg
+              class="h-4 w-4 text-slate-400"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path d="M6.5 4.5v11l8.5-5.5-8.5-5.5Z" />
+            </svg>
+            {{ testing ? 'Probando…' : 'Probar' }}
+          </button>
+          <button
+            type="button"
+            class="reset-base inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-50"
+            :disabled="saving"
+            @click="saveWorkflow()"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M4.25 3.5h9.19l2.06 2.06v10.19c0 .41-.34.75-.75.75h-10.5a.75.75 0 0 1-.75-.75V4.25c0-.41.34-.75.75-.75Zm1.25 1.5v3.5h7V5H5.5Zm1 7v3h6.5v-3H6.5Z"
+              />
+            </svg>
+            {{ saving ? 'Guardando…' : 'Guardar cambios' }}
+          </button>
+        </div>
       </div>
     </header>
 
-    <div
-      v-if="message"
-      class="rounded border border-green-300 bg-green-50 px-3 py-2 text-sm text-green-800"
-    >
-      {{ message }}
-      <span v-if="lastRun">{{ lastRun.status }}</span>
-    </div>
-    <div
-      v-if="errorMessage"
-      class="rounded border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800"
-    >
-      {{ errorMessage }}
-    </div>
-
-    <div
-      class="grid gap-3 rounded border border-n-weak bg-n-slate-1 p-3 md:grid-cols-4"
-    >
-      <label class="text-sm text-n-slate-12">
-        Nombre
-        <input v-model="name" :class="inputClass" class="mt-1" />
-      </label>
-      <label class="text-sm text-n-slate-12 md:col-span-2">
-        Descripción
-        <input v-model="description" :class="inputClass" class="mt-1" />
-      </label>
-      <div class="flex items-end gap-3">
-        <label class="flex items-center gap-2 text-sm text-n-slate-12">
-          <input v-model="enabled" type="checkbox" /> Activo
-        </label>
-        <label class="text-sm text-n-slate-12">
-          ID conversación para probar
-          <input
-            v-model="testConversationId"
-            placeholder="Opcional"
-            :class="inputClass"
-            class="mt-1 w-28"
-          />
-        </label>
-      </div>
-    </div>
-
-    <div class="grid gap-4 lg:grid-cols-[210px_1fr_300px]">
-      <aside class="rounded border border-n-weak bg-n-slate-1 p-3">
-        <h2 class="mb-2 text-sm font-medium text-n-slate-12">Disparadores</h2>
-        <div class="mb-4 space-y-1">
-          <button
-            v-for="item in groupedTypes.triggers"
-            :key="item.type"
-            type="button"
-            class="block w-full rounded border border-n-weak px-2 py-1.5 text-left text-xs text-n-slate-12 hover:bg-slate-25"
-            @click="addNode(item.type)"
-          >
-            {{ item.label }}
-          </button>
-        </div>
-        <h2 class="mb-2 text-sm font-medium text-n-slate-12">Acciones</h2>
-        <div class="space-y-1">
-          <button
-            v-for="item in groupedTypes.actions"
-            :key="item.type"
-            type="button"
-            class="block w-full rounded border border-n-weak px-2 py-1.5 text-left text-xs text-n-slate-12 hover:bg-slate-25"
-            @click="addNode(item.type)"
-          >
-            {{ item.label }}
-          </button>
-        </div>
-      </aside>
-
+    <div class="mx-auto max-w-[1600px] space-y-4 px-6 py-6">
       <div
-        class="relative h-[640px] overflow-auto rounded border border-n-weak bg-slate-50"
-        @click="pendingConnection = null"
+        v-if="message"
+        class="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
       >
-        <div
-          class="relative"
-          :style="{
-            width: `${canvasSize.width}px`,
-            height: `${canvasSize.height}px`,
-            backgroundImage:
-              'radial-gradient(circle, #cbd5e1 1px, transparent 1px)',
-            backgroundSize: '20px 20px',
-          }"
+        <span class="h-2 w-2 rounded-full bg-emerald-500" />
+        {{ message }}
+        <span
+          v-if="lastRun"
+          class="ml-auto rounded-full bg-white/70 px-2 py-0.5 text-xs"
         >
-          <svg
-            class="pointer-events-none absolute inset-0 h-full w-full"
-            :width="canvasSize.width"
-            :height="canvasSize.height"
-          >
-            <path
-              v-for="edge in parsedEdges"
-              :key="edge.id"
-              :d="edge.path"
-              fill="none"
-              :stroke="selectedEdgeId === edge.id ? '#f8770b' : '#64748b'"
-              stroke-width="2"
-              class="pointer-events-auto cursor-pointer"
-              @click.stop="selectedEdgeId = edge.id"
-            />
-            <path
-              v-if="pendingPath"
-              :d="pendingPath"
-              fill="none"
-              stroke="#f8770b"
-              stroke-width="2"
-              stroke-dasharray="6 4"
-            />
-          </svg>
-
-          <div
-            v-for="node in nodes"
-            :key="node.id"
-            class="absolute rounded-lg border bg-white shadow-sm"
-            :class="
-              selectedNodeId === node.id
-                ? 'border-woot-500 ring-2 ring-woot-500/20'
-                : 'border-slate-300'
-            "
-            :style="{
-              width: `${NODE_WIDTH}px`,
-              left: `${node.position.x}px`,
-              top: `${node.position.y}px`,
-            }"
-            @pointerdown="startDrag(node, $event)"
-          >
-            <div
-              class="flex cursor-grab items-center justify-between gap-2 border-b border-slate-200 px-3 py-2"
-            >
-              <div class="min-w-0">
-                <p class="truncate text-xs font-semibold text-slate-800">
-                  {{ node.name }}
-                </p>
-                <p class="truncate text-[10px] text-slate-500">
-                  {{ typeMap[node.type]?.label || node.type }}
-                </p>
-              </div>
-              <span
-                v-if="typeMap[node.type]?.category === 'trigger'"
-                class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800"
-              >
-                Trigger
-              </span>
-            </div>
-            <div
-              class="flex items-center justify-between px-3 py-2 text-[10px] text-slate-500"
-              :style="{ height: `${nodeHeight(node) - NODE_HEADER_HEIGHT}px` }"
-            >
-              <span class="truncate">
-                {{ Object.keys(node.config || {}).length }} opción(es)
-              </span>
-            </div>
-
-            <button
-              v-if="typeMap[node.type]?.category !== 'trigger'"
-              type="button"
-              data-handle="input"
-              title="Entrada"
-              class="absolute -left-2 top-7 h-4 w-4 rounded-full border-2 border-white bg-slate-500 shadow"
-              :class="pendingConnection ? 'bg-woot-500' : ''"
-              @click="finishConnection(node.id, $event)"
-            />
-            <template v-for="handle in outputHandles(node)" :key="handle">
-              <div
-                class="absolute right-0 flex items-center"
-                :style="{
-                  top:
-                    handle === 'true'
-                      ? '22px'
-                      : handle === 'false'
-                        ? '42px'
-                        : '25px',
-                }"
-              >
-                <span
-                  v-if="handleLabel(handle)"
-                  class="mr-1 text-[10px] font-medium text-slate-600"
-                >
-                  {{ handleLabel(handle) }}
-                </span>
-                <button
-                  type="button"
-                  data-handle="output"
-                  :title="`Salida ${handle}`"
-                  class="absolute -right-2 h-4 w-4 rounded-full border-2 border-white shadow"
-                  :class="
-                    pendingConnection?.nodeId === node.id &&
-                    pendingConnection?.handle === handle
-                      ? 'bg-woot-500'
-                      : 'bg-slate-500'
-                  "
-                  @click="startConnection(node.id, handle, $event)"
-                />
-              </div>
-            </template>
-          </div>
-        </div>
+          {{ lastRun.status }}
+        </span>
+      </div>
+      <div
+        v-if="errorMessage"
+        class="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+      >
+        <span class="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-red-500" />
+        {{ errorMessage }}
       </div>
 
-      <aside class="rounded border border-n-weak bg-n-slate-1 p-3">
-        <template v-if="selectedEdgeId">
-          <h2 class="mb-2 text-sm font-medium text-n-slate-12">Conexión</h2>
-          <p class="mb-3 text-xs text-n-slate-11">
-            Seleccionaste una conexión entre nodos.
-          </p>
-          <button
-            type="button"
-            class="button"
-            @click="removeEdge(selectedEdgeId)"
+      <section
+        class="grid gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm md:grid-cols-12"
+      >
+        <label class="block md:col-span-3">
+          <span
+            class="text-[11px] font-semibold uppercase tracking-wide text-slate-500"
           >
-            Eliminar conexión
-          </button>
-        </template>
-        <template v-else-if="selectedNode">
-          <div class="mb-3 flex items-start justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-medium text-n-slate-12">
-                {{ selectedNode.name }}
-              </h2>
-              <p class="text-xs text-n-slate-11">
-                {{ selectedNodeMeta?.description }}
-              </p>
-            </div>
+            Nombre
+          </span>
+          <input v-model="name" :class="inputClass" class="mt-1.5" />
+        </label>
+        <label class="block md:col-span-5">
+          <span
+            class="text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+          >
+            Descripción
+          </span>
+          <input v-model="description" :class="inputClass" class="mt-1.5" />
+        </label>
+        <div class="flex flex-wrap items-end gap-4 md:col-span-4">
+          <label
+            class="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-xs font-semibold text-slate-700"
+          >
             <button
               type="button"
-              class="text-xs text-red-600"
-              @click="removeNode(selectedNode.id)"
+              role="switch"
+              :aria-checked="enabled"
+              class="relative inline-flex h-5 w-9 items-center rounded-full transition"
+              :class="enabled ? 'bg-emerald-500' : 'bg-slate-300'"
+              @click="enabled = !enabled"
             >
-              Eliminar
+              <span
+                class="inline-block h-4 w-4 rounded-full bg-white shadow transition"
+                :class="enabled ? 'translate-x-4' : 'translate-x-0.5'"
+              />
             </button>
-          </div>
-          <label class="mb-3 block text-xs text-n-slate-12">
-            Nombre del nodo
+            {{ enabled ? 'Activo' : 'Pausado' }}
+          </label>
+          <label class="block min-w-36 flex-1">
+            <span
+              class="text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+            >
+              Conversación de prueba
+            </span>
             <input
-              v-model="selectedNode.name"
+              v-model="testConversationId"
+              placeholder="ID opcional"
               :class="inputClass"
-              class="mt-1"
+              class="mt-1.5"
             />
           </label>
-          <div v-if="selectedNodeMeta?.fields?.length" class="space-y-3">
-            <label
-              v-for="field in selectedNodeMeta.fields"
-              :key="field.key"
-              class="block text-xs text-n-slate-12"
-            >
-              {{ field.label }}
-              <select
-                v-if="field.type === 'select'"
-                v-model="selectedNode.config[field.key]"
-                :class="inputClass"
-                class="mt-1"
-              >
-                <option
-                  v-for="option in field.options"
-                  :key="option.value"
-                  :value="option.value"
+        </div>
+      </section>
+
+      <div class="grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)_340px]">
+        <aside
+          class="flex max-h-[72vh] flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
+        >
+          <div class="mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">
+              Nodos disponibles
+            </h2>
+            <p class="mt-0.5 text-xs text-slate-500">
+              Agregá un nodo y conectalo desde la salida a la entrada del
+              siguiente.
+            </p>
+          </div>
+          <input
+            v-model="nodeSearch"
+            :class="inputClass"
+            placeholder="Buscar nodo…"
+          />
+          <div class="mt-3 flex-1 space-y-4 overflow-y-auto pr-1">
+            <div>
+              <div class="mb-2 flex items-center justify-between">
+                <h3
+                  class="text-[11px] font-semibold uppercase tracking-wide text-amber-600"
                 >
-                  {{ option.label }}
-                </option>
-              </select>
-              <input
-                v-else-if="field.type === 'boolean'"
-                v-model="selectedNode.config[field.key]"
-                type="checkbox"
-                class="ml-2"
+                  Disparadores
+                </h3>
+                <span
+                  class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
+                >
+                  {{ filteredGroupedTypes.triggers.length }}
+                </span>
+              </div>
+              <div class="space-y-1.5">
+                <button
+                  v-for="item in filteredGroupedTypes.triggers"
+                  :key="item.type"
+                  type="button"
+                  class="reset-base group flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-left text-xs font-medium text-slate-700 transition hover:border-amber-300 hover:bg-amber-50/50"
+                  @click="addNode(item.type)"
+                >
+                  <span class="h-2 w-2 shrink-0 rounded-full bg-amber-400" />
+                  <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+                  <span class="text-slate-300 group-hover:text-amber-500">
+                    +
+                  </span>
+                </button>
+                <p
+                  v-if="!filteredGroupedTypes.triggers.length"
+                  class="rounded-lg bg-slate-50 px-2 py-2 text-[11px] text-slate-400"
+                >
+                  Sin resultados
+                </p>
+              </div>
+            </div>
+            <div>
+              <div class="mb-2 flex items-center justify-between">
+                <h3
+                  class="text-[11px] font-semibold uppercase tracking-wide text-sky-600"
+                >
+                  Acciones
+                </h3>
+                <span
+                  class="rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-700"
+                >
+                  {{ filteredGroupedTypes.actions.length }}
+                </span>
+              </div>
+              <div class="space-y-1.5">
+                <button
+                  v-for="item in filteredGroupedTypes.actions"
+                  :key="item.type"
+                  type="button"
+                  class="reset-base group flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-left text-xs font-medium text-slate-700 transition hover:border-sky-300 hover:bg-sky-50/50"
+                  @click="addNode(item.type)"
+                >
+                  <span class="h-2 w-2 shrink-0 rounded-full bg-sky-400" />
+                  <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+                  <span class="text-slate-300 group-hover:text-sky-500">+</span>
+                </button>
+                <p
+                  v-if="!filteredGroupedTypes.actions.length"
+                  class="rounded-lg bg-slate-50 px-2 py-2 text-[11px] text-slate-400"
+                >
+                  Sin resultados
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div
+          class="relative h-[72vh] min-h-[560px] overflow-auto rounded-2xl border border-slate-200/80 bg-slate-50 shadow-inner"
+          @click="pendingConnection = null"
+        >
+          <div
+            class="pointer-events-none sticky left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-[11px] font-medium text-slate-500 shadow-sm backdrop-blur"
+            style="width: fit-content"
+          >
+            <span>{{ nodes.length }} nodos</span>
+            <span class="text-slate-300">·</span>
+            <span>{{ edges.length }} conexiones</span>
+            <span class="text-slate-300">·</span>
+            <span>Arrastrá para mover</span>
+          </div>
+          <div
+            class="relative"
+            :style="{
+              width: `${canvasSize.width}px`,
+              height: `${canvasSize.height}px`,
+              backgroundImage:
+                'radial-gradient(circle, #cbd5e1 1px, transparent 1px)',
+              backgroundSize: '22px 22px',
+            }"
+          >
+            <svg
+              class="pointer-events-none absolute inset-0 h-full w-full"
+              :width="canvasSize.width"
+              :height="canvasSize.height"
+            >
+              <path
+                v-for="edge in parsedEdges"
+                :key="edge.id"
+                :d="edge.path"
+                fill="none"
+                :stroke="selectedEdgeId === edge.id ? '#f59e0b' : '#94a3b8'"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                class="pointer-events-auto cursor-pointer transition-colors"
+                @click.stop="selectedEdgeId = edge.id"
               />
+              <path
+                v-if="pendingPath"
+                :d="pendingPath"
+                fill="none"
+                stroke="#f59e0b"
+                stroke-width="2.5"
+                stroke-dasharray="6 5"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <div
+              v-for="node in nodes"
+              :key="node.id"
+              class="absolute rounded-2xl border-2 bg-white shadow-sm transition-shadow hover:shadow-md"
+              :class="
+                selectedNodeId === node.id
+                  ? 'border-amber-400 shadow-md ring-4 ring-amber-400/15'
+                  : 'border-slate-200'
+              "
+              :style="{
+                width: `${NODE_WIDTH}px`,
+                left: `${node.position.x}px`,
+                top: `${node.position.y}px`,
+              }"
+              @pointerdown="startDrag(node, $event)"
+            >
+              <div
+                class="flex cursor-grab items-center gap-2.5 border-b border-slate-100 px-3 py-2.5 active:cursor-grabbing"
+              >
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold"
+                  :class="
+                    typeMap[node.type]?.category === 'trigger'
+                      ? 'bg-amber-50 text-amber-600'
+                      : 'bg-sky-50 text-sky-600'
+                  "
+                >
+                  {{ typeMap[node.type]?.category === 'trigger' ? '⚡' : '▸' }}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-xs font-semibold text-slate-900">
+                    {{ node.name }}
+                  </p>
+                  <p class="truncate text-[10px] text-slate-500">
+                    {{ typeMap[node.type]?.label || node.type }}
+                  </p>
+                </div>
+                <span
+                  class="rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide"
+                  :class="
+                    typeMap[node.type]?.category === 'trigger'
+                      ? 'bg-amber-50 text-amber-700'
+                      : 'bg-sky-50 text-sky-700'
+                  "
+                >
+                  {{
+                    typeMap[node.type]?.category === 'trigger'
+                      ? 'trigger'
+                      : 'acción'
+                  }}
+                </span>
+              </div>
+              <div
+                class="flex items-center justify-between px-3 py-2 text-[10px] text-slate-500"
+              >
+                <span class="truncate">
+                  {{ Object.keys(node.config || {}).length }} opción(es)
+                </span>
+                <span class="truncate font-mono text-[9px] text-slate-400">
+                  {{ node.id }}
+                </span>
+              </div>
+
+              <button
+                v-if="typeMap[node.type]?.category !== 'trigger'"
+                type="button"
+                data-handle="input"
+                title="Entrada"
+                class="reset-base absolute -left-2.5 top-7 h-4 w-4 rounded-full border-2 border-white shadow-md transition"
+                :class="
+                  pendingConnection
+                    ? 'bg-amber-400 ring-2 ring-amber-200'
+                    : 'bg-slate-400 hover:bg-amber-400'
+                "
+                @click="finishConnection(node.id, $event)"
+              />
+              <template v-for="handle in outputHandles(node)" :key="handle">
+                <div
+                  class="absolute right-0 flex items-center"
+                  :style="{
+                    top:
+                      handle === 'true'
+                        ? '22px'
+                        : handle === 'false'
+                          ? '42px'
+                          : '25px',
+                  }"
+                >
+                  <span
+                    v-if="handleLabel(handle)"
+                    class="mr-1.5 text-[9px] font-semibold uppercase text-slate-500"
+                  >
+                    {{ handleLabel(handle) }}
+                  </span>
+                  <button
+                    type="button"
+                    data-handle="output"
+                    :title="`Salida ${handle}`"
+                    class="reset-base absolute -right-2.5 h-4 w-4 rounded-full border-2 border-white shadow-md transition"
+                    :class="
+                      pendingConnection?.nodeId === node.id &&
+                      pendingConnection?.handle === handle
+                        ? 'bg-amber-500 ring-2 ring-amber-200'
+                        : 'bg-slate-400 hover:bg-amber-400'
+                    "
+                    @click="startConnection(node.id, handle, $event)"
+                  />
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <aside
+          class="flex max-h-[72vh] flex-col overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
+        >
+          <template v-if="selectedEdgeId">
+            <div class="mb-3 flex items-center gap-2">
+              <span
+                class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-500"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path
+                    d="M5.5 10a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm6-0a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm-4.56.75h3.12v-1.5H6.94v1.5Z"
+                  />
+                </svg>
+              </span>
+              <div>
+                <h2 class="text-sm font-semibold text-slate-900">Conexión</h2>
+                <p class="text-xs text-slate-500">
+                  Une la salida de un nodo con la entrada del siguiente.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="reset-base inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+              @click="removeEdge(selectedEdgeId)"
+            >
+              Eliminar conexión
+            </button>
+          </template>
+          <template v-else-if="selectedNode">
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <div class="flex min-w-0 items-start gap-2.5">
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
+                  :class="
+                    selectedNodeMeta?.category === 'trigger'
+                      ? 'bg-amber-50 text-amber-600'
+                      : 'bg-sky-50 text-sky-600'
+                  "
+                >
+                  {{ selectedNodeMeta?.category === 'trigger' ? '⚡' : '▸' }}
+                </span>
+                <div class="min-w-0">
+                  <h2 class="truncate text-sm font-semibold text-slate-900">
+                    {{ selectedNode.name }}
+                  </h2>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    {{ selectedNodeMeta?.description }}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="reset-base shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold text-red-600 transition hover:bg-red-50"
+                @click="removeNode(selectedNode.id)"
+              >
+                Eliminar
+              </button>
+            </div>
+            <label class="mb-4 block">
+              <span
+                class="text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+              >
+                Nombre del nodo
+              </span>
               <input
-                v-else-if="field.type === 'number'"
-                v-model.number="selectedNode.config[field.key]"
-                type="number"
+                v-model="selectedNode.name"
                 :class="inputClass"
-                class="mt-1"
-              />
-              <textarea
-                v-else-if="field.type === 'textarea' || field.type === 'json'"
-                v-model="selectedNode.config[field.key]"
-                :rows="field.type === 'json' ? 4 : 5"
-                :placeholder="field.placeholder"
-                class="mt-1 font-mono"
-                :class="[inputClass]"
-              />
-              <input
-                v-else
-                v-model="selectedNode.config[field.key]"
-                :placeholder="field.placeholder"
-                :class="inputClass"
-                class="mt-1"
+                class="mt-1.5"
               />
             </label>
+            <div v-if="selectedNodeMeta?.fields?.length" class="space-y-4">
+              <label
+                v-for="field in selectedNodeMeta.fields"
+                :key="field.key"
+                class="block"
+              >
+                <template v-if="field.type === 'boolean'">
+                  <span
+                    class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5"
+                  >
+                    <span class="text-xs font-medium text-slate-700">{{
+                      field.label
+                    }}</span>
+                    <input
+                      v-model="selectedNode.config[field.key]"
+                      type="checkbox"
+                      class="h-4 w-4 rounded border-slate-300 accent-amber-500"
+                    />
+                  </span>
+                </template>
+                <template v-else>
+                  <span
+                    class="text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+                  >
+                    {{ field.label }}
+                  </span>
+                  <select
+                    v-if="field.type === 'select'"
+                    v-model="selectedNode.config[field.key]"
+                    :class="inputClass"
+                    class="mt-1.5"
+                  >
+                    <option
+                      v-for="option in field.options"
+                      :key="option.value"
+                      :value="option.value"
+                    >
+                      {{ option.label }}
+                    </option>
+                  </select>
+                  <input
+                    v-else-if="field.type === 'number'"
+                    v-model.number="selectedNode.config[field.key]"
+                    type="number"
+                    :class="inputClass"
+                    class="mt-1.5"
+                  />
+                  <textarea
+                    v-else-if="
+                      field.type === 'textarea' || field.type === 'json'
+                    "
+                    v-model="selectedNode.config[field.key]"
+                    :rows="field.type === 'json' ? 4 : 5"
+                    :placeholder="field.placeholder"
+                    class="mt-1.5 font-mono text-[11px] leading-relaxed"
+                    :class="[inputClass]"
+                  />
+                  <input
+                    v-else
+                    v-model="selectedNode.config[field.key]"
+                    :placeholder="field.placeholder"
+                    :class="inputClass"
+                    class="mt-1.5"
+                  />
+                </template>
+              </label>
+            </div>
+            <div
+              v-else
+              class="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-3 py-4 text-center text-xs text-slate-500"
+            >
+              Este nodo no tiene configuración.
+            </div>
+          </template>
+          <div
+            v-else
+            class="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50 px-4 py-10 text-center"
+          >
+            <span
+              class="mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-slate-400 shadow-sm"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  d="M10 3.5a1.25 1.25 0 0 1 1.25 1.25v4h4a1.25 1.25 0 0 1 0 2.5h-4v4a1.25 1.25 0 0 1-2.5 0v-4h-4a1.25 1.25 0 0 1 0-2.5h4v-4A1.25 1.25 0 0 1 10 3.5Z"
+                />
+              </svg>
+            </span>
+            <p class="text-xs font-medium text-slate-600">Seleccioná un nodo</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-slate-400">
+              Tocalo en el canvas para editar sus opciones o agregá uno nuevo
+              desde la paleta.
+            </p>
           </div>
-          <p v-else class="text-xs text-n-slate-11">
-            Este nodo no tiene configuración.
-          </p>
-        </template>
-        <p v-else class="text-xs text-n-slate-11">
-          Seleccioná un nodo o agregá uno desde la paleta.
-        </p>
-      </aside>
+        </aside>
+      </div>
     </div>
   </div>
 </template>

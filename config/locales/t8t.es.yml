@@ -502,6 +502,28 @@ es:
         nav: Flujos T8t
         global_hint: 'Bots y automatizaciones de cada cuenta. Cada flujo se prende o apaga por separado y guarda sus ejecuciones.'
         manage: Administrar flujos
+        accounts: Cuentas
+        stats_accounts: Cuentas
+        stats_flows: Flujos
+        stats_active: Activos
+        stats_paused: Pausados
+        stats_runs: Ejecuciones
+        search_placeholder: Buscar cuenta o flujo…
+        filter_all: Todos
+        filter_active: Activos
+        filter_paused: Pausados
+        account_summary: '%{total} flujos · %{active} activos'
+        flows_count:
+          one: "%{count} flujo"
+          other: "%{count} flujos"
+        install_first: Instalar flujo
+        flows_title: Flujos de la cuenta
+        flows_hint: Prendé, pausá o entrá a editar cada flujo por separado.
+        empty_title: Todavía no hay flujos en esta cuenta
+        template_editable: Se crea apagado y se puede editar.
+        install_template: Instalar
+        updated_at: Actualizado
+        steps: Pasos ejecutados
         templates_title: Instalar un flujo
         templates_hint: 'Creá una copia editable del flujo en esta cuenta. Después lo prendés, apagás o editás desde Workflows.'
         template_installed: Flujo instalado. Ya podés editarlo y activarlo.
