@@ -56,7 +56,7 @@ onMounted(() => {
           :src="
             note?.user?.name
               ? note?.user?.thumbnail
-              : '/assets/images/chatwoot_bot.png'
+              : '/assets/images/chatwoot_bot.png?v=thorque'
           "
           :size="16"
           rounded-full

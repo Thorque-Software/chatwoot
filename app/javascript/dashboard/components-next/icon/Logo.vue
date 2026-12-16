@@ -9,7 +9,7 @@ const globalConfig = useMapGetter('globalConfig/get');
 <template>
   <img
     v-bind="attrs"
-    :src="globalConfig.logoThumbnail || '/brand-assets/logo_thumbnail.svg'"
+    :src="globalConfig.logoThumbnail || '/brand-assets/logo_thumbnail.svg?v=thorque'"
     alt="Thorque CRM"
   />
 </template>
