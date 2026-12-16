@@ -212,6 +212,27 @@ class User < ApplicationRecord
     super
   end
 
+  ACCOUNT_ROLE_LABELS = {
+    'agent' => 'Agente',
+    'administrator' => 'Administrador'
+  }.freeze
+
+  # Columnas del listado de Super Admin: cuentas y rol asociados al usuario.
+  def account_names
+    account_users.sort_by(&:account_id).filter_map { |account_user| account_user.account&.name }
+                 .presence&.join(', ') || '—'
+  end
+
+  def account_roles
+    roles = account_users.sort_by(&:account_id)
+                         .map { |account_user| ACCOUNT_ROLE_LABELS[account_user.role.to_s] || account_user.role.to_s }
+                         .uniq
+    return roles.join(', ') if roles.present?
+    return 'SuperAdmin' if is_a?(SuperAdmin)
+
+    '—'
+  end
+
   private
 
   def remove_macros
