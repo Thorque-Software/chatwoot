@@ -23,23 +23,31 @@ RSpec.describe Internal::ReconcilePlanConfigService do
       end
 
       it 'creates a premium config reset warning if config was modified' do
-        create(:installation_config, name: 'INSTALLATION_NAME', value: 'custom-name')
+        create(:installation_config, name: 'DISPLAY_MANIFEST', value: false)
         service.perform
         expect(Redis::Alfred.get(Redis::Alfred::CHATWOOT_INSTALLATION_CONFIG_RESET_WARNING)).to eq('true')
       end
 
       it 'will not create a premium config reset warning if config is not modified' do
-        create(:installation_config, name: 'INSTALLATION_NAME', value: 'Chatwoot')
+        create(:installation_config, name: 'DISPLAY_MANIFEST', value: true)
         service.perform
         expect(Redis::Alfred.get(Redis::Alfred::CHATWOOT_INSTALLATION_CONFIG_RESET_WARNING)).to be_nil
       end
 
       it 'updates the premium configs to default' do
-        create(:installation_config, name: 'INSTALLATION_NAME', value: 'custom-name')
-        create(:installation_config, name: 'LOGO', value: '/custom-path/logo.svg')
+        create(:installation_config, name: 'DISPLAY_MANIFEST', value: false)
         service.perform
-        expect(InstallationConfig.find_by(name: 'INSTALLATION_NAME').value).to eq('Chatwoot')
-        expect(InstallationConfig.find_by(name: 'LOGO').value).to eq('/brand-assets/logo.svg')
+        expect(InstallationConfig.find_by(name: 'DISPLAY_MANIFEST').value).to be(true)
+      end
+
+      it 'preserves custom branding configs' do
+        create(:installation_config, name: 'INSTALLATION_NAME', value: 'Thorque CRM')
+        create(:installation_config, name: 'BRAND_NAME', value: 'Thorque CRM')
+        create(:installation_config, name: 'LOGO', value: '/brand-assets/logo.svg?v=thorque')
+        service.perform
+        expect(InstallationConfig.find_by(name: 'INSTALLATION_NAME').value).to eq('Thorque CRM')
+        expect(InstallationConfig.find_by(name: 'BRAND_NAME').value).to eq('Thorque CRM')
+        expect(InstallationConfig.find_by(name: 'LOGO').value).to eq('/brand-assets/logo.svg?v=thorque')
       end
     end
 
