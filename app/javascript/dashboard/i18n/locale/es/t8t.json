@@ -7,6 +7,23 @@
       "ATTACHMENT": "Te envió un archivo adjunto.",
       "EMPTY_BODY": "Tenés un mensaje nuevo."
     },
+    "CONTACT_MESSAGES": {
+      "ATTACH_BUTTON": "Enviar contacto",
+      "SENT": "Contacto enviado",
+      "ERRORS": {
+        "GENERIC": "No se pudo enviar el contacto."
+      },
+      "MODAL": {
+        "TITLE": "Enviar contacto",
+        "SUBTITLE": "Elegí un contacto agendado en Thorque CRM.",
+        "PREVIEW_SUBTITLE": "Revisá los datos antes de enviarlo.",
+        "SEARCH_PLACEHOLDER": "Buscar por nombre o teléfono",
+        "EMPTY": "No se encontraron contactos con teléfono.",
+        "CARD_HINT": "Se envía como tarjeta de contacto de WhatsApp.",
+        "BACK": "Elegir otro",
+        "SEND": "Enviar contacto"
+      }
+    },
     "SIDEBAR": {
       "SETTINGS": "Thorque CRM",
       "PANEL": "Panel de vendedores",

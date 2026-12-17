@@ -126,6 +126,28 @@ describe Whatsapp::Providers::WhatsappCloudService do
         result = service.send_message('+123456789', message)
         expect(result).to eq 'message_id'
       end
+
+      it 'calls message endpoints with a native contact card' do
+        message.attachments.create!(account_id: message.account_id, file_type: :contact, fallback_title: '+5491100000000',
+                                    meta: { 'firstName' => 'Ana Perez' })
+
+        stub_request(:post, 'https://graph.facebook.com/v24.0/123456789/messages')
+          .with(
+            body: {
+              messaging_product: 'whatsapp',
+              recipient_type: 'individual',
+              to: '+123456789',
+              type: 'contacts',
+              contacts: [{
+                name: { formatted_name: 'Ana Perez', first_name: 'Ana', last_name: 'Perez' },
+                phones: [{ phone: '+5491100000000', type: 'CELL' }]
+              }]
+            }.to_json
+          )
+          .to_return(status: 200, body: whatsapp_response.to_json, headers: response_headers)
+
+        expect(service.send_message('+123456789', message)).to eq 'message_id'
+      end
     end
   end
 

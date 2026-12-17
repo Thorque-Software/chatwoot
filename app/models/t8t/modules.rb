@@ -81,6 +81,13 @@ module T8t::Modules
       description_key: 't8t.modules.started_conversations.description',
       channels: %w[whatsapp],
       depends_on: []
+    ),
+    'send_contacts' => Definition.new(
+      key: 'send_contacts',
+      name_key: 't8t.modules.send_contacts.name',
+      description_key: 't8t.modules.send_contacts.description',
+      channels: %w[whatsapp],
+      depends_on: []
     )
   }.freeze
 

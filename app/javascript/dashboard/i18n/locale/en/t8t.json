@@ -7,6 +7,23 @@
       "ATTACHMENT": "Sent you an attachment.",
       "EMPTY_BODY": "You have a new message."
     },
+    "CONTACT_MESSAGES": {
+      "ATTACH_BUTTON": "Send contact",
+      "SENT": "Contact sent",
+      "ERRORS": {
+        "GENERIC": "Could not send the contact."
+      },
+      "MODAL": {
+        "TITLE": "Send contact",
+        "SUBTITLE": "Pick a saved Thorque CRM contact.",
+        "PREVIEW_SUBTITLE": "Review the details before sending.",
+        "SEARCH_PLACEHOLDER": "Search by name or phone",
+        "EMPTY": "No contacts with a phone number were found.",
+        "CARD_HINT": "It is sent as a WhatsApp contact card.",
+        "BACK": "Choose another",
+        "SEND": "Send contact"
+      }
+    },
     "SIDEBAR": {
       "SETTINGS": "Thorque CRM",
       "PANEL": "Agent panel",

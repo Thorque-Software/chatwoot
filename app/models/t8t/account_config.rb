@@ -11,7 +11,7 @@ class T8t::AccountConfig < ApplicationRecord
   VERSION = 1
 
   MODULE_KEYS = %w[sales_panel follow_ups post_sale window_nudge ads_attribution email_marketing unread_tab
-                   new_message_notifications marketing_templates started_conversations].freeze
+                   new_message_notifications marketing_templates started_conversations send_contacts].freeze
 
   STAGES = %w[d1 d7 d30].freeze
 
@@ -106,7 +106,8 @@ class T8t::AccountConfig < ApplicationRecord
         'authentication_message_cost' => 0.026,
         'service_message_cost' => 0.026,
         'free_service_messages_per_month' => 1000
-      }
+      },
+      'send_contacts' => { 'enabled' => false }
     }
   }.freeze
 

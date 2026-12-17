@@ -2,7 +2,10 @@ class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseServi
   def send_message(phone_number, message)
     @message = message
 
-    if message.attachments.present?
+    # T8T: tarjeta de contacto saliente
+    if message.attachments.any?(&:contact?)
+      send_contact_message(phone_number, message)
+    elsif message.attachments.present?
       send_attachment_message(phone_number, message)
     elsif message.content_type == 'input_select'
       send_interactive_text_message(phone_number, message)
@@ -109,6 +112,19 @@ class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseServi
         text: { body: message.outgoing_content },
         type: 'text'
       }.to_json
+    )
+
+    process_response(response, message)
+  end
+
+  # T8T: envía una ficha de contacto nativa de WhatsApp
+  def send_contact_message(phone_number, message)
+    attachment = message.attachments.find(&:contact?)
+    payload = T8t::ContactMessages::WhatsappPayload.new(attachment: attachment, to: phone_number).perform
+    response = HTTParty.post(
+      "#{phone_id_path('v24.0')}/messages",
+      headers: api_headers,
+      body: { messaging_product: 'whatsapp' }.merge(payload).to_json
     )
 
     process_response(response, message)

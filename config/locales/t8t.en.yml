@@ -6,6 +6,20 @@ en:
         t8t/setting:
           invalid_field: Invalid value for %{field}
   t8t:
+    contact_messages:
+      errors:
+        disabled: The Send contacts module is disabled for this account.
+        not_whatsapp: Contacts can only be sent in WhatsApp conversations.
+        window_closed: The 24-hour window is closed. You can send the contact once
+          the customer writes again.
+        no_phone: The selected contact has no phone number.
+        invalid_contact: The selected contact does not belong to this account.
+    new_message_push:
+      title: New message
+      title_with_name: New message from %{name}
+      body_without_preview: You have a new message.
+      attachment: Sent you an attachment.
+      empty_body: You have a new message.
     board:
       csv:
         date: Date
@@ -136,13 +150,16 @@ en:
         description: Adds the Unread tab to the conversation list.
       new_message_notifications:
         name: New message notifications
-        description: Shows a desktop notification when a new message arrives.
+        description: Shows notifications and the unread chat count in the tab and app.
       marketing_templates:
         name: Meta templates
         description: Create marketing templates for Meta and send them from Thorque CRM.
       started_conversations:
         name: Started conversations
         description: How many conversations started and estimated Meta cost.
+      send_contacts:
+        name: Send contacts
+        description: Share saved contacts as contact cards in WhatsApp chats.
     started_conversations:
       errors:
         disabled: The Started conversations module is disabled for this account.
@@ -229,9 +246,9 @@ en:
       workflows:
         title: Workflows
         nav: T8t Flows
+        accounts: Accounts
         global_hint: 'Bots and automations per account. Each flow is enabled or paused separately and keeps its runs.'
         manage: Manage flows
-        accounts: Accounts
         stats_accounts: Accounts
         stats_flows: Flows
         stats_active: Active

@@ -76,6 +76,27 @@ describe Whatsapp::Providers::Whatsapp360DialogService do
           ).to_return(status: 200, body: whatsapp_response.to_json, headers: response_headers)
         expect(service.send_message('+123456789', message)).to eq 'message_id'
       end
+
+      it 'calls message endpoints with a native contact card' do
+        message = create(:message, message_type: :outgoing, content: 'Ana Perez', inbox: whatsapp_channel.inbox)
+        message.attachments.create!(account_id: message.account_id, file_type: :contact, fallback_title: '+5491100000000',
+                                    meta: { 'firstName' => 'Ana Perez' })
+
+        stub_request(:post, 'https://waba.360dialog.io/v1/messages')
+          .with(
+            body: {
+              recipient_type: 'individual',
+              to: '+123456789',
+              type: 'contacts',
+              contacts: [{
+                name: { formatted_name: 'Ana Perez', first_name: 'Ana', last_name: 'Perez' },
+                phones: [{ phone: '+5491100000000', type: 'CELL' }]
+              }]
+            }.to_json
+          ).to_return(status: 200, body: whatsapp_response.to_json, headers: response_headers)
+
+        expect(service.send_message('+123456789', message)).to eq 'message_id'
+      end
     end
   end
 end

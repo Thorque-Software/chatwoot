@@ -1,5 +1,5 @@
 <script>
-import { defineAsyncComponent, useTemplateRef } from 'vue';
+import { defineAsyncComponent, onMounted, useTemplateRef } from 'vue';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import { useUISettings } from 'dashboard/composables/useUISettings';
@@ -29,6 +29,9 @@ import {
 } from '@chatwoot/utils';
 import WhatsappTemplates from './WhatsappTemplates/Modal.vue';
 import ContentTemplates from './ContentTemplates/ContentTemplatesModal.vue';
+// T8T: envío de contactos por WhatsApp
+import ContactPickerModal from 'dashboard/routes/dashboard/t8t/contactMessages/ContactPickerModal.vue';
+import { useT8tFeatures } from 'dashboard/routes/dashboard/t8t/composables/useT8tFeatures';
 import { MESSAGE_MAX_LENGTH } from 'shared/helpers/MessageTypeHelper';
 import inboxMixin, { INBOX_FEATURES } from 'shared/mixins/inboxMixin';
 import { trimContent, debounce, getRecipients } from '@chatwoot/utils';
@@ -73,6 +76,7 @@ export default {
     ReplyToMessage,
     ReplyTopPanel,
     ContentTemplates,
+    ContactPickerModal,
     WhatsappTemplates,
     WootMessageEditor,
     QuotedEmailPreview,
@@ -94,8 +98,18 @@ export default {
     const messageEditor = useTemplateRef('messageEditor');
     const copilot = useCopilotReply();
     const shortcutKey = useKbd(['$mod', '+', 'enter']);
+    // T8T: envío de contactos por WhatsApp
+    const {
+      features: t8tFeatures,
+      fetchFeatures: fetchT8tFeatures,
+      isSendContactsEnabled,
+    } = useT8tFeatures();
+    onMounted(() => {
+      if (!t8tFeatures.value) fetchT8tFeatures();
+    });
 
     return {
+      isSendContactsEnabled,
       uiSettings,
       isEditorHotKeyEnabled,
       fetchSignatureFlagFromUISettings,
@@ -124,6 +138,7 @@ export default {
       doAutoSaveDraft: () => {},
       showWhatsAppTemplatesModal: false,
       showContentTemplatesModal: false,
+      showContactPickerModal: false,
       updateEditorSelectionWith: '',
       undefinedVariableMessage: '',
       showMentions: false,
@@ -168,6 +183,16 @@ export default {
     },
     showContentTemplates() {
       return this.isATwilioWhatsAppChannel && !this.isPrivate;
+    },
+    // T8T: envío de contactos por WhatsApp
+    showSendContact() {
+      return (
+        this.isSendContactsEnabled &&
+        (this.isAWhatsAppCloudChannel || this.is360DialogWhatsAppChannel) &&
+        !this.isOnPrivateNote &&
+        !this.isEditorDisabled &&
+        !this.isReplyRestricted
+      );
     },
     isPrivate() {
       if (
@@ -763,6 +788,20 @@ export default {
     },
     hideContentTemplatesModal() {
       this.showContentTemplatesModal = false;
+    },
+    // T8T: envío de contactos por WhatsApp
+    openContactPicker() {
+      this.showContactPickerModal = true;
+    },
+    hideContactPicker() {
+      this.showContactPickerModal = false;
+    },
+    onContactMessageSent(message) {
+      if (message) {
+        this.$store.dispatch('addMessage', message);
+        emitter.emit(BUS_EVENTS.SCROLL_TO_MESSAGE);
+      }
+      this.hideContactPicker();
     },
     confirmOnSendReply() {
       if (this.isReplyButtonDisabled) {
@@ -1418,6 +1457,7 @@ export default {
         :show-audio-recorder="showAudioRecorder"
         :show-emoji-picker="showEmojiPicker"
         :show-file-upload="showFileUpload"
+        :enable-send-contact="showSendContact"
         :show-quoted-reply-toggle="shouldShowQuotedReplyToggle"
         :quoted-reply-enabled="quotedReplyPreference"
         :toggle-audio-recorder-play-pause="toggleAudioRecorderPlayPause"
@@ -1428,6 +1468,7 @@ export default {
         :new-conversation-modal-active="newConversationModalActive"
         @select-whatsapp-template="openWhatsappTemplateModal"
         @select-content-template="openContentTemplateModal"
+        @select-contact="openContactPicker"
         @toggle-insert-article="toggleInsertArticle"
         @toggle-quoted-reply="toggleQuotedReply"
       />
@@ -1447,6 +1488,14 @@ export default {
       @close="hideContentTemplatesModal"
       @on-send="onSendContentTemplateReply"
       @cancel="hideContentTemplatesModal"
+    />
+
+    <!-- T8T: envío de contactos por WhatsApp -->
+    <ContactPickerModal
+      :show="showContactPickerModal"
+      :conversation-id="currentChat.id"
+      @close="hideContactPicker"
+      @sent="onContactMessageSent"
     />
 
     <woot-confirm-modal

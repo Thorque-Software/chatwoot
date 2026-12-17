@@ -12,7 +12,8 @@ RSpec.describe T8t::Modules do
       'unread_tab',
       'new_message_notifications',
       'marketing_templates',
-      'started_conversations'
+      'started_conversations',
+      'send_contacts'
     )
   end
 

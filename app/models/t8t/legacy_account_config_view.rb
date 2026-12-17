@@ -11,7 +11,8 @@ module T8t::LegacyAccountConfigView
     unread_tab: :unread_tab,
     new_message_notifications: :new_message_notifications,
     marketing_templates: :marketing_templates,
-    started_conversations: :started_conversations
+    started_conversations: :started_conversations,
+    send_contacts: :send_contacts
   }.freeze
 
   def legacy_config

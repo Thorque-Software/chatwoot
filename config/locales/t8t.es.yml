@@ -6,6 +6,20 @@ es:
         t8t/setting:
           invalid_field: Valor inválido para %{field}
   t8t:
+    contact_messages:
+      errors:
+        disabled: El módulo Enviar contactos está desactivado para esta cuenta.
+        not_whatsapp: Solo se pueden enviar contactos en conversaciones de WhatsApp.
+        window_closed: La ventana de 24 horas está cerrada. El contacto se puede enviar
+          cuando el cliente vuelva a escribir.
+        no_phone: El contacto seleccionado no tiene teléfono.
+        invalid_contact: El contacto seleccionado no pertenece a esta cuenta.
+    new_message_push:
+      title: Mensaje nuevo
+      title_with_name: Mensaje nuevo de %{name}
+      body_without_preview: Tenés un mensaje nuevo.
+      attachment: Te envió un archivo adjunto.
+      empty_body: Tenés un mensaje nuevo.
     board:
       csv:
         date: Fecha
@@ -139,14 +153,16 @@ es:
         description: Agrega la pestaña No leídos en la lista de conversaciones.
       new_message_notifications:
         name: Notificaciones de mensajes nuevos
-        description: Muestra una notificación de escritorio cuando entra un mensaje
-          nuevo.
+        description: Muestra notificaciones y el contador de chats sin leer en la pestaña y la app.
       marketing_templates:
         name: Plantillas de Meta
         description: Crea plantillas de marketing para Meta y envíalas desde Thorque CRM.
       started_conversations:
         name: Conversaciones iniciadas
         description: Cuántas conversaciones se iniciaron y costo estimado de Meta.
+      send_contacts:
+        name: Enviar contactos
+        description: Comparte contactos agendados como tarjeta de contacto en chats de WhatsApp.
     started_conversations:
       errors:
         disabled: El módulo de Conversaciones iniciadas está desactivado para esta
@@ -395,10 +411,13 @@ es:
               how: Prendé el interruptor y guardá. La pestaña aparece junto a Mías,
                 Sin asignar y Todos, con el número de conversaciones no leídas.
             new_message_notifications:
-              what: Muestra una notificación de escritorio del navegador cuando entra
-                un mensaje de un cliente. Funciona con el CRM abierto, aunque esté
-                en segundo plano o anclado a la barra de tareas, y no requiere configurar
-                notificaciones push.
+              what: Muestra una notificación cuando entra un mensaje de un cliente
+                y el contador de chats sin leer en el título de la pestaña, el favicon
+                y el ícono de la app. Funciona con el CRM abierto o cerrado. Al
+                habilitar el permiso del navegador se suscribe al Web Push gratuito
+                con claves VAPID propias, sin servicios pagos. En Chrome Android
+                usa el service worker del navegador; en el celular conviene instalar
+                el CRM como app para recibir los avisos con la app cerrada.
               options:
               - 'inbox_ids: IDs de bandejas de las que se quiere avisar; array de
                 IDs. Vacío significa todas.'
@@ -406,8 +425,10 @@ es:
                 avisa sin mostrar el contenido. Default true.'
               how: Prendé el interruptor y guardá. La primera vez el navegador pide
                 permiso para mostrar notificaciones; si el usuario lo rechazó, tiene
-                que habilitarlo desde el candado del navegador. No avisa mensajes
-                salientes, notas privadas ni conversaciones en estado pendiente.
+                que habilitarlo desde el candado del navegador. Al aceptar, el
+                navegador queda suscripto automáticamente para recibir los avisos
+                aunque cierre el CRM. No avisa mensajes salientes, notas privadas
+                ni conversaciones en estado pendiente.
             marketing_templates:
               what: Crea y envía a revisión plantillas solo de categoría Marketing
                 para las bandejas de WhatsApp Cloud API, con las reglas y límites
@@ -453,6 +474,15 @@ es:
                 en el menú y elegí el período. El costo es aproximado: cuenta los
                 mensajes entregados según Chatwoot y no descuenta ventanas gratis
                 de anuncios Click-to-WhatsApp ni ajustes de facturación de Meta.'
+            send_contacts:
+              what: 'Envío de contactos agendados en Thorque CRM como tarjeta de contacto
+                nativa de WhatsApp desde la conversación.'
+              options:
+              - El módulo solo tiene el interruptor enabled; no tiene opciones adicionales.
+              how: 'Prendé el interruptor y guardá. En una conversación de WhatsApp
+                con ventana de 24 h abierta, usá el botón de contacto del editor,
+                elegí un contacto con teléfono y confirmá el envío. En otros canales
+                o con la ventana cerrada la opción no aparece.'
           dependencies:
             title: Dependencias prácticas
             items:
@@ -500,9 +530,9 @@ es:
       workflows:
         title: Workflows
         nav: Flujos T8t
+        accounts: Cuentas
         global_hint: 'Bots y automatizaciones de cada cuenta. Cada flujo se prende o apaga por separado y guarda sus ejecuciones.'
         manage: Administrar flujos
-        accounts: Cuentas
         stats_accounts: Cuentas
         stats_flows: Flujos
         stats_active: Activos

@@ -92,6 +92,11 @@ export default {
       type: Boolean,
       default: false,
     },
+    // T8T: envío de contactos por WhatsApp
+    enableSendContact: {
+      type: Boolean,
+      default: false,
+    },
     conversationId: {
       type: Number,
       required: true,
@@ -131,6 +136,8 @@ export default {
     'selectWhatsappTemplate',
     'selectContentTemplate',
     'toggleQuotedReply',
+    // T8T: envío de contactos por WhatsApp
+    'selectContact',
   ],
   setup(props) {
     const { setSignatureFlagForInbox, fetchSignatureFlagFromUISettings } =
@@ -312,6 +319,17 @@ export default {
           sm
         />
       </FileUpload>
+      <!-- T8T: envío de contactos por WhatsApp -->
+      <NextButton
+        v-if="enableSendContact"
+        v-tooltip.top-end="$t('T8T.CONTACT_MESSAGES.ATTACH_BUTTON')"
+        icon="i-ph-address-book"
+        slate
+        faded
+        sm
+        data-testid="send-contact-button"
+        @click="$emit('selectContact')"
+      />
       <NextButton
         v-if="showAudioRecorderButton"
         v-tooltip.top-end="$t('CONVERSATION.REPLYBOX.TIP_AUDIORECORDER_ICON')"

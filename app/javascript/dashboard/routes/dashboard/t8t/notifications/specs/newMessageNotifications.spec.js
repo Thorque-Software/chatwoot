@@ -1,9 +1,15 @@
+import { sendRegistrationToServer } from 'dashboard/helper/pushHelper';
 import {
   buildNotificationContent,
+  ensurePushSubscription,
   requestPermissionOnFirstInteraction,
   shouldNotifyNewMessage,
   showNewMessageNotification,
 } from '../newMessageNotifications';
+
+vi.mock('dashboard/helper/pushHelper', () => ({
+  sendRegistrationToServer: vi.fn().mockResolvedValue(null),
+}));
 
 const config = { enabled: true, inbox_ids: [], show_preview: true };
 
@@ -223,6 +229,42 @@ describe('new message notifications', () => {
       expect(notification.closed).toBe(true);
     });
 
+    it('falls back to the service worker when Notification cannot be constructed', async () => {
+      const showNotification = vi.fn().mockResolvedValue();
+      Object.defineProperty(navigator, 'serviceWorker', {
+        configurable: true,
+        value: { ready: Promise.resolve({ showNotification }) },
+      });
+      function ThrowingNotification() {
+        throw new TypeError('Illegal constructor');
+      }
+      ThrowingNotification.permission = 'granted';
+      vi.stubGlobal('Notification', ThrowingNotification);
+
+      const result = showNewMessageNotification(makeMessage(), {
+        store: makeStore({ conversation: { status: 'open' } }),
+        router: { push: vi.fn() },
+        t: translate,
+        config,
+      });
+
+      await expect(result).resolves.toBeUndefined();
+      expect(showNotification).toHaveBeenCalledWith(
+        'Nuevo mensaje de Ana',
+        expect.objectContaining({
+          body: 'Hola, quería consultar por la bici',
+          tag: 't8t-message-1-42',
+          requireInteraction: true,
+          data: expect.objectContaining({
+            url: expect.stringContaining('/app/accounts/1/conversations/42'),
+            conversationId: 42,
+          }),
+        })
+      );
+
+      delete navigator.serviceWorker;
+    });
+
     it('does nothing when the browser permission is not granted', () => {
       FakeNotification.permission = 'denied';
       vi.stubGlobal('Notification', FakeNotification);
@@ -249,6 +291,60 @@ describe('new message notifications', () => {
 
       window.dispatchEvent(new Event('click'));
       expect(requestPermission).toHaveBeenCalledTimes(1);
+    });
+
+    it('calls the granted callback immediately when permission is already granted', () => {
+      FakeNotification.permission = 'granted';
+      vi.stubGlobal('Notification', FakeNotification);
+      const onGranted = vi.fn();
+
+      requestPermissionOnFirstInteraction(onGranted);
+
+      expect(onGranted).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('ensurePushSubscription', () => {
+    afterEach(() => {
+      delete navigator.serviceWorker;
+      delete window.chatwootConfig;
+      delete window.PushManager;
+    });
+
+    it('reuses or creates the push subscription and registers it on the server', async () => {
+      FakeNotification.permission = 'granted';
+      vi.stubGlobal('Notification', FakeNotification);
+      window.chatwootConfig = { vapidPublicKey: new Uint8Array([1, 2, 3]) };
+      window.PushManager = function PushManager() {};
+      const subscription = {
+        endpoint: 'https://push.example/sub',
+        getKey: vi.fn(),
+      };
+      const pushManager = {
+        getSubscription: vi.fn().mockResolvedValue(null),
+        subscribe: vi.fn().mockResolvedValue(subscription),
+      };
+      const registration = { pushManager };
+      const register = vi.fn().mockResolvedValue(registration);
+      Object.defineProperty(navigator, 'serviceWorker', {
+        configurable: true,
+        value: { register, ready: Promise.resolve(registration) },
+      });
+
+      await expect(ensurePushSubscription()).resolves.toBe(subscription);
+      expect(register).toHaveBeenCalledWith('/sw.js');
+      expect(pushManager.subscribe).toHaveBeenCalledWith({
+        userVisibleOnly: true,
+        applicationServerKey: window.chatwootConfig.vapidPublicKey,
+      });
+      expect(sendRegistrationToServer).toHaveBeenCalledWith(subscription);
+    });
+
+    it('returns null when notification permission is not granted', async () => {
+      FakeNotification.permission = 'denied';
+      vi.stubGlobal('Notification', FakeNotification);
+
+      await expect(ensurePushSubscription()).resolves.toBeNull();
     });
   });
 });

@@ -22,7 +22,8 @@ RSpec.describe 'Api::V1::Accounts::T8t::FeaturesController', type: :request do
         'unread_tab' => { 'enabled' => false },
         'new_message_notifications' => { 'enabled' => false, 'inbox_ids' => [], 'show_preview' => true },
         'marketing_templates' => { 'enabled' => false },
-        'started_conversations' => { 'enabled' => false }
+        'started_conversations' => { 'enabled' => false },
+        'send_contacts' => { 'enabled' => false }
       )
     end
 
@@ -58,6 +59,14 @@ RSpec.describe 'Api::V1::Accounts::T8t::FeaturesController', type: :request do
       get "/api/v1/accounts/#{account.id}/t8t/features", headers: agent.create_new_auth_token
 
       expect(response.parsed_body['started_conversations']).to eq('enabled' => true)
+    end
+
+    it 'returns the send contacts flag when the module is enabled' do
+      T8t::AccountConfig.for(account).update_module(:send_contacts, enabled: true).save!
+
+      get "/api/v1/accounts/#{account.id}/t8t/features", headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['send_contacts']).to eq('enabled' => true)
     end
 
     it 'returns unauthorized for users of another account' do

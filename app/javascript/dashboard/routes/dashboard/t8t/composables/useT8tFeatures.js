@@ -48,5 +48,8 @@ export function useT8tFeatures() {
     isStartedConversationsEnabled: computed(() =>
       Boolean(features.value?.started_conversations?.enabled)
     ),
+    isSendContactsEnabled: computed(() =>
+      Boolean(features.value?.send_contacts?.enabled)
+    ),
   };
 }

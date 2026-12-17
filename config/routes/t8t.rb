@@ -1,6 +1,10 @@
 # Rutas del fork T8t. Se cargan con `draw :t8t` dentro del scope de cuenta
 # en config/routes.rb: /api/v1/accounts/:account_id/t8t/...
 namespace :t8t do
+  scope :contact_messages, controller: 'contact_messages' do
+    get 'contacts', action: :contacts
+    post '/', action: :create
+  end
   scope :commercial, controller: 'commercial' do
     get 'report', action: :report
     get 'opportunities', action: :opportunities
